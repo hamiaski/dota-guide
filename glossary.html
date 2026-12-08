@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glosarium Dota 2: Istilah Peta, Mekanik Laning, Objektif, dan Makro</title>
+  <meta name="description" content="Kamus istilah Dota 2 berbahasa Indonesia yang mudah dicari: Creep Aggro, Dead Lane, Wave-to-Camp, Shrine of Wisdom, Healing Lotus, Half-Pull, hingga Buyback Management.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./guide.css">
+</head>
+<body class="app-shell">
+
+  <!-- Unified Top Navigation Bar -->
+  <header class="topbar">
+    <div class="app-container topbar-inner">
+      <a href="./index.html" class="brand-lockup" aria-label="Dota 2 Tactical Guide Beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="icon">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <path d="M7 7l10 10"></path>
+            <path d="M15 7h2v2"></path>
+            <path d="M7 15v2h2"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Dota 2 Tactical Guide</span>
+          <span class="brand-sub">HAMIASKI Field Manual</span>
+        </span>
+      </a>
+
+      <nav class="page-links" aria-label="Navigasi halaman">
+        <a href="./index.html" class="page-link">Beranda</a>
+        <a href="./dota_2_interactive_guide.html" class="page-link">Panduan Interaktif</a>
+        <a href="./glossary.html" class="page-link" aria-current="page">Glosarium</a>
+      </nav>
+
+      <div class="status-chip" role="status" aria-live="polite">
+        <span>Istilah</span>
+        <span id="glossary-count-chip" class="measured">20/20</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main app-container">
+    <div class="app-stack">
+
+      <section class="section-head">
+        <div class="section-head-copy">
+          <h1>Glosarium Istilah dan Referensi Cepat Dota 2</h1>
+          <p class="section-desc">Penjelasan singkat seluruh istilah mekanik, patch terbaru, dan konsep makro yang digunakan di panduan interaktif serta materi coaching.</p>
+        </div>
+        <a href="./dota_2_interactive_guide.html" class="btn btn--primary">Buka Panduan Interaktif</a>
+      </section>
+
+      <!-- Search & Category Filter Bar -->
+      <section class="panels" aria-label="Pencarian dan filter glosarium">
+        <div class="panel">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <label for="glossary-search" class="visually-hidden">Cari istilah Dota 2</label>
+              <input type="search" id="glossary-search" class="search-input" placeholder="Cari istilah, contoh: Dead Lane, Aggro, Shrine, Pull, BKB…" oninput="onGlossarySearch(this.value)">
+            </div>
+            <div class="btn-row" role="group" aria-label="Filter kategori istilah">
+              <button type="button" id="cat-all" class="btn btn--accent-active" aria-pressed="true" onclick="setGlossaryCat('all')">Semua</button>
+              <button type="button" id="cat-peta" class="btn btn--accent-active" aria-pressed="false" onclick="setGlossaryCat('peta')">Peta dan Lane</button>
+              <button type="button" id="cat-laning" class="btn btn--accent-active" aria-pressed="false" onclick="setGlossaryCat('laning')">Mekanik Laning</button>
+              <button type="button" id="cat-objektif" class="btn btn--accent-active" aria-pressed="false" onclick="setGlossaryCat('objektif')">Objektif dan Patch</button>
+              <button type="button" id="cat-makro" class="btn btn--accent-active" aria-pressed="false" onclick="setGlossaryCat('makro')">Makro dan Strategi</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Glossary Cards Grid -->
+      <section id="glossary-grid" class="panels panels--equal-2" aria-live="polite">
+        <!-- Populated by JS -->
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="app-container footer-inner">
+      <span>Dota 2 Tactical Guide: Glosarium istilah untuk memahami mekanik modern Dota 2.</span>
+      <div class="footer-links">
+        <a href="./index.html" class="footer-link">Beranda</a>
+        <a href="./dota_2_interactive_guide.html" class="footer-link">Panduan Interaktif</a>
+        <a href="https://balloondota.com" target="_blank" rel="noopener noreferrer" class="footer-link">balloondota.com</a>
+        <a href="https://paindota.com" target="_blank" rel="noopener noreferrer" class="footer-link">paindota.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const glossaryItems = [
+      {
+        term: 'Non-Mirror Map',
+        cat: 'peta',
+        catLabel: 'Peta dan Lane',
+        tab: 'peta',
+        def: 'Peta Dota 2 tidak dicerminkan antar tim. Radiant selalu di kiri bawah (Safe lane di bawah) dan Dire di kanan atas (Safe lane di atas) dari sudut pandang kamera yang sama.',
+        tip: 'Perhatikan sisi timmu di HUD drafting atas sebelum memilih hero agar tidak salah membaca posisi Safe lane dan Offlane.'
+      },
+      {
+        term: 'Lane Equilibrium',
+        cat: 'laning',
+        catLabel: 'Mekanik Laning',
+        tab: 'peta',
+        def: 'Titik tempat gelombang creep kedua tim saling bertarung. Idealnya dipertahankan tepat di luar jangkauan serangan Tower Tier-1 sendiri agar Core aman dari gank.',
+        tip: 'Jangan memukul creep musuh sebelum HP-nya masuk ambang last hit, dan selalu deny creep sendiri saat HP turun di bawah 50%.'
+      },
+      {
+        term: 'Creep Aggro',
+        cat: 'laning',
+        catLabel: 'Mekanik Laning',
+        tab: 'playbook',
+        def: 'Perintah menyerang (klik kanan) ke hero musuh saat kamu berada dalam radius 500 unit dari creep lawan, yang memaksa creep melee lawan mengejarmu selama sekitar 2,3 detik.',
+        tip: 'Gunakan untuk menarik creep melee musuh mundur ke arah ranged creep milikmu sehingga kamu bisa last hit tanpa terkena pukul gratis.'
+      },
+      {
+        term: 'Tower Aggro Reset',
+        cat: 'laning',
+        catLabel: 'Mekanik Laning',
+        tab: 'playbook',
+        def: 'Cara mengalihkan target serangan tower musuh dengan melakukan Attack-click (A-click) ke creep sekutu yang berada di dekat tower tersebut.',
+        tip: 'Sangat penting ketika melakukan dive atau memukul hero lawan di bawah Tower Tier-1 musuh agar tidak mati oleh tembakan tower.'
+      },
+      {
+        term: 'Half-Pull vs Single-Pull',
+        cat: 'laning',
+        catLabel: 'Mekanik Laning',
+        tab: 'timer',
+        def: 'Single-pull menarik seluruh creepwave sendiri ke Small Camp sehingga tidak semua creep mati dan justru membentuk double wave yang mendorong lane ke tower musuh. Half-pull hanya menarik 2 creep terakhir.',
+        tip: 'Tarik Small Camp di detik :15 atau :45 dan pisahkan 2 creep belakang agar lane kembali ke depan tower Safe lane.'
+      },
+      {
+        term: 'Stacking Jungle Camp',
+        cat: 'laning',
+        catLabel: 'Mekanik Laning',
+        tab: 'timer',
+        def: 'Menarik neutral creep keluar dari kotak spawn tepat sebelum pergantian menit bulat agar camp baru muncul menumpuk bersama camp lama.',
+        tip: 'Serang camp rata-rata di detik :53 sampai :55 lalu lari menjauh dari kotak spawn. Periksa garis batas kotak spawn dengan menahan tombol Alt.'
+      },
+      {
+        term: 'Flagbearer Creep',
+        cat: 'objektif',
+        catLabel: 'Objektif dan Patch',
+        tab: 'timer',
+        def: 'Creep pembawa bendera yang mulai muncul di menit 02:00 setiap 60 detik (menggantikan 1 melee creep). Memberi aura regenerasi HP dan bonus gold area saat dibunuh.',
+        tip: 'Prioritaskan mengamankan Flagbearer dan Ranged creep memakai skill nuking agar tidak di-deny musuh.'
+      },
+      {
+        term: 'Healing Lotus Pool',
+        cat: 'objektif',
+        catLabel: 'Objektif dan Patch',
+        tab: 'timer',
+        def: 'Kolam di sisi barat dan timur side lane yang menghasilkan Healing Lotus setiap 3 menit (maksimal 6). Hero harus berdiri di radius 350 unit untuk memetik.',
+        tip: 'Pengambilan lotus terhenti apabila ada hero musuh masuk ke dalam radius kolam. Berkembang menjadi Great dan Greater Lotus di late game.'
+      },
+      {
+        term: 'Shrine of Wisdom',
+        cat: 'objektif',
+        catLabel: 'Objektif dan Patch',
+        tab: 'timer',
+        def: 'Struktur netral pengganti Wisdom Rune sejak Patch 7.38, aktif tiap 7 menit (07:00, 14:00, …). Memberi XP besar kepada hero pengambil dan rekan ber-XP terendah.',
+        tip: 'Berdiri di radius 300 unit untuk mengisi shrine; pengisian terhenti jika ada musuh di dalam area. Pos 4 sering menyelinap ke shrine lawan di 06:50.'
+      },
+      {
+        term: 'Twin Gates',
+        cat: 'peta',
+        catLabel: 'Peta dan Lane',
+        tab: 'timer',
+        def: 'Portal di pojok kiri atas dan kanan bawah peta (dekat Lotus Pool) yang aktif sejak menit 00:00 untuk berpindah langsung antar Safe lane dan Offlane.',
+        tip: 'Support dapat memakai Twin Gate di menit 04:00 sampai 07:00 untuk melakukan gank mendadak ke lane seberang sambil tetap menghemat Teleport Scroll.'
+      },
+      {
+        term: 'Water Streams (Arus Sungai)',
+        cat: 'peta',
+        catLabel: 'Peta dan Lane',
+        tab: 'timer',
+        def: 'Aliran air di side lane (Patch 7.38+) yang menghubungkan area Safe lane menuju sungai Mid. Berjalan searah arus memberi bonus kecepatan gerak.',
+        tip: 'Manfaatkan arus sungai saat melakukan rotasi cepat atau mengejar hero musuh di sekitar side lane.'
+      },
+      {
+        term: 'Tormentor',
+        cat: 'objektif',
+        catLabel: 'Objektif dan Patch',
+        tab: 'timer',
+        def: 'Bos netral tunggal di sudut peta berlawanan dengan lokasi Roshan aktif. Muncul mulai 15:00 (Patch 7.42) atau 20:00 (7.39 sampai 7.41), respawn 10 menit.',
+        tip: 'Menjatuhkan Aghanim’s Shard untuk hero dengan net worth terendah di tim. Lakukan bersama 3 sampai 5 hero saat wave sudah didorong.'
+      },
+      {
+        term: 'Madstone dan Neutral Tier',
+        cat: 'objektif',
+        catLabel: 'Objektif dan Patch',
+        tab: 'timer',
+        def: 'Sistem modern Neutral Items tempat neutral creep menjatuhkan sumber daya Madstone untuk meracik artefak serta enchantment sesuai Tier yang terbuka seiring menit.',
+        tip: 'Buka menu Neutral Item di HUD secara berkala saat menit 05:00/07:00, 15:00, 25:00, dan 35:00 agar tim tidak tertinggal power spike gratis.'
+      },
+      {
+        term: 'Dead Lane',
+        cat: 'makro',
+        catLabel: 'Makro dan Strategi',
+        tab: 'playbook',
+        def: 'Konsep populer BalloonDota mengenai Safe lane tim sendiri setelah menit 10 sampai 15 ketika Tower Tier-1 terancam atau hancur sehingga sangat berisiko untuk Carry farm.',
+        tip: 'Begitu Safe lane menjadi Dead Lane, Carry harus pindah ke Ancient Triangle dan sisi Offlane tim sendiri.'
+      },
+      {
+        term: 'Wave-to-Camp',
+        cat: 'makro',
+        catLabel: 'Makro dan Strategi',
+        tab: 'playbook',
+        def: 'Pola farming efisien (ditekankan PainDota) dengan membersihkan creepwave lane terlebih dahulu, langsung memutar ke 1 sampai 2 camp terdekat, lalu kembali ke wave berikutnya.',
+        tip: 'Jangan pernah meninggalkan creepwave lane yang aman demi memukul camp jungle kecil karena nilai gold dan XP wave jauh lebih tinggi.'
+      },
+      {
+        term: 'Power Spike dan Tempo',
+        cat: 'makro',
+        catLabel: 'Makro dan Strategi',
+        tab: 'mastery',
+        def: 'Momen ketika hero atau tim berada di puncak kekuatan relatif (misal selesai membeli Blink Dagger, BKB, Orchid, atau mencapai level 6/12/18).',
+        tip: 'Paksakan objektif atau Smoke segera saat spike selesai. Sebaliknya, hindari perang jika core tim masih kurang 500 gold menuju item kunci.'
+      },
+      {
+        term: 'Area Control',
+        cat: 'makro',
+        catLabel: 'Makro dan Strategi',
+        tab: 'playbook',
+        def: 'Menguasai zona strategis peta (seperti jungle musuh, pit Roshan, atau akses Tower Tier-2) dengan vision dan dorongan wave, bukan sekadar mengejar kill acak.',
+        tip: 'Pasang Observer Ward 45 sampai 60 detik sebelum mengambil Roshan atau menghancurkan Tower Tier-2.'
+      },
+      {
+        term: 'Smoke of Deceit',
+        cat: 'makro',
+        catLabel: 'Makro dan Strategi',
+        tab: 'mastery',
+        def: 'Item habis pakai yang membuat tim tidak terlihat oleh Observer Ward musuh dan memberi bonus kecepatan gerak hingga mendekati hero atau tower lawan.',
+        tip: 'Selalu dorong 2 lane terlebih dahulu sebelum mengaktifkan Smoke agar musuh terpaksa berpencar membersihkan creep.'
+      },
+      {
+        term: 'Map Starvation',
+        cat: 'makro',
+        catLabel: 'Makro dan Strategi',
+        tab: 'playbook',
+        def: 'Strategi mengurung musuh di dalam base mereka sambil menyedot seluruh resource dari 3 lane dan kedua sisi jungle untuk memperlebar selisih net worth secara aman.',
+        tip: 'Gunakan Map Starvation saat unggul sebelum naik ke High Ground agar musuh tidak punya jalan untuk melakukan comeback.'
+      },
+      {
+        term: 'Buyback Management',
+        cat: 'makro',
+        catLabel: 'Makro dan Strategi',
+        tab: 'mastery',
+        def: 'Disiplin menyimpan cadangan gold mulai menit 35 ke atas agar Core dan inisiator kunci dapat hidup kembali seketika untuk bertahan atau membalikkan teamfight.',
+        tip: 'Tahan pembelian item kecil di late game apabila hal itu membuat status Buyback-mu menjadi tidak tersedia.'
+      }
+    ];
+
+    let activeCat = 'all';
+    let searchQuery = '';
+
+    function setGlossaryCat(cat) {
+      activeCat = cat;
+      ['all', 'peta', 'laning', 'objektif', 'makro'].forEach(c => {
+        document.getElementById(`cat-${c}`).setAttribute('aria-pressed', c === cat ? 'true' : 'false');
+      });
+      renderGlossary();
+    }
+
+    function onGlossarySearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderGlossary();
+    }
+
+    function clearGlossaryFilters() {
+      searchQuery = '';
+      document.getElementById('glossary-search').value = '';
+      setGlossaryCat('all');
+    }
+
+    function renderGlossary() {
+      const filtered = glossaryItems.filter(item => {
+        const matchCat = activeCat === 'all' || item.cat === activeCat;
+        const matchSearch = !searchQuery
+          || item.term.toLowerCase().includes(searchQuery)
+          || item.def.toLowerCase().includes(searchQuery)
+          || item.tip.toLowerCase().includes(searchQuery);
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById('glossary-count-chip').textContent = `${filtered.length}/${glossaryItems.length}`;
+      const grid = document.getElementById('glossary-grid');
+
+      if (filtered.length === 0) {
+        grid.className = 'panels';
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h2 class="panel-title">Istilah tidak ditemukan</h2>
+            <p class="panel-meta">Tidak ada istilah yang cocok dengan kata kunci atau kategori yang dipilih.</p>
+            <button type="button" class="btn" onclick="clearGlossaryFilters()">Tampilkan Semua Istilah</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.className = 'panels panels--equal-2';
+      grid.innerHTML = filtered.map(item => `
+        <article class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">${item.term}</h2>
+            <span class="chip chip--cool">${item.catLabel}</span>
+          </div>
+          <p class="well-body">${item.def}</p>
+          <div class="well well--accent">
+            <span class="well-title">Penerapan Praktis</span>
+            <p class="well-body">${item.tip}</p>
+          </div>
+          <div>
+            <a href="./dota_2_interactive_guide.html#tab=${item.tab}" class="footer-link">Lihat simulasi di panduan interaktif</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderGlossary();
+    });
+  </script>
+</body>
+</html>

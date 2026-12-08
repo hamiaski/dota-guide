@@ -1,978 +1,1170 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dota 2 Interactive Guide — General, Mechanics, Mikro & Makro</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Cinzel for Dota aesthetic accents -->
+  <title>Dota 2 Tactical Guide: Peta, Timer Objektif, Playbook Coach, Mikro dan Makro</title>
+  <meta name="description" content="Panduan interaktif Dota 2 berbahasa Indonesia: peta non-mirror dan posisi role, simulator timer objektif, playbook coach ala BalloonDota dan PainDota, serta checklist penguasaan mikro dan makro.">
+  <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Cinzel', 'serif'],
-          },
-          colors: {
-            dota: {
-              bg: '#0b0e14',
-              card: '#131822',
-              cardHover: '#19202d',
-              border: '#242d3d',
-              radiant: '#22c55e',
-              radiantDark: '#14532d',
-              dire: '#ef4444',
-              direDark: '#7f1d1d',
-              gold: '#eab308',
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body {
-      background-color: #0b0e14;
-      color: #e2e8f0;
-      overflow-x: hidden;
-    }
-    /* Custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0b0e14;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #242d3d;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #374357;
-    }
-    /* Map pulse animation */
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 6px currentColor); }
-      50% { opacity: 1; filter: drop-shadow(0 0 14px currentColor); }
-    }
-    .lane-active {
-      animation: pulseGlow 2.5s infinite ease-in-out;
-    }
-    /* Custom range slider */
-    input[type=range] {
-      -webkit-appearance: none;
-      background: transparent;
-    }
-    input[type=range]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      height: 20px;
-      width: 20px;
-      border-radius: 50%;
-      background: #eab308;
-      cursor: pointer;
-      margin-top: -6px;
-      box-shadow: 0 0 10px rgba(234, 179, 8, 0.6);
-    }
-    input[type=range]::-webkit-slider-runnable-track {
-      width: 100%;
-      height: 8px;
-      cursor: pointer;
-      background: #242d3d;
-      border-radius: 999px;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./guide.css">
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-200">
+<body class="app-shell">
 
-  <!-- Top Header -->
-  <header class="sticky top-0 z-40 bg-[#0b0e14]/90 backdrop-blur-md border-b border-[#242d3d]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <!-- Dota 2 Styled SVG Emblem -->
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 via-red-800 to-slate-900 p-2 flex items-center justify-center border border-red-500/40 shadow-lg shadow-red-950/50">
-          <svg viewBox="0 0 24 24" class="w-6 h-6 fill-white" xmlns="http://www.w3.org/2000/svg">
-            <path d="M3 3h18v18H3V3zm3 3v3.5l8.5 8.5H18v-3.5L9.5 6H6zm12 0h-3l3 3V6zM6 15v3h3l-3-3z"/>
+  <!-- Sticky Navigation Bar -->
+  <header class="topbar">
+    <div class="app-container topbar-inner">
+      <a href="./index.html" class="brand-lockup" aria-label="Dota 2 Tactical Guide Beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="icon">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <path d="M7 7l10 10"></path>
+            <path d="M15 7h2v2"></path>
+            <path d="M7 15v2h2"></path>
           </svg>
-        </div>
-        <div>
-          <h1 class="font-display text-lg sm:text-xl font-bold tracking-wider text-white flex items-center gap-2">
-            DOTA 2 <span class="text-amber-400">INTERACTIVE GUIDE</span>
-          </h1>
-          <p class="text-xs text-slate-400">Panduan Dasar, Peta, Timer Objektif, serta Mekanik Mikro & Makro</p>
-        </div>
-      </div>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Dota 2 Tactical Guide</span>
+          <span class="brand-sub">HAMIASKI Field Manual</span>
+        </span>
+      </a>
 
-      <!-- Navigation Tabs -->
-      <nav class="flex flex-wrap items-center gap-1.5 bg-[#131822] p-1.5 rounded-2xl border border-[#242d3d] w-full sm:w-auto justify-center" role="tablist">
-        <button onclick="switchTab('general')" id="tab-general" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-sm">
-          <i data-lucide="map" class="w-4 h-4"></i>
-          <span>Game General</span>
+      <nav class="tab-nav" role="tablist" aria-label="Bagian panduan">
+        <button type="button" role="tab" id="tab-peta" class="tab-btn" aria-selected="true" aria-controls="section-peta" onclick="switchTab('peta')">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="21"></line></svg>
+          <span>Peta dan Role</span>
         </button>
-        <button onclick="switchTab('mechanics')" id="tab-mechanics" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white hover:bg-[#19202d]">
-          <i data-lucide="clock" class="w-4 h-4"></i>
-          <span>Game Mechanics</span>
+        <button type="button" role="tab" id="tab-timer" class="tab-btn" aria-selected="false" aria-controls="section-timer" onclick="switchTab('timer')">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+          <span>Timer Objektif</span>
         </button>
-        <button onclick="switchTab('micromacro')" id="tab-micromacro" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white hover:bg-[#19202d]">
-          <i data-lucide="cpu" class="w-4 h-4"></i>
-          <span>Mikro & Makro</span>
+        <button type="button" role="tab" id="tab-playbook" class="tab-btn" aria-selected="false" aria-controls="section-playbook" onclick="switchTab('playbook')">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <span>Playbook Coach</span>
+        </button>
+        <button type="button" role="tab" id="tab-mastery" class="tab-btn" aria-selected="false" aria-controls="section-mastery" onclick="switchTab('mastery')">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          <span>Mikro dan Makro</span>
         </button>
       </nav>
+
+      <div class="btn-row">
+        <a href="./index.html" class="page-link">Beranda</a>
+        <a href="./glossary.html" class="page-link">Glosarium</a>
+        <div class="status-chip" role="status" aria-live="polite">
+          <span>Progres</span>
+          <span id="header-progress-count" class="measured">0/16</span>
+        </div>
+      </div>
     </div>
   </header>
 
-  <!-- Main Content Container -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+  <main class="app-main app-container">
+    <header class="section-head" style="margin-bottom: var(--space-lg);">
+      <div class="section-head-copy">
+        <h1>Manual Taktis Dota 2: Peta, Objektif, dan Pengambilan Keputusan</h1>
+        <p class="section-desc">Panduan terstruktur dari dasar peta non-mirror hingga konsep makro tingkat lanjut (Dead Lane, Wave-to-Camp, dan Prioritas Laning) terinspirasi dari materi coaching BalloonDota dan PainDota.</p>
+      </div>
+      <div class="btn-row">
+        <span class="chip chip--cool">Patch 7.38 sampai 7.42</span>
+        <span class="chip">Bahasa Indonesia</span>
+      </div>
+    </header>
 
     <!-- ========================================================= -->
-    <!-- TAB 1: GAME GENERAL                                       -->
+    <!-- TAB 1: PETA DAN ROLE                                      -->
     <!-- ========================================================= -->
-    <section id="section-general" class="space-y-8 animate-fadeIn">
+    <section id="section-peta" class="tab-panel" role="tabpanel" aria-labelledby="tab-peta">
 
-      <!-- Section 1: Game General & Team -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Left Column: Original Text Content -->
-        <div class="lg:col-span-6 space-y-6">
-          <!-- Card: Game General -->
-          <div class="bg-[#131822] border border-[#242d3d] rounded-2xl p-6 shadow-xl">
-            <div class="flex items-center gap-2.5 mb-4">
-              <div class="p-2 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                <i data-lucide="globe" class="w-5 h-5"></i>
-              </div>
-              <h2 class="font-display text-xl font-bold text-white">Game General</h2>
+      <div class="panels panels--2col">
+        <!-- Left Column: Core Map & Lane Concepts -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Konsep Peta Non-Mirror dan Tim</h2>
+            <span class="chip">Dasar Permainan</span>
+          </div>
+          <p class="well-body">Dota 2 adalah game MOBA 3 lane tanpa sistem cermin (non-mirror) pada tiap timnya. Tidak seperti MOBA lain yang selalu menempatkan pemain di pojok kiri bawah, sudut pandang kamera di Dota 2 tetap sama dari tim mana pun kamu bermain.</p>
+
+          <div class="panels panels--equal-2">
+            <div class="panel panel--deep">
+              <span class="chip chip--ok">Radiant</span>
+              <p class="well-body">Berada di pojok kiri bawah (hijau). Safe lane di bawah, Mid di tengah, Offlane di atas.</p>
             </div>
-            <div class="space-y-3 text-slate-300 text-sm sm:text-base leading-relaxed">
-              <p>Dota 2 game moba yang memiliki 3 lane tanpa sistem mirror pada tiap tim nya, jadi tidak seperti moba lain yang kamu selalu spawn di pojok kiri bawah dan musuh kamu selalu spawn di pojok kanan atas. Perspektif Dota akan tetap sama dari tim manapun kamu berada.</p>
-            </div>
-            <!-- Callout: Catatan Tambahan -->
-            <div class="mt-4 p-4 rounded-xl bg-amber-950/20 border-l-4 border-amber-500 text-xs sm:text-sm text-amber-100/90 leading-relaxed">
-              <div class="flex items-center gap-1.5 font-semibold text-amber-400 mb-1">
-                <i data-lucide="info" class="w-4 h-4"></i>
-                <span>Catatan Tambahan:</span>
-              </div>
-              Karena perspektif kamera tidak dibalik (non-mirror), sudut pandang (<em>camera angle</em>) saat bermain di tim atas (Dire) akan terasa sedikit berbeda dibandingkan tim bawah (Radiant)—misalnya melihat ke arah bawah layar terasa lebih sempit karena posisi HUD di bagian bawah.
+            <div class="panel panel--deep">
+              <span class="chip chip--bad">Dire</span>
+              <p class="well-body">Berada di pojok kanan atas (merah). Safe lane di atas, Mid di tengah, Offlane di bawah.</p>
             </div>
           </div>
 
-          <!-- Card: Team -->
-          <div class="bg-[#131822] border border-[#242d3d] rounded-2xl p-6 shadow-xl">
-            <div class="flex items-center gap-2.5 mb-4">
-              <div class="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                <i data-lucide="shield" class="w-5 h-5"></i>
-              </div>
-              <h2 class="font-display text-xl font-bold text-white">Team</h2>
-            </div>
-            <div class="space-y-3 text-slate-300 text-sm sm:text-base leading-relaxed">
-              <p>Pembagian tim dota yaitu berupa:</p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-2">
-                <div class="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30 flex items-center gap-3">
-                  <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 shadow-lg shadow-emerald-500/50"></span>
-                  <span class="font-semibold text-emerald-300">"Radiant" yang berada di kiri bawah (hijau)</span>
-                </div>
-                <div class="p-3 rounded-xl bg-red-950/30 border border-red-500/30 flex items-center gap-3">
-                  <span class="w-3.5 h-3.5 rounded-full bg-red-500 shadow-lg shadow-red-500/50"></span>
-                  <span class="font-semibold text-red-300">"Dire" yang berada di kanan atas (merah)</span>
-                </div>
-              </div>
-              <p>cara untuk mengetahui bagaimana mengetahui kamu ada tim yang mana adalah dengan melihat bagian atas ketika drafting (setelah accept dan join game) jika ada di sebelah kiri maka "Radiant" dan jika di sebelah kanan maka "Dire"</p>
-            </div>
+          <p class="well-body">Cara mengetahui posisi tim saat fase drafting (setelah accept dan masuk ke lobi) adalah melihat deretan slot hero di HUD bagian atas: jika timmu berada di sebelah kiri, kamu bermain di Radiant; jika di sebelah kanan, kamu bermain di Dire.</p>
+
+          <div class="well well--accent">
+            <span class="well-title">Sudut Pandang Kamera dan Side Lane Asimetris</span>
+            <p class="well-body">Karena kamera tidak dibalik, bermain di Dire membuat pandangan ke arah bawah sedikit lebih sempit karena posisi HUD di bawah layar. Selain itu, lawanmu di Side lane bukan pemegang role yang sama: jika kamu Safe lane di Radiant (bawah), lawanmu adalah Offlaner dan Soft Support Dire. Satu-satunya lane dengan role yang sama adalah Mid lane (Pos 2 melawan Pos 2).</p>
           </div>
 
-          <!-- Card: Lane -->
-          <div class="bg-[#131822] border border-[#242d3d] rounded-2xl p-6 shadow-xl">
-            <div class="flex items-center gap-2.5 mb-4">
-              <div class="p-2 rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
-                <i data-lucide="git-branch" class="w-5 h-5"></i>
-              </div>
-              <h2 class="font-display text-xl font-bold text-white">Lane</h2>
-            </div>
-            <div class="space-y-3 text-slate-300 text-sm sm:text-base leading-relaxed">
-              <p>Seperti yang tadi sempat saya singgung, Dota memiliki 3 lane yaitu Safe lane, Mid lane, dan Offlane peletakan lane nya berbeda tiap tim,</p>
-              <ul class="space-y-2 pl-4 border-l-2 border-slate-700">
-                <li><span class="text-emerald-400 font-semibold">jika Radiant maka:</span> Safe lane di bawah, Mid di tengah, dan Offlane di atas</li>
-                <li><span class="text-red-400 font-semibold">Sebaliknya, pada Dire:</span> Safe lane di atas, Mid di tengah, dan Offlane di bawah</li>
-              </ul>
-              <p>Sehingga tidak seperti moba lainnya, pada Dota musuh di Side lane (Safe lane/Offlane) kamu bukanlah musuh dengan role yang sama, Lane yang memiliki musuh dengan role yang sama hanyalah Mid lane</p>
-              <p class="p-3 rounded-xl bg-[#19202d] border border-[#242d3d] text-slate-200">Misal, jika kamu bermain Safe lane di Radiant maka musuh kamu adalah Offlane dari tim Dire, bukan sesama safelane.</p>
-            </div>
-            <!-- Callout: Catatan Tambahan -->
-            <div class="mt-4 p-4 rounded-xl bg-sky-950/20 border-l-4 border-sky-500 text-xs sm:text-sm text-sky-100/90 leading-relaxed">
-              <div class="flex items-center gap-1.5 font-semibold text-sky-400 mb-1">
-                <i data-lucide="info" class="w-4 h-4"></i>
-                <span>Catatan Tambahan:</span>
-              </div>
-              Dinamakan <em>Safe lane</em> karena jarak dari <em>Tier 1 Tower</em> ke titik pertemuan <em>creep</em> (equilibrium) lebih dekat dan area hutannya (jungle) lebih mudah dijaga/diakses oleh tim sendiri, sehingga relatif lebih aman untuk melakukan <em>farming</em>. Sebaliknya, <em>Offlane</em> disebut juga <em>Hard lane</em> karena jarak ke tower sendiri jauh lebih panjang dan rawan terkena <em>gank</em>.
-            </div>
+          <div class="well well--cool">
+            <span class="well-title">Mengapa Disebut Safe Lane vs Hard Lane (Offlane)?</span>
+            <p class="well-body">Di Safe lane, jarak dari Tower Tier-1 ke titik pertemuan awal creep lebih dekat dan akses ke hutan (small camp untuk pull) lebih terlindungi. Di Offlane, jarak lari ke Tower Tier-1 sendiri jauh lebih panjang sehingga kamu lebih rentan terkena gank ketika wave tertarik ke arah tower musuh.</p>
           </div>
         </div>
 
-        <!-- Right Column: Interactive SVG Map Visualizer -->
-        <div class="lg:col-span-6">
-          <div class="sticky top-24 bg-[#131822] border border-[#242d3d] rounded-2xl p-5 sm:p-6 shadow-2xl">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-              <div>
-                <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Visualisasi Peta Interaktif</span>
-                <h3 class="text-lg font-bold text-white">Posisi Tim, Lane & Matchup Role</h3>
-              </div>
-              <!-- Team Switcher Buttons -->
-              <div class="flex items-center gap-2 bg-[#0b0e14] p-1.5 rounded-xl border border-[#242d3d]">
-                <button onclick="setMapTeam('radiant')" id="btn-map-radiant" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-emerald-600 text-white shadow-lg shadow-emerald-900/50">
-                  <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
-                  Radiant (Kiri Bawah)
-                </button>
-                <button onclick="setMapTeam('dire')" id="btn-map-dire" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-400 hover:text-white">
-                  <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
-                  Dire (Kanan Atas)
-                </button>
-              </div>
-            </div>
-
-            <!-- Lane Focus Filter -->
-            <div class="flex flex-wrap gap-2 mb-4">
-              <button onclick="setMapLaneFilter('all')" id="lane-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-700 text-white border border-slate-500 transition">Semua Lane</button>
-              <button onclick="setMapLaneFilter('safelane')" id="lane-filter-safelane" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#19202d] text-slate-300 border border-[#242d3d] hover:border-amber-500/50 transition">Safe Lane (Pos 1 & 5)</button>
-              <button onclick="setMapLaneFilter('midlane')" id="lane-filter-midlane" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#19202d] text-slate-300 border border-[#242d3d] hover:border-amber-500/50 transition">Mid Lane (Pos 2)</button>
-              <button onclick="setMapLaneFilter('offlane')" id="lane-filter-offlane" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#19202d] text-slate-300 border border-[#242d3d] hover:border-amber-500/50 transition">Offlane (Pos 3 & 4)</button>
-            </div>
-
-            <!-- Interactive SVG Dota 2 Map -->
-            <div class="relative w-full aspect-square max-w-[500px] mx-auto rounded-2xl overflow-hidden border-2 border-[#242d3d] bg-[#0e141b] shadow-inner">
-              <svg id="dota-map-svg" viewBox="0 0 400 400" class="w-full h-full select-none">
-                <defs>
-                  <radialGradient id="radiantGlow" cx="15%" cy="85%" r="55%">
-                    <stop offset="0%" stop-color="#22c55e" stop-opacity="0.35"/>
-                    <stop offset="100%" stop-color="#0e141b" stop-opacity="0"/>
-                  </radialGradient>
-                  <radialGradient id="direGlow" cx="85%" cy="15%" r="55%">
-                    <stop offset="0%" stop-color="#ef4444" stop-opacity="0.35"/>
-                    <stop offset="100%" stop-color="#0e141b" stop-opacity="0"/>
-                  </radialGradient>
-                  <pattern id="gridPattern" width="20" height="20" patternUnits="userSpaceOnUse">
-                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e293b" stroke-width="0.5"/>
-                  </pattern>
-                </defs>
-
-                <!-- Background & Grid -->
-                <rect width="400" height="400" fill="#0e141b"/>
-                <rect width="400" height="400" fill="url(#gridPattern)"/>
-                <rect id="glow-radiant" width="400" height="400" fill="url(#radiantGlow)"/>
-                <rect id="glow-dire" width="400" height="400" fill="url(#direGlow)" opacity="0.35"/>
-
-                <!-- River Diagonal (Top-Left to Bottom-Right) -->
-                <path d="M 35 35 Q 140 160, 200 200 T 365 365" fill="none" stroke="#0ea5e9" stroke-width="18" stroke-opacity="0.22" stroke-linecap="round"/>
-                <path d="M 35 35 Q 140 160, 200 200 T 365 365" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6,6" stroke-opacity="0.45"/>
-
-                <!-- Jungle Areas Decorative Patches -->
-                <circle cx="150" cy="280" r="35" fill="#14532d" fill-opacity="0.25" stroke="#22c55e" stroke-opacity="0.2" stroke-dasharray="3,3"/>
-                <circle cx="250" cy="120" r="35" fill="#7f1d1d" fill-opacity="0.25" stroke="#ef4444" stroke-opacity="0.2" stroke-dasharray="3,3"/>
-
-                <!-- TOP LANE PATH -->
-                <g id="svg-lane-top" class="transition-opacity duration-300 cursor-pointer" onclick="setMapLaneFilter(currentTeam === 'radiant' ? 'offlane' : 'safelane')">
-                  <path d="M 48 310 L 48 52 L 310 52" fill="none" stroke="#334155" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path id="path-top-highlight" d="M 48 310 L 48 52 L 310 52" fill="none" stroke="#eab308" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="lane-active"/>
-                  <!-- Equilibrium Clash Point Top -->
-                  <circle cx="105" cy="52" r="9" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
-                  <text x="105" y="55" text-anchor="middle" fill="#fbbf24" font-size="8" font-weight="bold">VS</text>
-                </g>
-
-                <!-- MID LANE PATH -->
-                <g id="svg-lane-mid" class="transition-opacity duration-300 cursor-pointer" onclick="setMapLaneFilter('midlane')">
-                  <line x1="75" y1="325" x2="325" y2="75" stroke="#334155" stroke-width="16" stroke-linecap="round"/>
-                  <line id="path-mid-highlight" x1="75" y1="325" x2="325" y2="75" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" class="lane-active"/>
-                  <!-- Equilibrium Clash Point Mid -->
-                  <circle cx="200" cy="200" r="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
-                  <text x="200" y="203" text-anchor="middle" fill="#38bdf8" font-size="8" font-weight="bold">VS</text>
-                </g>
-
-                <!-- BOTTOM LANE PATH -->
-                <g id="svg-lane-bot" class="transition-opacity duration-300 cursor-pointer" onclick="setMapLaneFilter(currentTeam === 'radiant' ? 'safelane' : 'offlane')">
-                  <path d="M 90 352 L 348 352 L 348 90" fill="none" stroke="#334155" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path id="path-bot-highlight" d="M 90 352 L 348 352 L 348 90" fill="none" stroke="#22c55e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="lane-active"/>
-                  <!-- Equilibrium Clash Point Bot -->
-                  <circle cx="295" cy="352" r="9" fill="#0f172a" stroke="#22c55e" stroke-width="2.5"/>
-                  <text x="295" y="355" text-anchor="middle" fill="#4ade80" font-size="8" font-weight="bold">VS</text>
-                </g>
-
-                <!-- RADIANT BASE (Bottom Left) -->
-                <g id="base-radiant" transform="translate(52, 348)">
-                  <circle r="34" fill="#14532d" stroke="#22c55e" stroke-width="3"/>
-                  <circle r="14" fill="#22c55e" fill-opacity="0.3"/>
-                  <text y="-3" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="bold">RADIANT</text>
-                  <text y="9" text-anchor="middle" fill="#86efac" font-size="7">Kiri Bawah</text>
-                </g>
-
-                <!-- DIRE BASE (Top Right) -->
-                <g id="base-dire" transform="translate(348, 52)">
-                  <circle r="34" fill="#7f1d1d" stroke="#ef4444" stroke-width="3"/>
-                  <circle r="14" fill="#ef4444" fill-opacity="0.3"/>
-                  <text y="-3" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="bold">DIRE</text>
-                  <text y="9" text-anchor="middle" fill="#fca5a5" font-size="7">Kanan Atas</text>
-                </g>
-
-                <!-- Dynamic Role & Lane Labels Layer -->
-                <g id="map-labels-layer"></g>
-              </svg>
-            </div>
-
-            <!-- Dynamic Matchup Info Box -->
-            <div id="map-info-panel" class="mt-4 p-4 rounded-xl bg-[#0b0e14] border border-[#242d3d] space-y-2.5">
-              <!-- Populated by JS -->
+        <!-- Right Column: Interactive Tactical Map Workbench -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Peta Taktis Interaktif</h2>
+            <div class="btn-row" role="group" aria-label="Pilih perspektif tim">
+              <button type="button" id="btn-map-radiant" class="btn btn--ok" aria-pressed="true" onclick="setMapTeam('radiant')">Radiant (Kiri Bawah)</button>
+              <button type="button" id="btn-map-dire" class="btn" aria-pressed="false" onclick="setMapTeam('dire')">Dire (Kanan Atas)</button>
             </div>
           </div>
+
+          <!-- Map Overlay Mode Selector -->
+          <div class="btn-row" role="group" aria-label="Mode tampilan peta">
+            <button type="button" id="mode-lanes" class="btn btn--accent-active" aria-pressed="true" onclick="setMapOverlay('lanes')">Lane dan Matchup</button>
+            <button type="button" id="mode-objectives" class="btn btn--accent-active" aria-pressed="false" onclick="setMapOverlay('objectives')">Objektif dan Rune</button>
+            <button type="button" id="mode-deadlane" class="btn btn--accent-active" aria-pressed="false" onclick="setMapOverlay('deadlane')">Dead Lane (BalloonDota)</button>
+            <button type="button" id="mode-farming" class="btn btn--accent-active" aria-pressed="false" onclick="setMapOverlay('farming')">Farming Pattern (PainDota)</button>
+          </div>
+
+          <!-- Lane Filter (Shown when lanes mode is active) -->
+          <div id="lane-filter-row" class="btn-row" role="group" aria-label="Filter fokus lane">
+            <button type="button" id="lane-filter-all" class="btn" aria-pressed="true" onclick="setMapLaneFilter('all')">Semua Lane</button>
+            <button type="button" id="lane-filter-safelane" class="btn" aria-pressed="false" onclick="setMapLaneFilter('safelane')">Safe Lane (Pos 1 dan 5)</button>
+            <button type="button" id="lane-filter-midlane" class="btn" aria-pressed="false" onclick="setMapLaneFilter('midlane')">Mid Lane (Pos 2)</button>
+            <button type="button" id="lane-filter-offlane" class="btn" aria-pressed="false" onclick="setMapLaneFilter('offlane')">Offlane (Pos 3 dan 4)</button>
+          </div>
+
+          <!-- Interactive SVG Map -->
+          <div class="map-frame">
+            <svg id="dota-map-svg" viewBox="0 0 400 400" class="map-svg" role="img" aria-label="Peta Taktis Dota 2 Interaktif dengan posisi lane, tower, objektif, dan pola farming">
+              <!-- Subtle coordinate grid -->
+              <g aria-hidden="true">
+                <line x1="80" y1="0" x2="80" y2="400" class="map-grid-line"></line>
+                <line x1="160" y1="0" x2="160" y2="400" class="map-grid-line"></line>
+                <line x1="240" y1="0" x2="240" y2="400" class="map-grid-line"></line>
+                <line x1="320" y1="0" x2="320" y2="400" class="map-grid-line"></line>
+                <line x1="0" y1="80" x2="400" y2="80" class="map-grid-line"></line>
+                <line x1="0" y1="160" x2="400" y2="160" class="map-grid-line"></line>
+                <line x1="0" y1="240" x2="400" y2="240" class="map-grid-line"></line>
+                <line x1="0" y1="320" x2="400" y2="320" class="map-grid-line"></line>
+              </g>
+
+              <!-- River Diagonal & Side Waterways (Patch 7.38+ streams) -->
+              <path d="M 48 52 Q 145 155, 200 200 T 352 348" class="map-river"></path>
+              <path d="M 48 52 Q 145 155, 200 200 T 352 348" class="map-river-center"></path>
+              <path d="M 28 190 Q 48 110, 48 52" class="map-stream"></path>
+              <path d="M 372 210 Q 352 290, 352 348" class="map-stream"></path>
+
+              <!-- Top Lane -->
+              <g id="svg-lane-top" class="map-lane-group" onclick="setMapLaneFilter(currentTeam === 'radiant' ? 'offlane' : 'safelane')">
+                <path d="M 48 310 L 48 52 L 310 52" class="map-lane-bed"></path>
+                <path id="path-top-highlight" d="M 48 310 L 48 52 L 310 52" class="map-lane-line" stroke="var(--color-warn)"></path>
+              </g>
+
+              <!-- Mid Lane -->
+              <g id="svg-lane-mid" class="map-lane-group" onclick="setMapLaneFilter('midlane')">
+                <line x1="76" y1="324" x2="324" y2="76" class="map-lane-bed"></line>
+                <line id="path-mid-highlight" x1="76" y1="324" x2="324" y2="76" class="map-lane-line" stroke="var(--color-cool)"></line>
+              </g>
+
+              <!-- Bottom Lane -->
+              <g id="svg-lane-bot" class="map-lane-group" onclick="setMapLaneFilter(currentTeam === 'radiant' ? 'safelane' : 'offlane')">
+                <path d="M 90 352 L 352 352 L 352 90" class="map-lane-bed"></path>
+                <path id="path-bot-highlight" d="M 90 352 L 352 352 L 352 90" class="map-lane-line" stroke="var(--color-ok)"></path>
+              </g>
+
+              <!-- Radiant & Dire Ancients -->
+              <g transform="translate(52, 348)">
+                <circle r="32" fill="var(--color-ok-soft)" stroke="var(--color-ok)" stroke-width="2"></circle>
+                <text y="-2" text-anchor="middle" fill="var(--color-ink)" font-size="9" font-weight="500">RADIANT</text>
+                <text y="10" text-anchor="middle" fill="var(--color-ok)" font-size="7.5">Kiri Bawah</text>
+              </g>
+              <g transform="translate(348, 52)">
+                <circle r="32" fill="var(--color-bad-soft)" stroke="var(--color-bad)" stroke-width="2"></circle>
+                <text y="-2" text-anchor="middle" fill="var(--color-ink)" font-size="9" font-weight="500">DIRE</text>
+                <text y="10" text-anchor="middle" fill="var(--color-bad)" font-size="7.5">Kanan Atas</text>
+              </g>
+
+              <!-- Dynamic Overlay Layer -->
+              <g id="map-dynamic-layer"></g>
+            </svg>
+          </div>
+
+          <!-- Legend & Map Readout Panel -->
+          <div id="map-legend-row" class="map-legend"></div>
+          <div id="map-info-panel" class="well" aria-live="polite"></div>
         </div>
       </div>
 
-      <!-- Section 2: Role & Position Priority -->
-      <div class="bg-[#131822] border border-[#242d3d] rounded-2xl p-6 shadow-xl">
-        <div class="flex items-center gap-2.5 mb-4">
-          <div class="p-2 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20">
-            <i data-lucide="users" class="w-5 h-5"></i>
-          </div>
-          <h2 class="font-display text-xl font-bold text-white">Role & Position Priority (Pos 1 - Pos 5)</h2>
-        </div>
-
-        <div class="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-          <p>Di dota terdapat 5 Role (karena tiap tim terdiri dari 5 orang), yaitu <strong>Hard Carry, Mid laner, Offlaner, Soft Support, dan Hard Support</strong></p>
-          <p>dengan kategori <strong>3 core dan 2 support</strong>, yang dimaksud core adalah yang melakukan "Farming" dan mengambil "Last Hit" dan support melakukan "Warding", "Harrassing", maupun "Stacking/Pulling"</p>
-
-          <!-- Interactive Role Cards Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-5 gap-3 my-4">
-            <!-- Pos 1 -->
-            <div class="p-4 rounded-xl bg-[#19202d] border border-amber-500/40 flex flex-col justify-between relative overflow-hidden">
-              <div class="absolute top-0 right-0 px-2.5 py-0.5 bg-amber-500 text-slate-950 font-extrabold text-xs rounded-bl-lg">POS 1</div>
-              <div>
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-400">Core • Safe Lane</span>
-                <h4 class="text-base font-bold text-white mt-0.5">Hard Carry</h4>
-                <p class="text-xs text-slate-300 mt-2">Bermain core pada Safe lane. Memiliki prioritas resource paling tinggi.</p>
-              </div>
-              <div class="mt-3 pt-2.5 border-t border-slate-700/70 text-xs text-amber-200/90">
-                <strong>Tugas:</strong> Mendapatkan resource sebanyak mungkin untuk mendapatkan item dan level sehingga bisa memenangkan war
-              </div>
-            </div>
-
-            <!-- Pos 2 -->
-            <div class="p-4 rounded-xl bg-[#19202d] border border-sky-500/40 flex flex-col justify-between relative overflow-hidden">
-              <div class="absolute top-0 right-0 px-2.5 py-0.5 bg-sky-500 text-slate-950 font-extrabold text-xs rounded-bl-lg">POS 2</div>
-              <div>
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-400">Core • Mid Lane</span>
-                <h4 class="text-base font-bold text-white mt-0.5">Mid Laner</h4>
-                <p class="text-xs text-slate-300 mt-2">Bermain core pada Mid.</p>
-              </div>
-              <div class="mt-3 pt-2.5 border-t border-slate-700/70 text-xs text-sky-200/90">
-                <strong>Tugas:</strong> Mengendalikan tempo game dengan memanfaatkan map pressure (rotasi ke lane yang perlu bantuan ketika objektif/tower di mid sudah hancur)
-              </div>
-            </div>
-
-            <!-- Pos 3 -->
-            <div class="p-4 rounded-xl bg-[#19202d] border border-orange-500/40 flex flex-col justify-between relative overflow-hidden">
-              <div class="absolute top-0 right-0 px-2.5 py-0.5 bg-orange-500 text-slate-950 font-extrabold text-xs rounded-bl-lg">POS 3</div>
-              <div>
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-orange-400">Core • Offlane</span>
-                <h4 class="text-base font-bold text-white mt-0.5">Offlaner</h4>
-                <p class="text-xs text-slate-300 mt-2">Bermain core pada offlane.</p>
-              </div>
-              <div class="mt-3 pt-2.5 border-t border-slate-700/70 text-xs text-orange-200/90">
-                <strong>Tugas:</strong> Sebisa mungkin membuat Hard Carry musuh kesusahan farming
-              </div>
-            </div>
-
-            <!-- Pos 4 -->
-            <div class="p-4 rounded-xl bg-[#19202d] border border-teal-500/40 flex flex-col justify-between relative overflow-hidden">
-              <div class="absolute top-0 right-0 px-2.5 py-0.5 bg-teal-500 text-slate-950 font-extrabold text-xs rounded-bl-lg">POS 4</div>
-              <div>
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-teal-400">Support • Offlane</span>
-                <h4 class="text-base font-bold text-white mt-0.5">Soft Support</h4>
-                <p class="text-xs text-slate-300 mt-2">Bermain support pada offlane.</p>
-              </div>
-              <div class="mt-3 pt-2.5 border-t border-slate-700/70 text-xs text-teal-200/90">
-                <strong>Tugas:</strong> Melakukan rotasi ke lane lain untuk membantu memenangkan lane
-              </div>
-            </div>
-
-            <!-- Pos 5 -->
-            <div class="p-4 rounded-xl bg-[#19202d] border border-emerald-500/40 flex flex-col justify-between relative overflow-hidden">
-              <div class="absolute top-0 right-0 px-2.5 py-0.5 bg-emerald-500 text-slate-950 font-extrabold text-xs rounded-bl-lg">POS 5</div>
-              <div>
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">Support • Safe Lane</span>
-                <h4 class="text-base font-bold text-white mt-0.5">Hard Support</h4>
-                <p class="text-xs text-slate-300 mt-2">Bermain support pada Safe lane untuk melakukan baby sitting pada hard carry. Memiliki prioritas resource paling rendah.</p>
-              </div>
-              <div class="mt-3 pt-2.5 border-t border-slate-700/70 text-xs text-emerald-200/90">
-                <strong>Tugas:</strong> Melakukan baby sitting pada hard carry
-              </div>
-            </div>
-          </div>
-
-          <p>karena resource (seperti creep, jungle, dan objektif) di dota terbatas, tiap role memiliki prioritas mendapatkan resource yang berbeda, biasanya di dota sering dikenal sepagai "Position" atau "pos"</p>
-          <p>jadi jika kamu bermain Offlaner (Pos 3) dan ketika terdapat jungle camp serta Mid Laner (Pos 2) ada di dekat mu, lebih di prioritaskan agar jungle camp tersebut diambil oleh Mid Laner. tentu saja dengan beberapa pengecualian, contoh: ketika timer akan reset (hampir bulat 1 menit) yang mana camp tersebut akan respawn kembali, atau ketika role yang memiliki prioritas lebih tinggi berada di dekatmu</p>
-        </div>
-
-        <!-- Callout: Catatan Tambahan -->
-        <div class="mt-4 p-4 rounded-xl bg-purple-950/20 border-l-4 border-purple-500 text-xs sm:text-sm text-purple-100/90 leading-relaxed">
-          <div class="flex items-center gap-1.5 font-semibold text-purple-400 mb-1">
-            <i data-lucide="info" class="w-4 h-4"></i>
-            <span>Catatan Tambahan:</span>
-          </div>
-          Pembagian <em>Position</em> (Pos 1–5) ini sangat dinamis di pertengahan hingga akhir game. Sebagai contoh, jika <em>Offlaner</em> (Pos 3) sedang sangat kaya dan selangkah lagi mendapatkan <em>item</em> krusial seperti <em>Blink Dagger</em>, <em>Hard Carry</em> (Pos 1) atau <em>Mid Laner</em> (Pos 2) bisa saja mengalah memberikan beberapa <em>creep</em> agar tim bisa segera memulai <em>teamfight</em>.
+      <!-- Section 2: Role & Position Priority Dossier -->
+      <div class="section-head">
+        <div class="section-head-copy">
+          <h2>Prioritas Resource dan Tugas Tiap Role (Pos 1 sampai Pos 5)</h2>
+          <p class="section-desc">Karena gold dan XP di peta terbatas, tim membagi prioritas pengambilan resource dari Pos 1 hingga Pos 5. Klik tiap role untuk melihat tugas nyata di laning, mid-game, serta perbandingan kebiasaan autopilot vs high-MMR.</p>
         </div>
       </div>
 
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- TAB 2: GAME MECHANICS (OBJEKTIF & TIMER SIMULATOR)        -->
-    <!-- ========================================================= -->
-    <section id="section-mechanics" class="hidden space-y-8 animate-fadeIn">
-
-      <!-- Interactive Timer Simulator Card -->
-      <div class="bg-[#131822] border border-[#242d3d] rounded-2xl p-6 shadow-2xl">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[#242d3d]">
-          <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Simulasi & Kalkulator Waktu</span>
-            <h2 class="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <i data-lucide="timer" class="w-6 h-6 text-amber-400"></i>
-              Dota 2 Objective Timer Simulator
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">Geser slider waktu atau jalankan simulasi untuk melihat objektif yang aktif, siklus Siang/Malam, dan hitung mundur Creep/Jungle.</p>
-          </div>
-
-          <!-- Play / Pause & Quick Jump Controls -->
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="toggleTimerPlay()" id="btn-timer-play" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition shadow-lg shadow-emerald-950/50">
-              <i data-lucide="play" class="w-4 h-4"></i>
-              <span>Mulai Simulasi</span>
-            </button>
-            <button onclick="setGameSeconds(0)" class="px-3 py-2.5 rounded-xl bg-[#19202d] hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-[#242d3d] transition">
-              00:00
-            </button>
-            <button onclick="setGameSeconds(120)" class="px-3 py-2.5 rounded-xl bg-[#19202d] hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-[#242d3d] transition">
-              02:00
-            </button>
-            <button onclick="setGameSeconds(300)" class="px-3 py-2.5 rounded-xl bg-[#19202d] hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-[#242d3d] transition">
-              05:00
-            </button>
-            <button onclick="setGameSeconds(420)" class="px-3 py-2.5 rounded-xl bg-[#19202d] hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-[#242d3d] transition">
-              07:00
-            </button>
-            <button onclick="setGameSeconds(900)" class="px-3 py-2.5 rounded-xl bg-[#19202d] hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-[#242d3d] transition">
-              15:00
-            </button>
-          </div>
+      <div class="panels panels--sidebar">
+        <!-- Role Selector Sidebar -->
+        <div class="role-list" role="tablist" aria-label="Pilih Position Role">
+          <button type="button" role="tab" id="role-btn-1" class="role-item-btn" aria-selected="true" onclick="selectRole(1)">
+            <span><strong>Pos 1: Hard Carry</strong><br><span class="panel-meta">Core di Safe Lane</span></span>
+            <span class="chip chip--accent">Prioritas 1</span>
+          </button>
+          <button type="button" role="tab" id="role-btn-2" class="role-item-btn" aria-selected="false" onclick="selectRole(2)">
+            <span><strong>Pos 2: Mid Laner</strong><br><span class="panel-meta">Core di Mid Lane</span></span>
+            <span class="chip chip--cool">Prioritas 2</span>
+          </button>
+          <button type="button" role="tab" id="role-btn-3" class="role-item-btn" aria-selected="false" onclick="selectRole(3)">
+            <span><strong>Pos 3: Offlaner</strong><br><span class="panel-meta">Core di Offlane</span></span>
+            <span class="chip chip--warn">Prioritas 3</span>
+          </button>
+          <button type="button" role="tab" id="role-btn-4" class="role-item-btn" aria-selected="false" onclick="selectRole(4)">
+            <span><strong>Pos 4: Soft Support</strong><br><span class="panel-meta">Support di Offlane</span></span>
+            <span class="chip">Prioritas 4</span>
+          </button>
+          <button type="button" role="tab" id="role-btn-5" class="role-item-btn" aria-selected="false" onclick="selectRole(5)">
+            <span><strong>Pos 5: Hard Support</strong><br><span class="panel-meta">Support di Safe Lane</span></span>
+            <span class="chip chip--ok">Prioritas 5</span>
+          </button>
         </div>
 
-        <!-- Digital Clock Display & Slider -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-center">
-          <!-- Clock & Day/Night Badge -->
-          <div class="lg:col-span-4 bg-[#0b0e14] border border-[#242d3d] rounded-2xl p-5 flex flex-col items-center justify-center text-center">
-            <div id="day-night-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 mb-2">
-              <i data-lucide="sun" class="w-3.5 h-3.5"></i>
-              <span>SIANG (Daytime)</span>
-            </div>
-            <div id="clock-display" class="font-mono text-4xl sm:text-5xl font-extrabold text-white tracking-wider">
-              00:00
-            </div>
-            <div class="mt-3 w-full grid grid-cols-2 gap-2 text-xs">
-              <div class="p-2 rounded-lg bg-[#131822] border border-[#242d3d]">
-                <span class="text-slate-400 block">Creep Spawn</span>
-                <span id="creep-countdown" class="font-mono font-bold text-sky-400 text-sm">00:00 (NOW!)</span>
-              </div>
-              <div class="p-2 rounded-lg bg-[#131822] border border-[#242d3d]">
-                <span class="text-slate-400 block">Jungle Respawn</span>
-                <span id="jungle-countdown" class="font-mono font-bold text-emerald-400 text-sm">01:00</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Slider & Active Events Feed -->
-          <div class="lg:col-span-8 space-y-4">
-            <div>
-              <div class="flex justify-between text-xs text-slate-400 mb-2">
-                <span>00:00 (Game Start)</span>
-                <span>15:00 (Tormentor)</span>
-                <span>30:00</span>
-                <span>45:00</span>
-                <span>60:00 (Late Game)</span>
-              </div>
-              <input type="range" id="time-slider" min="0" max="3600" step="1" value="0" oninput="onSliderChange(this.value)" class="w-full">
-            </div>
-
-            <!-- Live Active Events Banner -->
-            <div class="p-4 rounded-xl bg-[#0b0e14] border border-[#242d3d]">
-              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5 flex items-center gap-1.5">
-                <i data-lucide="bell-ring" class="w-4 h-4 text-amber-400"></i>
-                <span>Status Objektif Pada Detik Ini:</span>
-              </div>
-              <div id="active-objectives-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <!-- Dynamically rendered -->
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Original Text Content: Objektif & Farming Efficiency -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 bg-[#131822] border border-[#242d3d] rounded-2xl p-6 shadow-xl">
-          <div class="flex items-center gap-2.5 mb-4">
-            <div class="p-2 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
-              <i data-lucide="target" class="w-5 h-5"></i>
-            </div>
-            <h2 class="font-display text-xl font-bold text-white">Objektif</h2>
-          </div>
-          <p class="text-slate-300 text-sm sm:text-base mb-4">Objektif pada Dota 2 terikat erat dengan timer.</p>
-
-          <div class="space-y-2.5 text-sm">
-            <div class="p-3 rounded-xl bg-[#19202d] border border-[#242d3d] flex items-center justify-between gap-3">
-              <span class="text-slate-200">Kontes <strong>Bounty Rune</strong> pada timer menit 0.</span>
-              <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-mono text-xs font-bold shrink-0">00:00</span>
-            </div>
-            <div class="p-3 rounded-xl bg-[#19202d] border border-[#242d3d] flex items-center justify-between gap-3">
-              <span class="text-slate-200"><span class="text-sky-400 font-semibold">[Mid]</span> Melakukan Kontes <strong>Water Rune</strong> tiap 2 menit (selama 4 menit awal).</span>
-              <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 font-mono text-xs font-bold shrink-0">02:00 & 04:00</span>
-            </div>
-            <div class="p-3 rounded-xl bg-[#19202d] border border-[#242d3d] flex items-center justify-between gap-3">
-              <span class="text-slate-200"><span class="text-sky-400 font-semibold">[Mid]</span> Melakukan Kontes <strong>Power Rune</strong> tiap 2 menit (setelah menit ke 4).</span>
-              <span class="px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 font-mono text-xs font-bold shrink-0">06:00, 08:00...</span>
-            </div>
-            <div class="p-3 rounded-xl bg-[#19202d] border border-[#242d3d] flex items-center justify-between gap-3">
-              <span class="text-slate-200"><span class="text-emerald-400 font-semibold">[SideLane]</span> Melakukan Kontes <strong>Healing Lotus</strong> tiap 3 menit.</span>
-              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold shrink-0">Tiap 03:00</span>
-            </div>
-            <div class="p-3 rounded-xl bg-[#19202d] border border-[#242d3d] flex items-center justify-between gap-3">
-              <span class="text-slate-200"><span class="text-amber-400 font-semibold">[Mid(kalau bottle) atau SideLane]</span> Mengambil <strong>Bounty Rune</strong> tiap 4 menit.</span>
-              <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-mono text-xs font-bold shrink-0">Tiap 04:00</span>
-            </div>
-            <div class="p-3 rounded-xl bg-[#19202d] border border-[#242d3d] flex items-center justify-between gap-3">
-              <span class="text-slate-200">Melakukan push tower (dengan bantuan <strong>Catapult Wave</strong>) tiap 5 menit.</span>
-              <span class="px-2.5 py-1 rounded-lg bg-orange-500/20 text-orange-300 font-mono text-xs font-bold shrink-0">Tiap 05:00</span>
-            </div>
-            <div class="p-3 rounded-xl bg-[#19202d] border border-[#242d3d] flex items-center justify-between gap-3">
-              <span class="text-slate-200"><span class="text-emerald-400 font-semibold">[SideLane]</span> Melakukan Kontes <strong>Shrine of Wisdom</strong> tiap 7 menit.</span>
-              <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 font-mono text-xs font-bold shrink-0">Tiap 07:00</span>
-            </div>
-            <div class="p-3 rounded-xl bg-[#19202d] border border-[#242d3d] flex items-center justify-between gap-3">
-              <span class="text-slate-200">Melakukan <strong>Tormentor</strong> tiap 15 menit (Jika kuat).</span>
-              <span class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-300 font-mono text-xs font-bold shrink-0">15:00+</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Column: Farming Efficiency & Catatan Tambahan -->
-        <div class="lg:col-span-5 space-y-6">
-          <div class="bg-[#131822] border border-[#242d3d] rounded-2xl p-6 shadow-xl">
-            <div class="flex items-center gap-2.5 mb-4">
-              <div class="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                <i data-lucide="sprout" class="w-5 h-5"></i>
-              </div>
-              <h3 class="font-display text-lg font-bold text-white">Efisiensi Farming</h3>
-            </div>
-            <p class="text-slate-300 text-sm mb-3">adapun objektif lain untuk efisiensi farming seperti:</p>
-            <ul class="space-y-3 text-sm text-slate-300 leading-relaxed">
-              <li class="p-3.5 rounded-xl bg-[#19202d] border border-[#242d3d]">
-                <strong class="text-white block mb-1">Creepwave Spawn (Tiap 30 Detik)</strong>
-                Creepwave spawn tiap 30 detik, dan akan bertemu di lane equilibrium sekitar 19 detik setelah spawn untuk mid dan <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">? detik</span> setelah spawn untuk side lane secara default (bagian titik tengah lane)
-              </li>
-              <li class="p-3.5 rounded-xl bg-[#19202d] border border-[#242d3d]">
-                <strong class="text-white block mb-1">Jungle Camp Spawn (Tiap 1 Menit)</strong>
-                Jungle Camp spawn tiap 1 menit dan dapat spawn ketika tidak ada unit pada area kotak spawn
-              </li>
-              <li class="p-3.5 rounded-xl bg-[#19202d] border border-[#242d3d]">
-                <strong class="text-white">Outpost</strong> milik musuh dapat diambil alih setelah salah satu Tower Tier-2 musuh hancur.
-                <div class="mt-2.5 p-3 rounded-lg bg-sky-950/30 border-l-4 border-sky-500 text-xs text-sky-100/90 leading-relaxed">
-                  <div class="flex items-center gap-1.5 font-semibold text-sky-400 mb-0.5">
-                    <i data-lucide="info" class="w-3.5 h-3.5"></i>
-                    <span>Catatan Tambahan:</span>
-                  </div>
-                  Outpost terletak di area <em>main jungle</em> masing-masing tim. Mengambil alih Outpost akan memberikan <em>vision</em> (jarak pandang) di area <em>jungle</em> sekitar serta berfungsi sebagai titik tujuan <em>Teleport</em> (TP) bagi rekan satu tim untuk mempercepat rotasi dan mengontrol peta.
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Callout: Catatan Tambahan (Jawaban & Info Pelengkap Timer) -->
-          <div class="p-5 rounded-2xl bg-amber-950/20 border-l-4 border-amber-500 text-xs sm:text-sm text-amber-100/90 leading-relaxed space-y-3 shadow-lg">
-            <div class="flex items-center gap-1.5 font-bold text-amber-400 text-sm">
-              <i data-lucide="info" class="w-4 h-4"></i>
-              <span>Catatan Tambahan (Jawaban & Info Pelengkap Timer):</span>
-            </div>
-            <ul class="space-y-2.5 list-disc pl-4">
-              <li>
-                <strong>Waktu Pertemuan Creep Side Lane (<code>? detik</code>):</strong> Di <em>side lane</em> (Safe lane & Offlane), <em>creepwave</em> bertemu secara default di titik tengah lane sekitar <strong>28–30 detik</strong> setelah <em>spawn</em> (tepat saat gelombang <em>creep</em> berikutnya baru muncul di <em>base</em>, yaitu di detik <code>:00</code> dan <code>:30</code>).
-              </li>
-              <li>
-                <strong>Day / Night Cycle (Tiap 5 Menit):</strong> Pergantian siang dan malam terjadi setiap <strong>5 menit</strong> (00:00 Siang, 05:00 Malam, 10:00 Siang, dst.). Saat malam hari, jarak pandang (<em>vision</em>) sebagian besar hero berkurang drastis sehingga waktu ini sangat ideal bagi <em>Support</em> atau <em>Mid laner</em> untuk melakukan <em>gank</em> (menyergap) ke lane lain.
-              </li>
-              <li>
-                <strong>Roshan & Aegis of the Immortal:</strong> Roshan sudah ada sejak menit 0, namun biasanya mulai dikontes pada menit <strong>15–25 ke atas</strong> tergantung kekuatan <em>lineup</em> tim. Setelah mati, Roshan akan <em>respawn</em> secara acak antara <strong>8 hingga 11 menit</strong> kemudian. Selain menjatuhkan <em>Aegis</em> (nyawa kedua), Roshan kedua dan seterusnya juga menjatuhkan <em>Cheese</em>, <em>Refresher Shard</em>, atau <em>Aghanim's Blessing</em>.
-              </li>
-              <li>
-                <strong>Twin Gates:</strong> Portal di ujung pojok kiri atas dan kanan bawah peta (dekat area <em>Healing Lotus</em>) yang bisa digunakan kapan saja sejak menit 0 untuk berpindah langsung antara <em>Safe lane</em> dan <em>Offlane</em> dengan menggunakan sejumlah kecil Mana.
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- TAB 3: MIKRO & MAKRO (FILTER & CHECKLIST INTERAKTIF)      -->
-    <!-- ========================================================= -->
-    <section id="section-micromacro" class="hidden space-y-8 animate-fadeIn">
-
-      <!-- Introduction Card (Exact Text from User) -->
-      <div class="bg-[#131822] border border-[#242d3d] rounded-2xl p-6 shadow-xl">
-        <div class="flex items-center gap-2.5 mb-4">
-          <div class="p-2 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
-            <i data-lucide="brain-circuit" class="w-5 h-5"></i>
-          </div>
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Mikro dan Makro</h2>
-        </div>
-
-        <div class="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-          <p>Mekanik dasar game pada Dota dapat dibagi menjadi 2 seperti moba pada umumnya, yaitu <strong>"Mikro"</strong> dan <strong>"Makro"</strong></p>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-2">
-            <div class="p-4 rounded-xl bg-rose-950/20 border border-rose-500/30">
-              <div class="flex items-center gap-2 text-rose-400 font-bold mb-1">
-                <i data-lucide="crosshair" class="w-4 h-4"></i>
-                <span>Mekanik "Mikro"</span>
-              </div>
-              <p class="text-sm text-slate-200">Mekanik "Mikro" adalah kemampuan mekanis jari, refleks, dan penguasaan detail teknis terhadap hero yang sedang dimainkan dalam situasi jarak dekat (skirmish atau teamfight).</p>
-            </div>
-            <div class="p-4 rounded-xl bg-sky-950/20 border border-sky-500/30">
-              <div class="flex items-center gap-2 text-sky-400 font-bold mb-1">
-                <i data-lucide="compass" class="w-4 h-4"></i>
-                <span>Mekanik "Makro"</span>
-              </div>
-              <p class="text-sm text-slate-200">Mekanik "Makro" adalah pemahaman permainan (game sense), pembacaan peta (map awareness), dan strategi jangka panjang untuk menghancurkan Ancient musuh.</p>
-            </div>
-          </div>
-
-          <p>Menurut saya, hal yang dapat membuat kamu memiliki performa yang konsisten dan dapat meningkatkan chance untuk menang kamu adalah dengan menguasai Makro, karena berdasarkan pengalaman saya, Mikro dapat dengan natural dipelajari/dipahami seiring kamu konsisten bermain suatu hero / role. Akan tetapi untuk Makro, perlu untuk mempelajari untuk mengetahui dasar dari cara melakukannya serta dengan ataupun tanpa sadar dapat meingimplementasikannya kedalam gameplay kamu secara konsisten.</p>
-
-          <p>Hal ini dikarenakan ketika bermain kamu akan lebih fokus terhadap apa yang ada di depan mu sehingga sering lupa untuk mengimplementasikan Makro secara konsisten, Untuk membuktikannya cara paling mudah dan ampuh adalah coba download replay dari salah satu game kamu (disarankan game yang kalah), dan coba perhatikan pergerakan/aksi yang kamu lakukan. Biasanya kamu akan merasa seperti <span class="italic text-amber-300">"Kok aku gak ngelakuin ini ya?"</span>, <span class="italic text-amber-300">"kok pas ini aku diem / muter2 ga jelas ya?"</span>, <span class="italic text-amber-300">"harusnya aku ..."</span>, dan sebagainya.</p>
-
-          <p class="font-medium text-white">Mikro dan Makro sendiri terdiri dari beberapa layer mulai dari yang paling mudah sampai yang termasuk agak susah dan perlu konsistensi, jika harus diurut kan dari yang paling mudah dipelajari dan diimplementasikan, menurut saya akan saya urutkan menjadi seperti berikut:</p>
-        </div>
-      </div>
-
-      <!-- Interactive Progress Tracker & Filter Bar -->
-      <div class="bg-[#131822] border border-[#242d3d] rounded-2xl p-5 sm:p-6 shadow-xl">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
-          <div>
-            <h3 class="text-lg font-bold text-white flex items-center gap-2">
-              <i data-lucide="check-square" class="w-5 h-5 text-emerald-400"></i>
-              Checklist Penguasaan Layer Mekanik (Termudah → Tersulit)
-            </h3>
-            <p class="text-xs text-slate-400 mt-0.5">Centang mekanik yang sudah kamu kuasai untuk melacak progres belajarmu (tersimpan otomatis di browser).</p>
-          </div>
-
-          <!-- Filter Buttons -->
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="setMechanicFilter('all')" id="mech-filter-all" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition">
-              Semua (13)
-            </button>
-            <button onclick="setMechanicFilter('mikro')" id="mech-filter-mikro" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#19202d] text-rose-400 border border-rose-500/30 hover:bg-rose-950/30 transition">
-              Mikro (7 Layer)
-            </button>
-            <button onclick="setMechanicFilter('makro')" id="mech-filter-makro" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#19202d] text-sky-400 border border-sky-500/30 hover:bg-sky-950/30 transition">
-              Makro (6 Layer)
-            </button>
-            <button onclick="resetMechanicChecklist()" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white bg-[#0b0e14] border border-[#242d3d] transition" title="Reset Checklist">
-              Reset
-            </button>
-          </div>
-        </div>
-
-        <!-- Progress Bars -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <div class="p-3.5 rounded-xl bg-[#0b0e14] border border-[#242d3d]">
-            <div class="flex justify-between text-xs mb-1.5">
-              <span class="font-semibold text-slate-300">Total Penguasaan</span>
-              <span id="prog-total-text" class="font-mono font-bold text-amber-400">0 / 13 (0%)</span>
-            </div>
-            <div class="w-full h-2.5 bg-[#19202d] rounded-full overflow-hidden">
-              <div id="prog-total-bar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-400 transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-[#0b0e14] border border-[#242d3d]">
-            <div class="flex justify-between text-xs mb-1.5">
-              <span class="font-semibold text-rose-300">Layer Mikro</span>
-              <span id="prog-mikro-text" class="font-mono font-bold text-rose-400">0 / 7 (0%)</span>
-            </div>
-            <div class="w-full h-2.5 bg-[#19202d] rounded-full overflow-hidden">
-              <div id="prog-mikro-bar" class="h-full bg-rose-500 transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-[#0b0e14] border border-[#242d3d]">
-            <div class="flex justify-between text-xs mb-1.5">
-              <span class="font-semibold text-sky-300">Layer Makro</span>
-              <span id="prog-makro-text" class="font-mono font-bold text-sky-400">0 / 6 (0%)</span>
-            </div>
-            <div class="w-full h-2.5 bg-[#19202d] rounded-full overflow-hidden">
-              <div id="prog-makro-bar" class="h-full bg-sky-500 transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Checklist Cards Container -->
-        <div id="mechanics-cards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Role Dossier Detail -->
+        <div id="role-detail-panel" class="panel" aria-live="polite">
           <!-- Populated by JS -->
         </div>
+      </div>
 
-        <!-- Callout: Catatan Tambahan (Poin Pelengkap Mikro & Makro) -->
-        <div class="mt-6 p-5 rounded-2xl bg-sky-950/20 border-l-4 border-sky-500 text-xs sm:text-sm text-sky-100/90 leading-relaxed space-y-2.5">
-          <div class="flex items-center gap-1.5 font-bold text-sky-400 text-sm">
-            <i data-lucide="info" class="w-4 h-4"></i>
-            <span>Catatan Tambahan (Poin Pelengkap Mikro & Makro):</span>
-          </div>
-          <ul class="space-y-2 list-disc pl-4">
-            <li>
-              <strong>Tambahan Mikro — Item & Cooldown Checking:</strong> Membiasakan diri mengklik hero musuh saat terlihat di peta untuk mengecek isi <em>inventory</em> mereka (misalnya mendeteksi apakah lawan sudah punya <em>Blink Dagger</em>, <em>Black King Bar</em>, atau membawa <em>Observer Ward</em>) sebelum memutuskan untuk menyerang.
-            </li>
-            <li>
-              <strong>Tambahan Makro — Buyback Management:</strong> Menyimpan sejumlah <em>gold</em> cadangan di fase <em>late game</em> (menit 35+) agar bisa hidup kembali secara instan (<em>Buyback</em>) untuk mempertahankan <em>High Ground</em> atau membalikkan keadaan saat <em>teamfight</em> penentuan.
-            </li>
-            <li>
-              <strong>Tambahan Makro — Smoke of Deceit Usage:</strong> Menggunakan item <em>Smoke of Deceit</em> bersama tim untuk bergerak menembus <em>Observer Ward</em> musuh tanpa terdeteksi demi menculik hero inti lawan (<em>pick-off</em>) atau menyelinap ke area Roshan.
-            </li>
-          </ul>
+      <div class="well well--accent">
+        <span class="well-title">Aturan Pengecualian dan Dinamika Prioritas Position</span>
+        <p class="well-body">Jika kamu bermain Offlaner (Pos 3) dan ada Jungle Camp di dekat Mid Laner (Pos 2), prioritaskan camp tersebut untuk Mid Laner. Pengecualiannya: saat waktu hampir menyentuh menit bulat (misal detik :50 ke atas) sehingga camp akan respawn kembali, atau saat core dengan prioritas lebih tinggi <strong>tidak</strong> berada di dekatmu. Di pertengahan hingga akhir game, prioritas ini juga bisa berubah dinamis: misalnya jika Pos 3 hanya kurang 200 gold menuju Blink Dagger, Pos 1 atau Pos 2 dapat mengalah sejenak agar tim segera punya inisiasi teamfight.</p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: TIMER OBJEKTIF DAN SIKLUS PETA                     -->
+    <!-- ========================================================= -->
+    <section id="section-timer" class="tab-panel" role="tabpanel" aria-labelledby="tab-timer" hidden>
+
+      <div class="section-head">
+        <div class="section-head-copy">
+          <h2>Simulator Jam Objektif Dota 2</h2>
+          <p class="section-desc">Geser slider waktu atau jalankan simulasi untuk melatih kesadaran timing objektif, jendela stacking jungle, siklus siang/malam, serta lokasi pit Roshan.</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btn-timer-play" class="btn btn--primary" onclick="toggleTimerPlay()">Mulai Simulasi</button>
+          <button type="button" id="btn-speed-1" class="btn" aria-pressed="true" onclick="setTimerSpeed(1)">1x</button>
+          <button type="button" id="btn-speed-5" class="btn" aria-pressed="false" onclick="setTimerSpeed(5)">5x</button>
+          <button type="button" id="btn-speed-15" class="btn" aria-pressed="false" onclick="setTimerSpeed(15)">15x</button>
         </div>
       </div>
 
+      <!-- Clock Telemetry & Objective Radar -->
+      <div class="panels panels--2col">
+        <!-- Left: Clock & Telemetry -->
+        <div class="panel panel--deep">
+          <div class="panel-header">
+            <span id="day-night-badge" class="chip chip--accent">Siang (Daytime)</span>
+            <span id="roshan-pit-badge" class="chip chip--cool">Roshan: Bottom River Pit</span>
+          </div>
+
+          <div>
+            <div id="clock-display" class="reading">00:00</div>
+            <p id="phase-label" class="panel-meta" style="margin-top: var(--space-xs);">Fase Awal (Persiapan Menit 00:00)</p>
+          </div>
+
+          <div class="panels panels--equal-2">
+            <div class="panel">
+              <span class="panel-meta">Creepwave Spawn</span>
+              <span id="creep-countdown" class="measured" style="color: var(--color-cool);">00:00 (Spawn)</span>
+              <span id="creep-special-note" class="panel-meta">Wave normal</span>
+            </div>
+            <div class="panel">
+              <span class="panel-meta">Jungle Camp Respawn</span>
+              <span id="jungle-countdown" class="measured" style="color: var(--color-ok);">01:00 lagi</span>
+              <span id="stack-alert-note" class="panel-meta">Window stack di :53 sampai :55</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="time-slider" class="visually-hidden">Atur waktu simulasi pertandingan dalam detik</label>
+            <input type="range" id="time-slider" class="range-slider" min="0" max="3600" step="1" value="0" oninput="onSliderChange(this.value)">
+            <div class="scale-ticks">
+              <span>00:00</span>
+              <span>15:00</span>
+              <span>30:00</span>
+              <span>45:00</span>
+              <span>60:00</span>
+            </div>
+          </div>
+
+          <div class="btn-row" aria-label="Lompat cepat ke menit penting">
+            <button type="button" class="btn" onclick="setGameSeconds(0)">00:00</button>
+            <button type="button" class="btn" onclick="setGameSeconds(120)">02:00</button>
+            <button type="button" class="btn" onclick="setGameSeconds(180)">03:00</button>
+            <button type="button" class="btn" onclick="setGameSeconds(300)">05:00</button>
+            <button type="button" class="btn" onclick="setGameSeconds(360)">06:00</button>
+            <button type="button" class="btn" onclick="setGameSeconds(420)">07:00</button>
+            <button type="button" class="btn" onclick="setGameSeconds(900)">15:00</button>
+            <button type="button" class="btn" onclick="setGameSeconds(1200)">20:00</button>
+            <button type="button" class="btn" onclick="setGameSeconds(2100)">35:00</button>
+          </div>
+        </div>
+
+        <!-- Right: Live Objective Radar -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Radar Status Objektif</h3>
+            <span class="panel-meta">Sinkron dengan jam simulasi</span>
+          </div>
+          <div id="active-objectives-list" class="radar-grid">
+            <!-- Populated by JS -->
+          </div>
+          <div id="timer-coach-tip" class="well well--cool">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified Objective & Farming Mechanics Table -->
+      <div class="panels">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Referensi Lengkap Timer Objektif dan Efisiensi Peta</h2>
+            <span class="chip chip--cool">Terisi penuh dan terverifikasi</span>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Objektif atau Mekanik</th>
+                  <th>Jadwal Waktu</th>
+                  <th>Area Peta</th>
+                  <th>Detail Mekanik dan Tips Praktis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Objektif"><strong>Bounty Rune</strong></td>
+                  <td data-label="Jadwal" class="measured">00:00 lalu tiap 04:00</td>
+                  <td data-label="Area">Sungai (00:00) dan Jungle</td>
+                  <td data-label="Detail">Di 00:00 muncul 4 rune (2 sungai + 2 jungle). Setelah itu muncul tiap 4 menit (04:00, 08:00, …) di jungle masing-masing tim dan tidak hilang (bisa menumpuk).</td>
+                </tr>
+                <tr>
+                  <td data-label="Objektif"><strong>Water Rune (Mid)</strong></td>
+                  <td data-label="Jadwal" class="measured">02:00 dan 04:00</td>
+                  <td data-label="Area">Kedua spot sungai Mid</td>
+                  <td data-label="Detail">Memulihkan HP dan Mana serta mengisi 2 charge Bottle. Pastikan mendorong wave Mid di 01:45 dan 03:45 sebelum mengambil rune.</td>
+                </tr>
+                <tr>
+                  <td data-label="Objektif"><strong>Power Rune (Mid)</strong></td>
+                  <td data-label="Jadwal" class="measured">06:00 lalu tiap 02:00</td>
+                  <td data-label="Area">Salah satu spot sungai Mid</td>
+                  <td data-label="Detail">Muncul acak di Top atau Bot sungai (Amplify Damage, Arcane, Haste, Illusion, Invisibility, Regeneration, Shield). Support wajib membantu Mid mengontrol salah satu sisi di 05:50.</td>
+                </tr>
+                <tr>
+                  <td data-label="Objektif"><strong>Healing Lotus Pool</strong></td>
+                  <td data-label="Jadwal" class="measured">Tiap 03:00 (maks 6)</td>
+                  <td data-label="Area">Ujung sisi Barat dan Timur</td>
+                  <td data-label="Detail">Berdiri di radius 350 unit untuk memetik (1,5 detik untuk lotus pertama). Pengambilan terhenti jika ada hero musuh di dalam area kolam. Berkembang menjadi Great dan Greater Lotus di late game.</td>
+                </tr>
+                <tr>
+                  <td data-label="Objektif"><strong>Catapult dan Flagbearer</strong></td>
+                  <td data-label="Jadwal" class="measured">Flagbearer 02:00+ (60d) / Siege tiap 05:00</td>
+                  <td data-label="Area">Seluruh 3 Lane</td>
+                  <td data-label="Detail">Flagbearer creep memberi bonus aura regen dan gold ke sekitar saat dibunuh. Catapult (Siege Creep) tiap 5 menit efektif untuk menggempur Tower Tier-1 musuh.</td>
+                </tr>
+                <tr>
+                  <td data-label="Objektif"><strong>Shrine of Wisdom</strong></td>
+                  <td data-label="Jadwal" class="measured">Tiap 07:00 (07:00, 14:00, …)</td>
+                  <td data-label="Area">Area Offlane Jungle / Stream</td>
+                  <td data-label="Detail">Menggantikan Wisdom Rune sejak Patch 7.38. Berdiri di radius 300 unit hingga selesai terisi untuk mendapatkan XP besar bagi diri sendiri dan rekan dengan XP terendah. Timer berhenti jika ada musuh di radius.</td>
+                </tr>
+                <tr>
+                  <td data-label="Objektif"><strong>Roshan Pit (Sungai)</strong></td>
+                  <td data-label="Jadwal" class="measured">Ada sejak 00:00, Respawn 8 sampai 11m</td>
+                  <td data-label="Area">Top / Bot Sungai (berpindah tiap 5m dari 15:00)</td>
+                  <td data-label="Detail">Dimulai di Bottom Pit. Mulai menit 15:00 berpindah antara Top dan Bottom pit mengikuti siklus Siang/Malam. Menjatuhkan Aegis of the Immortal, lalu Cheese, Refresher Shard, atau Aghanim’s Blessing di kill berikutnya.</td>
+                </tr>
+                <tr>
+                  <td data-label="Objektif"><strong>Tormentor dan Neutral</strong></td>
+                  <td data-label="Jadwal" class="measured">Tormentor 15:00 atau 20:00 (respawn 10m)</td>
+                  <td data-label="Area">Sudut peta berlawanan Roshan</td>
+                  <td data-label="Detail">Patch 7.42 memajukan spawn Tormentor ke 15:00 (20:00 di Patch 7.39 sampai 7.41), memberi Aghanim’s Shard ke hero net worth terendah. Neutral items menggunakan sistem Madstone dan Tier (Tier 1 awal game hingga Tier 4/5).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Creep Equilibrium & Pulling/Stacking Reference -->
+      <div class="panels panels--3col">
+        <div class="panel">
+          <h3 class="panel-title">Pertemuan Creepwave (Terisi)</h3>
+          <p class="well-body">Creepwave muncul setiap <span class="measured">30 detik</span> (:00 dan :30). Di <strong>Mid lane</strong>, wave bertemu di sungai sekitar <span class="measured">19 sampai 20 detik</span> setelah spawn.</p>
+          <p class="well-body">Di <strong>Side lane</strong> (Safe lane dan Offlane), wave bertemu di sekitar <span class="measured">28 sampai 30 detik</span> setelah spawn. Hingga menit <span class="measured">07:30</span>, creep Safe lane berjalan sedikit lebih cepat dan Offlane sedikit lebih lambat agar pertemuan awal tetap lebih dekat ke tower Safe lane.</p>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">Timing Pulling dan Stacking</h3>
+          <p class="well-body"><strong>Stacking Jungle Camp:</strong> Serang neutral creep di detik <span class="measured">:53 sampai :55</span> lalu tarik keluar kotak spawn agar camp baru muncul di detik :00.</p>
+          <p class="well-body"><strong>Pulling Side Lane:</strong> Tarik Small Camp di Safe lane pada detik <span class="measured">:15 atau :45</span>. Gunakan <em>half-pull</em> (tarik hanya 2 creep terakhir) jika ingin membunuh sebagian creep sendiri tanpa mendorong wave balik ke tower musuh.</p>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">Twin Gates, Streams, dan Outpost</h3>
+          <p class="well-body"><strong>Twin Gates:</strong> Portal di pojok kiri atas dan kanan bawah (dekat Lotus Pool) aktif sejak 00:00 untuk rotasi instan antar side lane.</p>
+          <p class="well-body"><strong>Water Streams dan Outpost:</strong> Arus sungai di side lane memberi bonus kecepatan gerak jika searah aliran. Outpost musuh di main jungle dapat direbut setelah salah satu Tower Tier-2 mereka hancur untuk membuka vision dan titik Teleport.</p>
+        </div>
+      </div>
     </section>
 
+    <!-- ========================================================= -->
+    <!-- TAB 3: PLAYBOOK COACH (BALLOONDOTA & PAINDOTA)            -->
+    <!-- ========================================================= -->
+    <section id="section-playbook" class="tab-panel" role="tabpanel" aria-labelledby="tab-playbook" hidden>
+
+      <div class="section-head">
+        <div class="section-head-copy">
+          <h2>Playbook Coach: Kerangka DPSP (BalloonDota) dan Sistem Prioritas (PainDota)</h2>
+          <p class="section-desc">Kumpulan prinsip makro dan pengambilan keputusan yang membedakan pemain yang bermain secara autopilot dengan pemain konsisten di rank tinggi.</p>
+        </div>
+        <div class="btn-row">
+          <span class="chip chip--accent">Referensi: BalloonDota</span>
+          <span class="chip chip--cool">Referensi: PainDota</span>
+        </div>
+      </div>
+
+      <!-- DPSP Timeline Spine + PainDota Priorities -->
+      <div class="panels panels--2col">
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">DPSP Phase Checklist (DotA Phases Step-by-Step)</h3>
+            <span class="panel-meta">Kerangka BalloonDota</span>
+          </div>
+
+          <div class="trail">
+            <div class="trail-step">
+              <div class="trail-step-head">
+                <span class="trail-window">00:00 sampai 10:00</span>
+                <span class="trail-role">Fase 1: Laning dan Ekonomi Regen</span>
+              </div>
+              <div class="trail-title">Menangkan Trade Regen dan Kendalikan Equilibrium</div>
+              <ul class="trail-list">
+                <li>Gunakan <strong>Creep Aggro</strong> (klik kanan hero musuh dalam radius 500 unit) untuk menarik melee creep mundur ke arah ranged creep kamu, lalu reset tower aggro dengan A-click ke creep sekutu.</li>
+                <li>Menang lane bukan soal mengejar kill berisiko, melainkan membuat musuh kehabisan Tango/Salve sementara kamu tetap bertahan di area XP dan gold.</li>
+              </ul>
+            </div>
+
+            <div class="trail-step">
+              <div class="trail-step-head">
+                <span class="trail-window">10:00 sampai 18:00</span>
+                <span class="trail-role">Fase 2: Transisi dan Dead Lane</span>
+              </div>
+              <div class="trail-title">Tinggalkan Safe Lane Saat Menjadi Dead Lane</div>
+              <ul class="trail-list">
+                <li>Begitu Offlaner musuh mencapai power spike (misal level 6 atau Blink/Vanguard) dan Tower Tier-1 Safe lane terancam, lane itu berubah menjadi <strong>Dead Lane</strong>.</li>
+                <li>Carry pindah ke area aman (Ancient Triangle + Offlane atau melalui Twin Gate) dan membangun ritme <strong>Wave ke Camp</strong> agar tidak ada waktu berjalan kosong (dead time).</li>
+              </ul>
+            </div>
+
+            <div class="trail-step">
+              <div class="trail-step-head">
+                <span class="trail-window">18:00 sampai 30:00</span>
+                <span class="trail-role">Fase 3: Kontrol Area dan Power Spikes</span>
+              </div>
+              <div class="trail-title">Dorong Wave Dulu Sebelum Smoke atau Roshan</div>
+              <ul class="trail-list">
+                <li>Jangan melakukan gank acak ke area gelap tanpa tujuan objektif. Selalu dorong creepwave terlebih dahulu agar peta terbuka dan musuh terpaksa menunjukkan posisi mereka.</li>
+                <li>Paksakan teamfight saat core menyelesaikan item spike (BKB, Manta, Blink, Orchid). Jika item utama kurang 500 gold, hindari perang dan selesaikan item dulu.</li>
+              </ul>
+            </div>
+
+            <div class="trail-step">
+              <div class="trail-step-head">
+                <span class="trail-window">30:00 ke atas</span>
+                <span class="trail-role">Fase 4: High Ground dan Buyback</span>
+              </div>
+              <div class="trail-title">Disiplin High Ground dan Penguncian Peta</div>
+              <ul class="trail-list">
+                <li>Jangan menembus High Ground tanpa <strong>Aegis of the Immortal</strong>, keunggulan jumlah hero (pick-off), dan vision di depan base musuh.</li>
+                <li>Jika musuh bertahan rapat di base, lakukan <em>Map Starvation</em>: kuasai 3 lane dan seluruh jungle mereka, ambil Tormentor dan Roshan, lalu simpan gold <strong>Buyback</strong> sebelum fight penentuan.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- PainDota Laning Prioritization & Farming Pattern -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Sistem Prioritas Laning dan Farming (PainDota)</h3>
+            <span class="panel-meta">Urutan Keputusan Real-Time</span>
+          </div>
+
+          <p class="well-body">Kesalahan tersering di laning adalah memukul hero musuh saat ada creep sekarat, atau melewatkan deny demi damage kecil. Terapkan urutan prioritas berikut setiap detik di lane:</p>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Prioritas</th>
+                  <th>Aksi di Lane</th>
+                  <th>Alasan Taktis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Prioritas" class="measured">1</td>
+                  <td data-label="Aksi"><strong>Amankan Ranged atau Flagbearer Creep</strong></td>
+                  <td data-label="Alasan">Memberi XP terbesar dan bonus gold. Pakai skill nuking jika perlu agar tidak di-deny musuh.</td>
+                </tr>
+                <tr>
+                  <td data-label="Prioritas" class="measured">2</td>
+                  <td data-label="Aksi"><strong>Last Hit Melee Creep Aman</strong></td>
+                  <td data-label="Alasan">Gold tetap adalah fondasi item timing (Target Carry: 50+ LH di menit 10, 180 sampai 250+ LH di menit 20).</td>
+                </tr>
+                <tr>
+                  <td data-label="Prioritas" class="measured">3</td>
+                  <td data-label="Aksi"><strong>Deny Creep Sekutu</strong></td>
+                  <td data-label="Alasan">Memotong XP yang diterima lawan dan membantu menahan posisi wave agar tidak maju ke tower musuh.</td>
+                </tr>
+                <tr>
+                  <td data-label="Prioritas" class="measured">4</td>
+                  <td data-label="Aksi"><strong>Harass / Trade Hit dengan Hero Lawan</strong></td>
+                  <td data-label="Alasan">Lakukan hanya saat tidak ada creep yang sekarat dan saat posisi creep tidak berbalik menyerangmu secara berlebihan.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="well well--ok">
+            <span class="well-title">Ritme Farming Wave ke Camp (Anti Dead Time)</span>
+            <p class="well-body">Satu wave lane memberi gold dan XP lebih besar dibanding 1 camp jungle biasa, sekaligus mendorong tekanan peta. Pola yang benar: bersihkan wave lane dengan cepat menggunakan skill, langsung bergeser ke 1 sampai 2 camp jungle terdekat atau Ancient Triangle, lalu kembali tepat saat wave lane berikutnya tiba.</p>
+          </div>
+
+          <div class="well well--cool">
+            <span class="well-title">Prinsip Warding Berbasis Objektif</span>
+            <p class="well-body">Hindari menaruh Observer Ward di bukit tinggi (cliff) yang mudah di-deward Sentry musuh. Tempatkan ward 45 sampai 60 detik sebelum mengambil objektif berikutnya: di sekitar Roshan, akses hutan menuju Tower Tier-2, atau jalur rotasi di belakang wave yang sedang didorong.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Decision Drill -->
+      <div class="panels">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Latihan Keputusan Taktis: Autopilot vs High-MMR</h2>
+              <p class="panel-meta">Pilih keputusan terbaik pada 6 skenario nyata untuk menguji pemahaman makro.</p>
+            </div>
+            <div class="btn-row">
+              <span id="quiz-score-badge" class="chip chip--accent measured">Skor: 0/6</span>
+              <button type="button" class="btn" onclick="resetQuiz()">Ulangi Latihan</button>
+            </div>
+          </div>
+
+          <div id="quiz-container" class="panels panels--equal-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Replay Analysis Mindset -->
+      <div class="panels">
+        <div class="panel">
+          <h3 class="panel-title">Checklist Review Replay (Mengatasi Kebiasaan Autopilot)</h3>
+          <p class="well-body">Sesuai pendekatan BalloonDota dan catatan HAMIASKI, cara tercepat memutus kebiasaan autopilot adalah mengunduh replay kekalahan yang skornya ketat (bukan game stomp) dan menjawab 5 pertanyaan ini:</p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Bagian Replay</th>
+                  <th>Pertanyaan Audit Diri</th>
+                  <th>Tanda Perbaikan di Game Berikutnya</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Bagian"><strong>Menit 00:00 sampai 10:00</strong></td>
+                  <td data-label="Audit">Apakah aku memakai Creep Aggro, mengawal Lotus/Rune, dan cukup membawa regen?</td>
+                  <td data-label="Perbaikan">Equilibrium tetap dekat tower sendiri, tidak mati konyol karena serakah 1 creep.</td>
+                </tr>
+                <tr>
+                  <td data-label="Bagian"><strong>Setiap Kematian</strong></td>
+                  <td data-label="Audit">Apakah aku melihat minimap 5 detik sebelum mati, atau farm sendirian di Dead Lane saat musuh hilang?</td>
+                  <td data-label="Perbaikan">Langsung mundur atau TP ke sisi aman ketika 3+ hero lawan menghilang dari peta.</td>
+                </tr>
+                <tr>
+                  <td data-label="Bagian"><strong>Dead Time (Jalan Kosong)</strong></td>
+                  <td data-label="Audit">Berapa detik aku mondar-mandir di hutan atau menunggu di mid tanpa mendorong wave atau stack?</td>
+                  <td data-label="Perbaikan">Selalu punya rencana untuk 30 detik ke depan (wave, camp, atau objektif).</td>
+                </tr>
+                <tr>
+                  <td data-label="Bagian"><strong>Item Timing dan Perang</strong></td>
+                  <td data-label="Audit">Apakah aku ikut perang saat BKB/Blink masih kurang 400 gold, atau menunda objektif saat sudah unggul?</td>
+                  <td data-label="Perbaikan">Disiplin farm 1 wave lagi untuk item spike, lalu langsung panggil tim pakai Smoke.</td>
+                </tr>
+                <tr>
+                  <td data-label="Bagian"><strong>High Ground dan Buyback</strong></td>
+                  <td data-label="Audit">Apakah kami kalah karena memaksa naik High Ground tanpa Aegis atau tanpa menyimpan gold Buyback?</td>
+                  <td data-label="Perbaikan">Amankan Roshan dulu, kurung musuh, dan sisakan Buyback mulai menit 35 ke atas.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: MIKRO DAN MAKRO MASTERY TRACKER                    -->
+    <!-- ========================================================= -->
+    <section id="section-mastery" class="tab-panel" role="tabpanel" aria-labelledby="tab-mastery" hidden>
+
+      <div class="section-head">
+        <div class="section-head-copy">
+          <h2>Checklist Penguasaan Mikro dan Makro (Termudah ke Tersulit)</h2>
+          <p class="section-desc">Mikro dapat terlatih secara alami seiring jam terbang memainkan satu hero, sedangkan Makro perlu dipelajari secara sadar dan diaudit lewat replay agar performa dan winrate konsisten.</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="mech-filter-all" class="btn btn--accent-active" aria-pressed="true" onclick="setMechanicFilter('all')">Semua (16)</button>
+          <button type="button" id="mech-filter-mikro" class="btn" aria-pressed="false" onclick="setMechanicFilter('mikro')">Mikro (8)</button>
+          <button type="button" id="mech-filter-makro" class="btn" aria-pressed="false" onclick="setMechanicFilter('makro')">Makro (8)</button>
+          <button type="button" id="btn-reset-checklist" class="btn btn--bad" onclick="handleResetMasteryClick()">Reset Progres</button>
+        </div>
+      </div>
+
+      <!-- Core Insight & Progress Meters -->
+      <div class="panels panels--3col">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-meta">Total Penguasaan</span>
+            <span id="prog-total-text" class="measured" style="color: var(--color-accent);">0/16 (0%)</span>
+          </div>
+          <div class="meter-track">
+            <div id="prog-total-bar" class="meter-fill meter-fill--accent"></div>
+          </div>
+          <p class="panel-meta">Progres tersimpan otomatis di browser ini.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-meta">Layer Mikro (Mekanik Jari dan Hero)</span>
+            <span id="prog-mikro-text" class="measured" style="color: var(--color-cool);">0/8 (0%)</span>
+          </div>
+          <div class="meter-track">
+            <div id="prog-mikro-bar" class="meter-fill meter-fill--cool"></div>
+          </div>
+          <p class="panel-meta">Eksekusi lane, aggro, combo, dan teamfight.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-meta">Layer Makro (Game Sense dan Peta)</span>
+            <span id="prog-makro-text" class="measured" style="color: var(--color-ok);">0/8 (0%)</span>
+          </div>
+          <div class="meter-track">
+            <div id="prog-makro-bar" class="meter-fill meter-fill--ok"></div>
+          </div>
+          <p class="panel-meta">Minimap, tempo, dead lane, dan objektif.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Mastery Checklist Columns -->
+      <div id="mechanics-cards-grid" class="panels panels--equal-2">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="well well--cool">
+        <span class="well-title">Catatan Penyesuaian Klasifikasi</span>
+        <p class="well-body">Pada versi terbaru ini, <strong>Power Spike dan Tempo</strong> dipindahkan dari kategori Mikro ke Makro karena menentukan keputusan kapan tim harus memaksa fight atau menghindari perang (game sense). Poin penting seperti <strong>Item dan Cooldown Checking</strong>, <strong>Smoke of Deceit</strong>, serta <strong>Buyback Management</strong> juga masuk ke daftar layer utama lengkap dengan panduan latihan praktisnya.</p>
+      </div>
+    </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-[#242d3d] bg-[#0b0e14] py-5 text-center text-xs text-slate-500">
-    <div class="max-w-7xl mx-auto px-4">
-      Dota 2 Interactive Guide • Disusun berdasarkan materi & urutan layer mekanik pengguna
+  <footer class="app-footer">
+    <div class="app-container footer-inner">
+      <span>Dota 2 Tactical Guide: Materi dasar HAMIASKI yang diperkaya dengan kerangka coaching BalloonDota dan PainDota.</span>
+      <div class="footer-links">
+        <a href="./index.html" class="footer-link">Beranda</a>
+        <a href="./glossary.html" class="footer-link">Glosarium</a>
+        <a href="https://balloondota.com" target="_blank" rel="noopener noreferrer" class="footer-link">balloondota.com</a>
+        <a href="https://paindota.com" target="_blank" rel="noopener noreferrer" class="footer-link">paindota.com</a>
+      </div>
     </div>
   </footer>
 
-  <!-- Interactive Application Script -->
   <script>
     // =========================================================================
-    // 1. TAB NAVIGATION LOGIC
+    // 1. TAB NAVIGATION & URL HASH STATE
     // =========================================================================
+    const TAB_KEYS = ['peta', 'timer', 'playbook', 'mastery'];
+
     function switchTab(tabName) {
-      const sections = ['general', 'mechanics', 'micromacro'];
-      sections.forEach(sec => {
-        const el = document.getElementById(`section-${sec}`);
-        const btn = document.getElementById(`tab-${sec}`);
-        if (sec === tabName) {
-          el.classList.remove('hidden');
-          btn.className = 'tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-sm';
-        } else {
-          el.classList.add('hidden');
-          btn.className = 'tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white hover:bg-[#19202d]';
-        }
+      if (!TAB_KEYS.includes(tabName)) tabName = 'peta';
+      TAB_KEYS.forEach(key => {
+        const panel = document.getElementById(`section-${key}`);
+        const btn = document.getElementById(`tab-${key}`);
+        const isActive = key === tabName;
+        panel.hidden = !isActive;
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
       });
+      if (window.location.hash !== `#tab=${tabName}`) {
+        history.replaceState(null, '', `#tab=${tabName}`);
+      }
+    }
+
+    function readInitialTab() {
+      const match = window.location.hash.match(/tab=([a-z]+)/);
+      return match && TAB_KEYS.includes(match[1]) ? match[1] : 'peta';
     }
 
     // =========================================================================
-    // 2. INTERACTIVE SVG MAP LOGIC (GAME GENERAL)
+    // 2. INTERACTIVE TACTICAL SVG MAP (TAB 1)
     // =========================================================================
     let currentTeam = 'radiant';
+    let currentMapOverlay = 'lanes';
     let currentLaneFilter = 'all';
+    let selectedMapPin = null;
+
+    const mapPinDetails = {
+      roshBot: {
+        title: 'Roshan Bottom Pit (Awal Game)',
+        meta: 'Ada sejak 00:00 | Pindah sesuai siklus Siang/Malam mulai 15:00',
+        body: 'Roshan memulai game di pit sungai bagian bawah. Mulai menit 15:00, ia berpindah antara pit atas dan pit bawah setiap 5 menit mengikuti pergantian siang dan malam.'
+      },
+      roshTop: {
+        title: 'Roshan Top Pit',
+        meta: 'Aktif bergantian dengan Bottom Pit mulai 15:00',
+        body: 'Saat Roshan berjalan berpindah pit melintasi sungai, ia dapat melempar dan memberi stun pada hero yang menghalangi jalurnya. Kontrol area Twin Gate dan Ancient Triangle di sekitar pit aktif.'
+      },
+      waterPower: {
+        title: 'River Power dan Water Rune',
+        meta: '02:00 dan 04:00 Water Rune | 06:00+ Power Rune tiap 2 menit',
+        body: 'Pada menit 02:00 dan 04:00, Water Rune muncul di kedua sisi sungai Mid. Mulai 06:00, 1 Power Rune muncul secara acak di sisi atas atau bawah sungai tiap 2 menit.'
+      },
+      lotusTop: {
+        title: 'Lotus Pool Atas dan Twin Gate Barat Laut',
+        meta: 'Healing Lotus tiap 03:00 (maks 6) | Twin Gate aktif 00:00',
+        body: 'Berdiri dalam radius 350 unit untuk memetik Healing Lotus. Pengambilan terhenti jika ada musuh di area kolam. Twin Gate di dekatnya menghubungkan Safe lane dan Offlane secara instan.'
+      },
+      lotusBot: {
+        title: 'Lotus Pool Bawah dan Twin Gate Tenggara',
+        meta: 'Healing Lotus tiap 03:00 (maks 6) | Twin Gate aktif 00:00',
+        body: 'Menjadi titik kontes penting bagi Support di menit 03:00 dan 06:00. Di late game, kolam otomatis menghasilkan Great dan Greater Healing Lotus.'
+      },
+      wisdomTop: {
+        title: 'Shrine of Wisdom dan Tormentor (Sisi Atas)',
+        meta: 'Shrine tiap 07:00 | Tormentor 15:00+ (Patch 7.42) / 20:00+ (7.39 sampai 7.41)',
+        body: 'Berdiri di radius 300 unit Shrine of Wisdom untuk mengumpulkan XP besar bagi diri sendiri dan rekan dengan XP terendah. Tormentor muncul di sisi berlawanan dari pit Roshan aktif.'
+      },
+      wisdomBot: {
+        title: 'Shrine of Wisdom dan Tormentor (Sisi Bawah)',
+        meta: 'Shrine tiap 07:00 | Respawn Tormentor 10 menit',
+        body: 'Pos 4 sering menyelinap ke Shrine of Wisdom musuh di menit 06:50 untuk mencuri XP. Tormentor memberi Aghanim’s Shard gratis bagi hero net worth terendah.'
+      },
+      bounty: {
+        title: 'Bounty Rune Jungle',
+        meta: '00:00 (sungai dan jungle) lalu tiap 04:00 di jungle',
+        body: 'Muncul tiap 4 menit (04:00, 08:00, 12:00, …) dan tidak akan hilang jika belum diambil. Support atau Mid dengan Bottle perlu mengawal timing ini.'
+      }
+    };
 
     function setMapTeam(team) {
       currentTeam = team;
       const btnRad = document.getElementById('btn-map-radiant');
       const btnDire = document.getElementById('btn-map-dire');
-      const glowRad = document.getElementById('glow-radiant');
-      const glowDire = document.getElementById('glow-dire');
-
       if (team === 'radiant') {
-        btnRad.className = 'px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-emerald-600 text-white shadow-lg shadow-emerald-900/50';
-        btnDire.className = 'px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-400 hover:text-white';
-        glowRad.setAttribute('opacity', '1');
-        glowDire.setAttribute('opacity', '0.25');
+        btnRad.className = 'btn btn--ok';
+        btnRad.setAttribute('aria-pressed', 'true');
+        btnDire.className = 'btn';
+        btnDire.setAttribute('aria-pressed', 'false');
       } else {
-        btnDire.className = 'px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-red-600 text-white shadow-lg shadow-red-900/50';
-        btnRad.className = 'px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-400 hover:text-white';
-        glowDire.setAttribute('opacity', '1');
-        glowRad.setAttribute('opacity', '0.25');
+        btnDire.className = 'btn btn--bad';
+        btnDire.setAttribute('aria-pressed', 'true');
+        btnRad.className = 'btn';
+        btnRad.setAttribute('aria-pressed', 'false');
       }
+      renderMapVisuals();
+    }
+
+    function setMapOverlay(mode) {
+      currentMapOverlay = mode;
+      ['lanes', 'objectives', 'deadlane', 'farming'].forEach(m => {
+        const btn = document.getElementById(`mode-${m}`);
+        btn.setAttribute('aria-pressed', m === mode ? 'true' : 'false');
+      });
+      document.getElementById('lane-filter-row').hidden = mode !== 'lanes';
+      if (mode !== 'objectives') selectedMapPin = null;
       renderMapVisuals();
     }
 
     function setMapLaneFilter(filter) {
       currentLaneFilter = filter;
-      const filters = ['all', 'safelane', 'midlane', 'offlane'];
-      filters.forEach(f => {
+      ['all', 'safelane', 'midlane', 'offlane'].forEach(f => {
         const btn = document.getElementById(`lane-filter-${f}`);
-        if (f === filter) {
-          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 border border-amber-400 transition shadow';
-        } else {
-          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-[#19202d] text-slate-300 border border-[#242d3d] hover:border-amber-500/50 transition';
-        }
+        btn.setAttribute('aria-pressed', f === filter ? 'true' : 'false');
       });
+      if (currentMapOverlay !== 'lanes') setMapOverlay('lanes');
+      else renderMapVisuals();
+    }
+
+    function selectMapPin(pinKey) {
+      selectedMapPin = pinKey;
       renderMapVisuals();
     }
 
     function renderMapVisuals() {
+      const isRad = currentTeam === 'radiant';
       const topGroup = document.getElementById('svg-lane-top');
       const midGroup = document.getElementById('svg-lane-mid');
       const botGroup = document.getElementById('svg-lane-bot');
-      const labelsLayer = document.getElementById('map-labels-layer');
-      const infoPanel = document.getElementById('map-info-panel');
-
-      // Determine which physical lane corresponds to safelane/offlane for selected team
-      const isRadiant = currentTeam === 'radiant';
-      const topRoleType = isRadiant ? 'offlane' : 'safelane';
-      const botRoleType = isRadiant ? 'safelane' : 'offlane';
-
-      // Set opacity based on filter
-      topGroup.style.opacity = (currentLaneFilter === 'all' || currentLaneFilter === topRoleType) ? '1' : '0.2';
-      midGroup.style.opacity = (currentLaneFilter === 'all' || currentLaneFilter === 'midlane') ? '1' : '0.2';
-      botGroup.style.opacity = (currentLaneFilter === 'all' || currentLaneFilter === botRoleType) ? '1' : '0.2';
-
-      // Color highlights based on team
       const pathTop = document.getElementById('path-top-highlight');
       const pathBot = document.getElementById('path-bot-highlight');
-      if (isRadiant) {
-        pathBot.setAttribute('stroke', '#22c55e'); // Safe lane green
-        pathTop.setAttribute('stroke', '#f97316'); // Offlane orange
+      const dynLayer = document.getElementById('map-dynamic-layer');
+      const legendRow = document.getElementById('map-legend-row');
+      const infoPanel = document.getElementById('map-info-panel');
+
+      const topRoleType = isRad ? 'offlane' : 'safelane';
+      const botRoleType = isRad ? 'safelane' : 'offlane';
+
+      pathTop.setAttribute('stroke', isRad ? 'var(--color-warn)' : 'var(--color-ok)');
+      pathBot.setAttribute('stroke', isRad ? 'var(--color-ok)' : 'var(--color-warn)');
+
+      if (currentMapOverlay === 'lanes') {
+        topGroup.style.opacity = (currentLaneFilter === 'all' || currentLaneFilter === topRoleType) ? '1' : '0.22';
+        midGroup.style.opacity = (currentLaneFilter === 'all' || currentLaneFilter === 'midlane') ? '1' : '0.22';
+        botGroup.style.opacity = (currentLaneFilter === 'all' || currentLaneFilter === botRoleType) ? '1' : '0.22';
       } else {
-        pathTop.setAttribute('stroke', '#22c55e'); // Safe lane green
-        pathBot.setAttribute('stroke', '#f97316'); // Offlane orange
+        topGroup.style.opacity = '0.45';
+        midGroup.style.opacity = '0.45';
+        botGroup.style.opacity = '0.45';
       }
 
-      // Render SVG badges for lanes & role placements
-      let svgHTML = '';
-      if (isRadiant) {
-        // Radiant Top = Offlane (Pos 3 & 4)
-        svgHTML += `
-          <g transform="translate(185, 32)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'offlane') ? 1 : 0.25}">
-            <rect x="-72" y="-12" width="144" height="24" rx="6" fill="#0f172a" stroke="#f97316" stroke-width="1.5"/>
-            <text y="3" text-anchor="middle" fill="#fdba74" font-size="8.5" font-weight="bold">TOP: OFFLANE (Pos 3 & 4)</text>
-          </g>
-          <g transform="translate(125, 76)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'offlane') ? 1 : 0.25}">
-            <rect x="-56" y="-9" width="112" height="18" rx="4" fill="#7f1d1d" fill-opacity="0.85"/>
-            <text y="3" text-anchor="middle" fill="#fecaca" font-size="7.5">vs Safe Lane Dire (Pos 1 & 5)</text>
-          </g>
+      let svgContent = '';
+
+      if (currentMapOverlay === 'lanes') {
+        // Tower Tier 1 positions illustrating Safe Lane closer T1 vs Offlane longer T1
+        svgContent += `
+          <rect x="42" y="138" width="12" height="12" rx="2" fill="var(--color-ok)" stroke="var(--color-paper-3)" stroke-width="1.5"></rect>
+          <rect x="42" y="218" width="12" height="12" rx="2" fill="var(--color-ok)" stroke="var(--color-paper-3)" stroke-width="1.5"></rect>
+          <rect x="260" y="346" width="12" height="12" rx="2" fill="var(--color-ok)" stroke="var(--color-paper-3)" stroke-width="1.5"></rect>
+          <rect x="175" y="346" width="12" height="12" rx="2" fill="var(--color-ok)" stroke="var(--color-paper-3)" stroke-width="1.5"></rect>
+          <rect x="148" y="240" width="12" height="12" rx="2" fill="var(--color-ok)" stroke="var(--color-paper-3)" stroke-width="1.5"></rect>
+
+          <rect x="132" y="46" width="12" height="12" rx="2" fill="var(--color-bad)" stroke="var(--color-paper-3)" stroke-width="1.5"></rect>
+          <rect x="218" y="46" width="12" height="12" rx="2" fill="var(--color-bad)" stroke="var(--color-paper-3)" stroke-width="1.5"></rect>
+          <rect x="346" y="254" width="12" height="12" rx="2" fill="var(--color-bad)" stroke="var(--color-paper-3)" stroke-width="1.5"></rect>
+          <rect x="346" y="172" width="12" height="12" rx="2" fill="var(--color-bad)" stroke="var(--color-paper-3)" stroke-width="1.5"></rect>
+          <rect x="240" y="148" width="12" height="12" rx="2" fill="var(--color-bad)" stroke="var(--color-paper-3)" stroke-width="1.5"></rect>
         `;
-        // Radiant Mid = Mid (Pos 2)
-        svgHTML += `
-          <g transform="translate(200, 174)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'midlane') ? 1 : 0.25}">
-            <rect x="-58" y="-11" width="116" height="22" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-            <text y="3" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-weight="bold">MID: POS 2 vs POS 2</text>
-          </g>
+
+        // Equilibrium clash points
+        svgContent += `
+          <circle cx="96" cy="52" r="9" fill="var(--color-paper-3)" stroke="var(--color-accent)" stroke-width="2"></circle>
+          <text x="96" y="55" text-anchor="middle" fill="var(--color-accent)" font-size="7.5" font-weight="500">VS</text>
+          <circle cx="200" cy="200" r="10" fill="var(--color-paper-3)" stroke="var(--color-cool)" stroke-width="2"></circle>
+          <text x="200" y="203" text-anchor="middle" fill="var(--color-cool)" font-size="7.5" font-weight="500">VS</text>
+          <circle cx="304" cy="352" r="9" fill="var(--color-paper-3)" stroke="var(--color-accent)" stroke-width="2"></circle>
+          <text x="304" y="355" text-anchor="middle" fill="var(--color-accent)" font-size="7.5" font-weight="500">VS</text>
         `;
-        // Radiant Bot = Safe Lane (Pos 1 & 5)
-        svgHTML += `
-          <g transform="translate(215, 376)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'safelane') ? 1 : 0.25}">
-            <rect x="-76" y="-12" width="152" height="24" rx="6" fill="#0f172a" stroke="#22c55e" stroke-width="1.5"/>
-            <text y="3" text-anchor="middle" fill="#86efac" font-size="8.5" font-weight="bold">BOT: SAFE LANE (Pos 1 & 5)</text>
-          </g>
-          <g transform="translate(275, 326)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'safelane') ? 1 : 0.25}">
-            <rect x="-54" y="-9" width="108" height="18" rx="4" fill="#7f1d1d" fill-opacity="0.85"/>
-            <text y="3" text-anchor="middle" fill="#fecaca" font-size="7.5">vs Offlane Dire (Pos 3 & 4)</text>
-          </g>
+
+        // Lane Labels
+        if (isRad) {
+          svgContent += `
+            <g transform="translate(205, 24)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'offlane') ? 1 : 0.25}">
+              <rect x="-80" y="-11" width="160" height="22" rx="5" fill="var(--color-paper-3)" stroke="var(--color-warn)" stroke-width="1.2"></rect>
+              <text y="3" text-anchor="middle" fill="var(--color-warn)" font-size="8.5" font-weight="500">Top: Offlane (Pos 3 dan 4)</text>
+            </g>
+            <g transform="translate(200, 174)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'midlane') ? 1 : 0.25}">
+              <rect x="-66" y="-11" width="132" height="22" rx="5" fill="var(--color-paper-3)" stroke="var(--color-cool)" stroke-width="1.2"></rect>
+              <text y="3" text-anchor="middle" fill="var(--color-cool)" font-size="8.5" font-weight="500">Mid: Pos 2 vs Pos 2</text>
+            </g>
+            <g transform="translate(200, 378)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'safelane') ? 1 : 0.25}">
+              <rect x="-82" y="-11" width="164" height="22" rx="5" fill="var(--color-paper-3)" stroke="var(--color-ok)" stroke-width="1.2"></rect>
+              <text y="3" text-anchor="middle" fill="var(--color-ok)" font-size="8.5" font-weight="500">Bot: Safe Lane (Pos 1 dan 5)</text>
+            </g>
+          `;
+        } else {
+          svgContent += `
+            <g transform="translate(205, 24)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'safelane') ? 1 : 0.25}">
+              <rect x="-82" y="-11" width="164" height="22" rx="5" fill="var(--color-paper-3)" stroke="var(--color-ok)" stroke-width="1.2"></rect>
+              <text y="3" text-anchor="middle" fill="var(--color-ok)" font-size="8.5" font-weight="500">Top: Safe Lane (Pos 1 dan 5)</text>
+            </g>
+            <g transform="translate(200, 174)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'midlane') ? 1 : 0.25}">
+              <rect x="-66" y="-11" width="132" height="22" rx="5" fill="var(--color-paper-3)" stroke="var(--color-cool)" stroke-width="1.2"></rect>
+              <text y="3" text-anchor="middle" fill="var(--color-cool)" font-size="8.5" font-weight="500">Mid: Pos 2 vs Pos 2</text>
+            </g>
+            <g transform="translate(200, 378)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'offlane') ? 1 : 0.25}">
+              <rect x="-80" y="-11" width="160" height="22" rx="5" fill="var(--color-paper-3)" stroke="var(--color-warn)" stroke-width="1.2"></rect>
+              <text y="3" text-anchor="middle" fill="var(--color-warn)" font-size="8.5" font-weight="500">Bot: Offlane (Pos 3 dan 4)</text>
+            </g>
+          `;
+        }
+
+        legendRow.innerHTML = `
+          <span class="legend-item"><span class="legend-swatch legend-swatch--ok"></span>Safe Lane (Pos 1 dan 5)</span>
+          <span class="legend-item"><span class="legend-swatch legend-swatch--cool"></span>Mid Lane (Pos 2)</span>
+          <span class="legend-item"><span class="legend-swatch legend-swatch--warn"></span>Offlane (Pos 3 dan 4)</span>
+          <span class="legend-item"><span class="legend-swatch legend-swatch--accent"></span>Titik Pertemuan Creep</span>
         `;
-      } else {
-        // Dire Top = Safe Lane (Pos 1 & 5)
-        svgHTML += `
-          <g transform="translate(185, 32)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'safelane') ? 1 : 0.25}">
-            <rect x="-76" y="-12" width="152" height="24" rx="6" fill="#0f172a" stroke="#22c55e" stroke-width="1.5"/>
-            <text y="3" text-anchor="middle" fill="#86efac" font-size="8.5" font-weight="bold">TOP: SAFE LANE (Pos 1 & 5)</text>
+
+        if (currentLaneFilter === 'all') {
+          infoPanel.innerHTML = `
+            <span class="well-title">Ringkasan Matchup Perspektif ${isRad ? 'Radiant (Kiri Bawah)' : 'Dire (Kanan Atas)'}</span>
+            <p class="well-body">Safe Lane (${isRad ? 'Bawah' : 'Atas'}): Pos 1 dan Pos 5 kamu menghadapi Pos 3 dan Pos 4 lawan. Mid Lane (Tengah): Pos 2 vs Pos 2 dengan role sama. Offlane (${isRad ? 'Atas' : 'Bawah'}): Pos 3 dan Pos 4 kamu menekan Pos 1 dan Pos 5 lawan.</p>
+          `;
+        } else if (currentLaneFilter === 'safelane') {
+          infoPanel.innerHTML = `
+            <span class="well-title">Fokus Safe Lane (${isRad ? 'Bawah' : 'Atas'})</span>
+            <p class="well-body">Diisi oleh Hard Carry (Pos 1) dan Hard Support (Pos 5). Tower Tier-1 lebih dekat ke titik temu creep sehingga lebih aman untuk farming awal, namun setelah menit 10 sampai 15 lane ini sering berubah menjadi Dead Lane.</p>
+          `;
+        } else if (currentLaneFilter === 'midlane') {
+          infoPanel.innerHTML = `
+            <span class="well-title">Fokus Mid Lane (Tengah)</span>
+            <p class="well-body">Satu-satunya lane 1v1 dengan role identik (Mid Laner Pos 2). Mengontrol Water Rune (02:00, 04:00) dan Power Rune (06:00+) sangat menentukan rotasi awal ke side lane.</p>
+          `;
+        } else {
+          infoPanel.innerHTML = `
+            <span class="well-title">Fokus Offlane (${isRad ? 'Atas' : 'Bawah'})</span>
+            <p class="well-body">Diisi oleh Offlaner (Pos 3) dan Soft Support (Pos 4). Tujuannya mengganggu farm Carry lawan dan menghancurkan Tower Tier-1 Safe Lane musuh secepat mungkin.</p>
+          `;
+        }
+
+      } else if (currentMapOverlay === 'objectives') {
+        const pins = [
+          { key: 'lotusTop', x: 26, y: 66, label: 'L+G', color: 'var(--color-ok)' },
+          { key: 'lotusBot', x: 374, y: 334, label: 'L+G', color: 'var(--color-ok)' },
+          { key: 'roshTop', x: 108, y: 112, label: 'Rosh', color: 'var(--color-bad)' },
+          { key: 'roshBot', x: 292, y: 288, label: 'Rosh', color: 'var(--color-bad)' },
+          { key: 'waterPower', x: 158, y: 162, label: 'Rune', color: 'var(--color-cool)' },
+          { key: 'waterPower', x: 242, y: 238, label: 'Rune', color: 'var(--color-cool)' },
+          { key: 'wisdomTop', x: 26, y: 186, label: 'Shr/T', color: 'var(--color-accent)' },
+          { key: 'wisdomBot', x: 374, y: 214, label: 'Shr/T', color: 'var(--color-accent)' },
+          { key: 'bounty', x: 144, y: 298, label: 'Bty', color: 'var(--color-warn)' },
+          { key: 'bounty', x: 256, y: 102, label: 'Bty', color: 'var(--color-warn)' }
+        ];
+
+        svgContent = pins.map(p => `
+          <g class="map-pin" transform="translate(${p.x}, ${p.y})" tabindex="0" role="button" aria-label="${p.label}" onclick="selectMapPin('${p.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMapPin('${p.key}');}">
+            <circle r="15" fill="var(--color-paper-3)" stroke="${p.color}" stroke-width="${selectedMapPin === p.key ? 2.5 : 1.5}"></circle>
+            <text y="3" text-anchor="middle" fill="${p.color}" font-size="7.5" font-weight="500">${p.label}</text>
           </g>
-          <g transform="translate(130, 76)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'safelane') ? 1 : 0.25}">
-            <rect x="-60" y="-9" width="120" height="18" rx="4" fill="#14532d" fill-opacity="0.9"/>
-            <text y="3" text-anchor="middle" fill="#bbf7d0" font-size="7.5">vs Offlane Radiant (Pos 3 & 4)</text>
-          </g>
+        `).join('');
+
+        legendRow.innerHTML = `
+          <span class="legend-item"><span class="legend-swatch legend-swatch--ok"></span>Lotus Pool dan Twin Gate (L+G)</span>
+          <span class="legend-item"><span class="legend-swatch legend-swatch--cool"></span>Water / Power Rune</span>
+          <span class="legend-item"><span class="legend-swatch legend-swatch--accent"></span>Shrine of Wisdom dan Tormentor (Shr/T)</span>
+          <span class="legend-item"><span class="legend-swatch legend-swatch--bad"></span>Roshan River Pit</span>
         `;
-        // Dire Mid = Mid (Pos 2)
-        svgHTML += `
-          <g transform="translate(200, 174)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'midlane') ? 1 : 0.25}">
-            <rect x="-58" y="-11" width="116" height="22" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-            <text y="3" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-weight="bold">MID: POS 2 vs POS 2</text>
-          </g>
+
+        const detail = selectedMapPin ? mapPinDetails[selectedMapPin] : null;
+        if (detail) {
+          infoPanel.innerHTML = `
+            <span class="well-title">${detail.title}</span>
+            <span class="measured" style="color: var(--color-cool); font-size: var(--text-xs);">${detail.meta}</span>
+            <p class="well-body">${detail.body}</p>
+          `;
+        } else {
+          infoPanel.innerHTML = `
+            <span class="well-title">Klik Pin Objektif di Peta</span>
+            <p class="well-body">Pilih salah satu pin di atas (Lotus Pool, Roshan, Rune, Shrine of Wisdom, atau Bounty) untuk melihat jadwal dan aturan kontes terbarunya.</p>
+          `;
+        }
+
+      } else if (currentMapOverlay === 'deadlane') {
+        if (isRad) {
+          svgContent = `
+            <!-- Radiant Dead Lane (Bot & Main Jungle) -->
+            <path d="M 130 352 L 352 352 L 352 170" fill="none" stroke="var(--color-bad)" stroke-width="14" stroke-opacity="0.35" stroke-linecap="round"></path>
+            <circle cx="240" cy="306" r="46" fill="var(--color-bad-soft)" fill-opacity="0.65" stroke="var(--color-bad)" stroke-dasharray="4 4"></circle>
+            <text x="240" y="302" text-anchor="middle" fill="var(--color-bad)" font-size="9" font-weight="500">DEAD LANE</text>
+            <text x="240" y="314" text-anchor="middle" fill="var(--color-ink)" font-size="7.5">Pos 1 rawan di-gank</text>
+
+            <!-- Radiant Safe Farming Area (Triangle + Top Offlane) -->
+            <ellipse cx="115" cy="185" rx="54" ry="44" fill="var(--color-ok-soft)" fill-opacity="0.7" stroke="var(--color-ok)" stroke-width="1.5"></ellipse>
+            <text x="115" y="182" text-anchor="middle" fill="var(--color-ok)" font-size="8.5" font-weight="500">ZONA AMAN POS 1</text>
+            <text x="115" y="194" text-anchor="middle" fill="var(--color-ink)" font-size="7.5">Triangle dan Top Lane</text>
+          `;
+        } else {
+          svgContent = `
+            <!-- Dire Dead Lane (Top & Main Jungle) -->
+            <path d="M 48 230 L 48 52 L 270 52" fill="none" stroke="var(--color-bad)" stroke-width="14" stroke-opacity="0.35" stroke-linecap="round"></path>
+            <circle cx="160" cy="96" r="46" fill="var(--color-bad-soft)" fill-opacity="0.65" stroke="var(--color-bad)" stroke-dasharray="4 4"></circle>
+            <text x="160" y="92" text-anchor="middle" fill="var(--color-bad)" font-size="9" font-weight="500">DEAD LANE</text>
+            <text x="160" y="104" text-anchor="middle" fill="var(--color-ink)" font-size="7.5">Pos 1 rawan di-gank</text>
+
+            <!-- Dire Safe Farming Area (Triangle + Bot Offlane) -->
+            <ellipse cx="285" cy="215" rx="54" ry="44" fill="var(--color-ok-soft)" fill-opacity="0.7" stroke="var(--color-ok)" stroke-width="1.5"></ellipse>
+            <text x="285" y="212" text-anchor="middle" fill="var(--color-ok)" font-size="8.5" font-weight="500">ZONA AMAN POS 1</text>
+            <text x="285" y="224" text-anchor="middle" fill="var(--color-ink)" font-size="7.5">Triangle dan Bot Lane</text>
+          `;
+        }
+
+        legendRow.innerHTML = `
+          <span class="legend-item"><span class="legend-swatch legend-swatch--bad"></span>Dead Lane (Tinggalkan setelah menit 10 sampai 15)</span>
+          <span class="legend-item"><span class="legend-swatch legend-swatch--ok"></span>Zona Aman Carry (Triangle dan Offlane)</span>
         `;
-        // Dire Bot = Offlane (Pos 3 & 4)
-        svgHTML += `
-          <g transform="translate(215, 376)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'offlane') ? 1 : 0.25}">
-            <rect x="-72" y="-12" width="144" height="24" rx="6" fill="#0f172a" stroke="#f97316" stroke-width="1.5"/>
-            <text y="3" text-anchor="middle" fill="#fdba74" font-size="8.5" font-weight="bold">BOT: OFFLANE (Pos 3 & 4)</text>
-          </g>
-          <g transform="translate(268, 326)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'offlane') ? 1 : 0.25}">
-            <rect x="-62" y="-9" width="124" height="18" rx="4" fill="#14532d" fill-opacity="0.9"/>
-            <text y="3" text-anchor="middle" fill="#bbf7d0" font-size="7.5">vs Safe Lane Radiant (Pos 1 & 5)</text>
-          </g>
+
+        infoPanel.innerHTML = `
+          <span class="well-title">Konsep Dead Lane (BalloonDota)</span>
+          <p class="well-body">Setelah menit 10 sampai 15, Tower Tier-1 Safe lane umumnya terancam atau hancur karena Offlaner musuh terus menekan. Jika Carry memaksa farm sendirian di Dead Lane tanpa informasi posisi musuh, ia hampir pasti terculik. Solusinya: relokasi Carry ke Ancient Triangle dan sisi Offlane tim sendiri (atau melalui Twin Gate), sementara Support atau hero yang sulit dibunuh mendorong balik Dead Lane sebentar lalu mundur.</p>
+        `;
+
+      } else if (currentMapOverlay === 'farming') {
+        if (isRad) {
+          svgContent = `
+            <path d="M 52 105 C 52 160, 88 180, 120 190 C 145 198, 128 240, 82 225 C 52 215, 48 155, 52 105 Z" fill="none" stroke="var(--color-accent)" stroke-width="2.5" stroke-dasharray="6 4"></path>
+            <circle cx="52" cy="105" r="7" fill="var(--color-accent)"></circle>
+            <text x="88" y="96" fill="var(--color-accent)" font-size="8.5" font-weight="500">1. Bersihkan Wave</text>
+            <circle cx="122" cy="186" r="7" fill="var(--color-cool)"></circle>
+            <text x="165" y="182" fill="var(--color-cool)" font-size="8.5" font-weight="500">2. Triangle / Ancient</text>
+            <circle cx="82" cy="224" r="7" fill="var(--color-ok)"></circle>
+            <text x="128" y="246" fill="var(--color-ok)" font-size="8.5" font-weight="500">3. Camp Dekat Lane</text>
+          `;
+        } else {
+          svgContent = `
+            <path d="M 348 295 C 348 240, 312 220, 280 210 C 255 202, 272 160, 318 175 C 348 185, 352 245, 348 295 Z" fill="none" stroke="var(--color-accent)" stroke-width="2.5" stroke-dasharray="6 4"></path>
+            <circle cx="348" cy="295" r="7" fill="var(--color-accent)"></circle>
+            <text x="275" y="314" fill="var(--color-accent)" font-size="8.5" font-weight="500">1. Bersihkan Wave</text>
+            <circle cx="278" cy="214" r="7" fill="var(--color-cool)"></circle>
+            <text x="200" y="206" fill="var(--color-cool)" font-size="8.5" font-weight="500">2. Triangle / Ancient</text>
+            <circle cx="318" cy="176" r="7" fill="var(--color-ok)"></circle>
+            <text x="235" y="164" fill="var(--color-ok)" font-size="8.5" font-weight="500">3. Camp Dekat Lane</text>
+          `;
+        }
+
+        legendRow.innerHTML = `
+          <span class="legend-item"><span class="legend-swatch legend-swatch--accent"></span>1. Prioritaskan Wave Lane</span>
+          <span class="legend-item"><span class="legend-swatch legend-swatch--cool"></span>2. Putar ke Ancient Triangle</span>
+          <span class="legend-item"><span class="legend-swatch legend-swatch--ok"></span>3. Kembali Tepat Waktu ke Wave Berikutnya</span>
+        `;
+
+        infoPanel.innerHTML = `
+          <span class="well-title">Ritme Farming Wave ke Camp (PainDota)</span>
+          <p class="well-body">Jangan pernah meninggalkan creepwave aman demi memukul camp jungle kecil. Bersihkan 1 wave lane dengan cepat, bergerak membentuk lingkaran melewati Ancient Triangle dan 1 sampai 2 camp jungle di dekatnya, lalu kembali menangkap wave berikutnya agar tidak ada waktu berjalan sia-sia.</p>
         `;
       }
-      labelsLayer.innerHTML = svgHTML;
 
-      // Update Detailed Matchup Text Below Map
-      const teamBadge = isRadiant
-        ? `<span class="text-emerald-400 font-bold">RADIANT (Kiri Bawah - Hijau)</span>`
-        : `<span class="text-red-400 font-bold">DIRE (Kanan Atas - Merah)</span>`;
+      dynLayer.innerHTML = svgContent;
+    }
 
-      let matchupDetails = '';
-      if (currentLaneFilter === 'all') {
-        matchupDetails = `
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs pt-1">
-            <div class="p-2.5 rounded-lg bg-[#131822] border border-emerald-500/30">
-              <div class="font-bold text-emerald-400">Safe Lane (${isRadiant ? 'Bawah' : 'Atas'})</div>
-              <div class="text-slate-300 mt-0.5">Pos 1 & Pos 5 kamu <strong>vs</strong> Pos 3 & Pos 4 ${isRadiant ? 'Dire' : 'Radiant'}</div>
-            </div>
-            <div class="p-2.5 rounded-lg bg-[#131822] border border-sky-500/30">
-              <div class="font-bold text-sky-400">Mid Lane (Tengah)</div>
-              <div class="text-slate-300 mt-0.5">Pos 2 kamu <strong>vs</strong> Pos 2 ${isRadiant ? 'Dire' : 'Radiant'} (Role Sama)</div>
-            </div>
-            <div class="p-2.5 rounded-lg bg-[#131822] border border-orange-500/30">
-              <div class="font-bold text-orange-400">Offlane (${isRadiant ? 'Atas' : 'Bawah'})</div>
-              <div class="text-slate-300 mt-0.5">Pos 3 & Pos 4 kamu <strong>vs</strong> Pos 1 & Pos 5 ${isRadiant ? 'Dire' : 'Radiant'}</div>
-            </div>
+    // =========================================================================
+    // 3. ROLE DOSSIER DATA & SWITCHER (TAB 1)
+    // =========================================================================
+    const roleData = {
+      1: {
+        pos: 'Pos 1: Hard Carry',
+        lane: 'Safe Lane (Core Prioritas 1)',
+        benchmark: 'Target: 50+ LH di 10:00, 180 sampai 250+ LH di 20:00',
+        summary: 'Pemegang prioritas resource tertinggi. Tugas utamanya mengubah gold menjadi keunggulan item late-game untuk menghancurkan tower dan memenangkan teamfight krusial.',
+        phases: [
+          'Laning (00:00 sampai 10:00): Jaga equilibrium dengan Creep Aggro, fokus Ranged dan Flagbearer creep, jangan memaksa fight jika belum punya item dasar.',
+          'Mid-game (10:00 sampai 22:00): Tinggalkan Safe lane begitu menjadi Dead Lane; farm memutar antara Triangle dan Offlane dengan ritme Wave ke Camp.',
+          'Late-game (22:00+): Paksakan perang hanya setelah BKB/Manta/item kunci selesai dan tim siap mengeksekusi objektif besar seperti Roshan.'
+        ],
+        badHabit: 'Terus farming di Dead Lane sendirian saat 3+ musuh hilang, atau memaksa TP ke perang jauh saat BKB masih kurang 500 gold.',
+        goodHabit: 'Langsung relokasi ke sisi peta yang aman bersama ward Support, dorong wave secepat mungkin, lalu hanya ikut teamfight ketika item spike sudah siap.'
+      },
+      2: {
+        pos: 'Pos 2: Mid Laner',
+        lane: 'Mid Lane (Core Prioritas 2)',
+        benchmark: 'Target: Kontrol Water/Power Rune 02:00, 04:00, 06:00',
+        summary: 'Pengendali tempo permainan (tempo setter). Tidak seperti anggapan lama, Mid Laner tidak boleh menunggu Tower Mid musuh hancur baru mulai rotasi.',
+        phases: [
+          'Laning (00:00 sampai 06:00): Menangkan kontrol wave di detik :45 untuk mengambil Water Rune (02:00, 04:00) dan menjaga Bottle selalu penuh.',
+          'Rotasi Awal (06:00+): Begitu mencapai level 6 atau mendapatkan Power Rune kuat (Haste, Amplify Damage, Arcane), segera rotasi ke side lane musuh atau siapkan TP balasan saat lawan dive.',
+          'Mid-game: Tekan tower luar bersama Offlaner untuk membuka peta dan memberi ruang aman bagi Carry farming.'
+        ],
+        badHabit: 'Diam di Mid lane selama 15 menit menunggu Tower Tier-1 Mid musuh hancur baru bergerak membantu side lane.',
+        goodHabit: 'Memanfaatkan power spike level 6 dan Power Rune menit 06:00 atau 08:00 untuk menciptakan keunggulan awal dan mengambil Tower Tier-1 side lane.'
+      },
+      3: {
+        pos: 'Pos 3: Offlaner',
+        lane: 'Offlane (Core Prioritas 3)',
+        benchmark: 'Target: Hancurkan Tower Tier-1 Safe Lane musuh seawal mungkin',
+        summary: 'Pencipta ruang (space creator) dan inisiator utama tim. Fokusnya bukan menjadi Hard Carry kedua, melainkan menyulitkan Carry musuh dan mengambil alih area peta mereka.',
+        phases: [
+          'Laning: Ganggu last hit Carry musuh, gunakan regen yang cukup untuk menang trade, dan dorong tower Safe lane lawan begitu unggul level.',
+          'Mid-game: Segera setelah Blink Dagger, Vanguard, Pipe, atau Crimson Guard selesai, kumpulkan Pos 2 dan Support untuk menduduki jungle musuh.',
+          'Teamfight: Serap tekanan lawan, buka perang ke target prioritas, dan lindungi backline tim saat diperlukan.'
+        ],
+        badHabit: 'Membeli item greed (seperti Radiance atau Hand of Midas tanpa tim mendukung) dan menyedot camp aman milik Carry sendiri.',
+        goodHabit: 'Menguasai wilayah jungle musuh setelah Tower Tier-1 mereka hancur sehingga Carry lawan kehabisan ruang farming yang aman.'
+      },
+      4: {
+        pos: 'Pos 4: Soft Support',
+        lane: 'Offlane dan Roaming (Support Prioritas 4)',
+        benchmark: 'Target: Kawal Power Rune 06:00 dan curi Shrine 07:00',
+        summary: 'Playmaker awal game yang bertugas membuka peluang kill, mengganggu pull camp musuh, dan membantu Mid Laner mendominasi sungai.',
+        phases: [
+          'Menit 00:00 sampai 05:00: Blokir Small Camp musuh dengan Sentry atau badan, jaga Hard Camp sendiri tetap terbuka untuk pull, dan bantu kontes Lotus di 03:00.',
+          'Menit 05:45 dan 06:50: Rotasi ke Mid untuk mengamankan Power Rune 06:00 bagi Pos 2, lalu lanjut menyelinap ke Shrine of Wisdom musuh di 07:00.',
+          'Mid-game: Inisiasi gerakan Smoke of Deceit bersama Offlaner atau Mid Laner dan tempatkan deep ward.'
+        ],
+        badHabit: 'Diam terus di belakang Offlaner tanpa melakukan pull, membiarkan Support musuh leluasa menarik wave, atau melakukan gank acak tanpa smoke.',
+        goodHabit: 'Mengatur ritme blokir camp lawan, tepat waktu mengawal Power Rune 06:00 untuk Mid, serta membaca pergerakan melalui Twin Gate.'
+      },
+      5: {
+        pos: 'Pos 5: Hard Support',
+        lane: 'Safe Lane (Support Prioritas 5)',
+        benchmark: 'Target: Amankan Lotus 03:00/06:00 dan jaga Safe Zone Carry',
+        summary: 'Tugas Pos 5 jauh melampaui sekadar “baby sitting” Carry. Pos 5 memastikan Carry mendapat XP awal tanpa terganggu, mengontrol wave lewat half-pull, dan menjaga vision area aman.',
+        phases: [
+          'Laning: Bawa Sentry untuk membuka Small Camp sendiri, lakukan half-pull di detik :15 atau :45 saat wave terlalu maju, dan kontes Healing Lotus di 03:00.',
+          'Transisi (06:00 sampai 12:00): Amankan Shrine of Wisdom tim di 07:00, bantu rotasi lewat Twin Gate bila Carry sudah kuat solo di lane, dan siapkan TP defense.',
+          'Mid sampai Late-game: Pasang Observer defensif di pintu masuk Triangle untuk melindungi Carry, simpan item save (Glimmer, Force Staff) saat war.'
+        ],
+        badHabit: 'Berdiri pasif di belakang Carry sambil menyedot XP tanpa trade hit, atau melakukan single-pull penuh yang justru mendorong wave ke tower musuh.',
+        goodHabit: 'Menyerap damage saat trade dengan Offlaner lawan, melakukan half-pull presisi, mengamankan Lotus Pool, dan memasang vision sebelum objektif.'
+      }
+    };
+
+    function selectRole(pos) {
+      [1, 2, 3, 4, 5].forEach(i => {
+        const btn = document.getElementById(`role-btn-${i}`);
+        btn.setAttribute('aria-selected', i === pos ? 'true' : 'false');
+      });
+
+      const r = roleData[pos];
+      document.getElementById('role-detail-panel').innerHTML = `
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">${r.pos}</h3>
+            <span class="panel-meta">${r.lane}</span>
           </div>
-        `;
-      } else if (currentLaneFilter === 'safelane') {
-        matchupDetails = `
-          <p class="text-xs text-slate-300">
-            Pada tim ${teamBadge}, <strong>Safe Lane berada di ${isRadiant ? 'BAWAH' : 'ATAS'}</strong>. Diisi oleh <strong>Hard Carry (Pos 1)</strong> dan <strong>Hard Support (Pos 5)</strong>. Lawan di lane ini adalah <strong>Offlaner (Pos 3) & Soft Support (Pos 4)</strong> tim ${isRadiant ? 'Dire' : 'Radiant'}.
-          </p>
-        `;
-      } else if (currentLaneFilter === 'midlane') {
-        matchupDetails = `
-          <p class="text-xs text-slate-300">
-            Pada tim ${teamBadge}, <strong>Mid Lane berada di TENGAH</strong>. Diisi oleh <strong>Mid Laner (Pos 2)</strong> secara solo (1v1). Ini adalah satu-satunya lane di mana lawanmu memiliki role yang sama persis (<strong>Mid Laner Pos 2</strong>).
-          </p>
-        `;
-      } else if (currentLaneFilter === 'offlane') {
-        matchupDetails = `
-          <p class="text-xs text-slate-300">
-            Pada tim ${teamBadge}, <strong>Offlane berada di ${isRadiant ? 'ATAS' : 'BAWAH'}</strong>. Diisi oleh <strong>Offlaner (Pos 3)</strong> dan <strong>Soft Support (Pos 4)</strong>. Tugas utamanya mengganggu <strong>Hard Carry (Pos 1)</strong> lawan yang ditemani <strong>Hard Support (Pos 5)</strong>.
-          </p>
-        `;
-      }
-
-      infoPanel.innerHTML = `
-        <div class="flex items-center justify-between text-xs">
-          <span>Perspektif Aktif: ${teamBadge}</span>
-          <span class="text-slate-400">Cek posisi tim di HUD atas saat Drafting</span>
+          <span class="chip chip--cool chip--wrap measured">${r.benchmark}</span>
         </div>
-        ${matchupDetails}
+        <p class="well-body">${r.summary}</p>
+        <ul class="trail-list">
+          ${r.phases.map(p => `<li>${p}</li>`).join('')}
+        </ul>
+        <div class="diff-table">
+          <div class="diff-row diff-row--minus">
+            <span class="diff-sign" aria-hidden="true">-</span>
+            <span><strong>Kebiasaan Autopilot:</strong> ${r.badHabit}</span>
+          </div>
+          <div class="diff-row diff-row--plus">
+            <span class="diff-sign" aria-hidden="true">+</span>
+            <span><strong>Eksekusi High-MMR:</strong> ${r.goodHabit}</span>
+          </div>
+        </div>
       `;
     }
 
     // =========================================================================
-    // 3. OBJECTIVE TIMER SIMULATOR LOGIC (GAME MECHANICS)
+    // 4. OBJECTIVE TIMER SIMULATOR (TAB 2)
     // =========================================================================
     let gameSeconds = 0;
     let timerInterval = null;
+    let timerSpeed = 1;
 
     function formatTime(sec) {
       const m = Math.floor(sec / 60);
@@ -980,27 +1172,33 @@
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
+    function setTimerSpeed(speed) {
+      timerSpeed = speed;
+      [1, 5, 15].forEach(s => {
+        document.getElementById(`btn-speed-${s}`).setAttribute('aria-pressed', s === speed ? 'true' : 'false');
+      });
+    }
+
     function toggleTimerPlay() {
       const btn = document.getElementById('btn-timer-play');
       if (timerInterval) {
         clearInterval(timerInterval);
         timerInterval = null;
-        btn.innerHTML = `<i data-lucide="play" class="w-4 h-4"></i><span>Mulai Simulasi</span>`;
-        btn.className = 'px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition shadow-lg shadow-emerald-950/50';
+        btn.textContent = 'Mulai Simulasi';
+        btn.className = 'btn btn--primary';
       } else {
         timerInterval = setInterval(() => {
           if (gameSeconds < 3600) {
-            gameSeconds++;
+            gameSeconds = Math.min(3600, gameSeconds + timerSpeed);
             document.getElementById('time-slider').value = gameSeconds;
             updateTimerUI();
           } else {
             toggleTimerPlay();
           }
         }, 1000);
-        btn.innerHTML = `<i data-lucide="pause" class="w-4 h-4"></i><span>Jeda Simulasi</span>`;
-        btn.className = 'px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition shadow-lg shadow-amber-950/50';
+        btn.textContent = 'Jeda Simulasi';
+        btn.className = 'btn btn--cool';
       }
-      lucide.createIcons();
     }
 
     function setGameSeconds(sec) {
@@ -1018,345 +1216,551 @@
       const mins = Math.floor(gameSeconds / 60);
       const secs = gameSeconds % 60;
 
-      // Update Clock
       document.getElementById('clock-display').textContent = formatTime(gameSeconds);
 
-      // Day / Night Cycle (Every 5 minutes: 0-4m Day, 5-9m Night, 10-14m Day, etc.)
+      // Phase Label
+      const phaseEl = document.getElementById('phase-label');
+      if (mins < 10) phaseEl.textContent = 'Fase 1: Laning Phase (Fokus equilibrium, Lotus, dan Rune awal)';
+      else if (mins < 18) phaseEl.textContent = 'Fase 2: Transisi dan Dead Lane (Carry pindah ke Triangle/Offlane)';
+      else if (mins < 30) phaseEl.textContent = 'Fase 3: Mid-Game Macro (Kontrol area, Roshan, dan Tormentor)';
+      else phaseEl.textContent = 'Fase 4: Late Game (Disiplin Aegis, High Ground, dan Buyback)';
+
+      // Day / Night Cycle (Every 5 minutes)
       const cycleBlock = Math.floor(mins / 5);
       const isNight = cycleBlock % 2 === 1;
       const dayNightBadge = document.getElementById('day-night-badge');
+      const roshanBadge = document.getElementById('roshan-pit-badge');
+
       if (isNight) {
-        dayNightBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 mb-2';
-        dayNightBadge.innerHTML = `<i data-lucide="moon" class="w-3.5 h-3.5"></i><span>MALAM (Nighttime — Vision Berkurang!)</span>`;
+        dayNightBadge.className = 'chip chip--cool';
+        dayNightBadge.textContent = 'Malam (Vision Hero Berkurang)';
       } else {
-        dayNightBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 mb-2';
-        dayNightBadge.innerHTML = `<i data-lucide="sun" class="w-3.5 h-3.5"></i><span>SIANG (Daytime)</span>`;
+        dayNightBadge.className = 'chip chip--accent';
+        dayNightBadge.textContent = 'Siang (Daytime)';
       }
 
-      // Creepwave Countdown (Spawns every 30s)
+      if (mins < 15) {
+        roshanBadge.textContent = 'Roshan: Bottom River Pit (Default)';
+      } else {
+        roshanBadge.textContent = isNight ? 'Roshan: Top River Pit (Malam)' : 'Roshan: Bottom River Pit (Siang)';
+      }
+
+      // Creepwave Countdown (Every 30s)
       const creepRem = secs % 30 === 0 ? 0 : 30 - (secs % 30);
       const creepEl = document.getElementById('creep-countdown');
-      if (creepRem === 0) {
-        creepEl.textContent = 'SPAWN NOW!';
-        creepEl.className = 'font-mono font-bold text-amber-400 text-sm animate-pulse';
+      const creepNote = document.getElementById('creep-special-note');
+      creepEl.textContent = creepRem === 0 ? 'Spawn sekarang' : `00:${String(creepRem).padStart(2, '0')} lagi`;
+
+      if (mins >= 5 && mins % 5 === 0 && secs < 30) {
+        creepNote.textContent = 'Catapult (Siege) + Flagbearer wave aktif';
+      } else if (mins >= 2 && secs < 30) {
+        creepNote.textContent = 'Flagbearer creep aktif tiap menit genap/setiap menit';
       } else {
-        creepEl.textContent = `00:${String(creepRem).padStart(2, '0')} lagi`;
-        creepEl.className = 'font-mono font-bold text-sky-400 text-sm';
+        creepNote.textContent = 'Bertemu di Mid ~19d, Side lane ~29d';
       }
 
-      // Jungle Camp Countdown (Spawns every 60s, starting at 01:00)
-      const jungleRem = secs === 0 && mins > 0 ? 0 : 60 - secs;
+      // Jungle Camp Countdown & Stack Window
+      const jungleRem = (secs === 0 && mins > 0) ? 0 : 60 - secs;
       const jungleEl = document.getElementById('jungle-countdown');
+      const stackNote = document.getElementById('stack-alert-note');
       if (jungleRem === 0) {
-        jungleEl.textContent = 'SPAWN NOW!';
-        jungleEl.className = 'font-mono font-bold text-amber-400 text-sm animate-pulse';
-      } else if (jungleRem <= 7 && mins >= 1) {
-        jungleEl.textContent = `00:${String(jungleRem).padStart(2, '0')} (Waktunya Stack!)`;
-        jungleEl.className = 'font-mono font-bold text-amber-300 text-sm';
+        jungleEl.textContent = 'Respawn sekarang';
+        stackNote.textContent = 'Camp baru muncul jika kotak spawn kosong';
+      } else if (secs >= 51 && secs <= 56 && mins >= 1) {
+        jungleEl.textContent = `00:${String(jungleRem).padStart(2, '0')} (Tarik Stack!)`;
+        stackNote.textContent = 'Serang creep sekarang (:53 sampai :55) dan tarik keluar';
       } else {
         jungleEl.textContent = `00:${String(jungleRem).padStart(2, '0')} lagi`;
-        jungleEl.className = 'font-mono font-bold text-emerald-400 text-sm';
+        stackNote.textContent = 'Window stack di detik :53 sampai :55';
       }
 
-      // Calculate Active & Upcoming Objectives
+      // Live Objective Radar
       const objectives = [];
 
-      // 1. Bounty Rune (Min 0 & every 4 mins)
       const isBountyNow = (mins % 4 === 0 && secs <= 15);
-      const nextBountyMin = mins % 4 === 0 && secs === 0 ? mins : (Math.floor(mins / 4) + 1) * 4;
+      const nextBountyMin = (mins % 4 === 0 && secs === 0) ? mins : (Math.floor(mins / 4) + 1) * 4;
       objectives.push({
-        title: 'Bounty Rune (Min 0 & Tiap 4m)',
-        active: isBountyNow,
-        status: isBountyNow ? 'AKTIF / KONTES SEKARANG!' : `Berikutnya menit ${String(nextBountyMin).padStart(2, '0')}:00`,
-        color: 'amber'
+        name: 'Bounty Rune (00:00 dan tiap 4m)',
+        live: isBountyNow,
+        status: isBountyNow ? 'Aktif sekarang' : `Menit ${String(nextBountyMin).padStart(2, '0')}:00`,
+        detail: mins === 0 ? '4 rune (2 sungai + 2 jungle)' : '2 rune di jungle masing-masing tim'
       });
 
-      // 2. Water Rune (Min 2 & 4) vs Power Rune (Every 2 mins after Min 4)
       if (mins < 4 || (mins === 4 && secs <= 15)) {
         const isWaterNow = ((mins === 2 || mins === 4) && secs <= 15);
         const nextWater = mins < 2 ? 2 : 4;
         objectives.push({
-          title: '[Mid] Water Rune (Min 2 & 4)',
-          active: isWaterNow,
-          status: isWaterNow ? 'AKTIF DI RIVER MID!' : `Berikutnya menit 0${nextWater}:00`,
-          color: 'sky'
+          name: 'Water Rune (Mid 02:00 dan 04:00)',
+          live: isWaterNow,
+          status: isWaterNow ? 'Aktif di sungai Mid' : `Menit 0${nextWater}:00`,
+          detail: 'Muncul di kedua sisi sungai untuk mengisi Bottle'
         });
       } else {
         const isPowerNow = (mins >= 6 && mins % 2 === 0 && secs <= 15);
-        const nextPower = mins % 2 === 0 && secs === 0 ? mins : (Math.floor(mins / 2) + 1) * 2;
+        const nextPower = (mins % 2 === 0 && secs === 0) ? mins : (Math.floor(mins / 2) + 1) * 2;
         objectives.push({
-          title: '[Mid] Power Rune (Tiap 2m >4m)',
-          active: isPowerNow,
-          status: isPowerNow ? 'AKTIF DI RIVER MID!' : `Berikutnya menit ${String(nextPower).padStart(2, '0')}:00`,
-          color: 'purple'
+          name: 'Power Rune (Mid tiap 2m dari 06:00)',
+          live: isPowerNow,
+          status: isPowerNow ? 'Aktif di sungai Mid' : `Menit ${String(nextPower).padStart(2, '0')}:00`,
+          detail: '1 rune acak di sisi atas atau bawah sungai'
         });
       }
 
-      // 3. Healing Lotus (Every 3 mins)
       const isLotusNow = (mins > 0 && mins % 3 === 0 && secs <= 15);
       const nextLotus = (Math.floor(mins / 3) + 1) * 3;
       objectives.push({
-        title: '[SideLane] Healing Lotus (Tiap 3m)',
-        active: isLotusNow,
-        status: isLotusNow ? 'SPAWN DI LOTUS POOL!' : `Berikutnya menit ${String(nextLotus).padStart(2, '0')}:00`,
-        color: 'emerald'
+        name: 'Healing Lotus Pool (Tiap 3m)',
+        live: isLotusNow,
+        status: isLotusNow ? 'Spawn di kolam' : `Menit ${String(nextLotus).padStart(2, '0')}:00`,
+        detail: 'Radius 350 unit, terhenti jika ada musuh'
       });
 
-      // 4. Catapult Wave (Every 5 mins)
       const isCatapultNow = (mins > 0 && mins % 5 === 0 && secs <= 15);
       const nextCatapult = (Math.floor(mins / 5) + 1) * 5;
       objectives.push({
-        title: 'Catapult Wave Push (Tiap 5m)',
-        active: isCatapultNow,
-        status: isCatapultNow ? 'CATAPULT SPAWN — PUSH TOWER!' : `Berikutnya menit ${String(nextCatapult).padStart(2, '0')}:00`,
-        color: 'orange'
+        name: 'Catapult / Siege Wave (Tiap 5m)',
+        live: isCatapultNow,
+        status: isCatapultNow ? 'Waktunya push tower' : `Menit ${String(nextCatapult).padStart(2, '0')}:00`,
+        detail: 'Gunakan untuk menekan Tower Tier-1 lawan'
       });
 
-      // 5. Shrine of Wisdom (Every 7 mins)
       const isWisdomNow = (mins > 0 && mins % 7 === 0 && secs <= 15);
       const nextWisdom = (Math.floor(mins / 7) + 1) * 7;
       objectives.push({
-        title: '[SideLane] Shrine of Wisdom (Tiap 7m)',
-        active: isWisdomNow,
-        status: isWisdomNow ? 'AKTIF — AMBIL XP RUNE!' : `Berikutnya menit ${String(nextWisdom).padStart(2, '0')}:00`,
-        color: 'indigo'
+        name: 'Shrine of Wisdom (Tiap 7m)',
+        live: isWisdomNow,
+        status: isWisdomNow ? 'Aktif untuk diklaim' : `Menit ${String(nextWisdom).padStart(2, '0')}:00`,
+        detail: 'Berdiri di radius 300 unit (XP untuk rekan XP terendah)'
       });
 
-      // 6. Tormentor (15 mins+) & Roshan
-      const isTormentorReady = mins >= 15;
+      const isTormentorLive = mins >= 15;
       objectives.push({
-        title: 'Tormentor (15:00+) & Roshan',
-        active: isTormentorReady,
-        status: isTormentorReady ? 'TORMENTOR SUDAH SPAWN (Jika kuat)' : `Tormentor muncul dalam ${15 - mins} menit`,
-        color: 'red'
+        name: 'Tormentor dan Neutral Tier',
+        live: isTormentorLive && mins % 10 === 5 && secs <= 15,
+        status: mins < 15 ? `Tormentor 15:00 (7.42) / 20:00` : 'Aktif di sudut berlawanan Roshan',
+        detail: `Neutral Tier terbuka hingga Tier ${mins < 15 ? 1 : mins < 25 ? 2 : mins < 35 ? 3 : 4}`
       });
 
-      const listContainer = document.getElementById('active-objectives-list');
-      listContainer.innerHTML = objectives.map(obj => {
-        const activeClasses = obj.active
-          ? `bg-${obj.color}-500/20 border-${obj.color}-500 text-white shadow-md`
-          : `bg-[#131822] border-[#242d3d] text-slate-400`;
-        const dotClass = obj.active ? `bg-${obj.color}-400 animate-ping` : `bg-slate-600`;
-        return `
-          <div class="p-2.5 rounded-xl border ${activeClasses} flex items-center justify-between gap-2 transition-all">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="w-2 h-2 rounded-full shrink-0 ${dotClass}"></span>
-              <span class="text-xs font-semibold truncate">${obj.title}</span>
-            </div>
-            <span class="text-[11px] font-mono shrink-0 ${obj.active ? 'font-bold text-amber-300' : 'text-slate-500'}">${obj.status}</span>
+      document.getElementById('active-objectives-list').innerHTML = objectives.map(o => `
+        <div class="radar-cell ${o.live ? 'is-live' : ''}">
+          <div class="radar-cell-top">
+            <span class="radar-name">${o.name}</span>
+            <span class="radar-time">${o.status}</span>
           </div>
-        `;
-      }).join('');
+          <span class="radar-detail">${o.detail}</span>
+        </div>
+      `).join('');
 
-      lucide.createIcons();
+      // Contextual Coach Tip based on Minute
+      const tipEl = document.getElementById('timer-coach-tip');
+      if (mins < 2) {
+        tipEl.innerHTML = `<span class="well-title">Fokus Menit 00:00 sampai 02:00</span><p class="well-body">Setelah kontes Bounty Rune 00:00, segera blokir creep di lane dan gunakan Creep Aggro untuk menarik creep melee lawan ke arah ranged creep kamu.</p>`;
+      } else if (mins < 6) {
+        tipEl.innerHTML = `<span class="well-title">Fokus Menit 02:00 sampai 06:00</span><p class="well-body">Perhatikan kontes Healing Lotus 03:00 di side lane dan Water Rune 02:00/04:00 di Mid. Support bersiap rotasi ke sungai menjelang 05:50 untuk Power Rune pertama.</p>`;
+      } else if (mins < 15) {
+        tipEl.innerHTML = `<span class="well-title">Fokus Menit 06:00 sampai 15:00</span><p class="well-body">Amankan Shrine of Wisdom di 07:00 dan 14:00. Waspadai pergeseran Safe lane menjadi Dead Lane begitu Tower Tier-1 terancam; Carry bersiap pindah ke Triangle/Offlane.</p>`;
+      } else {
+        tipEl.innerHTML = `<span class="well-title">Fokus Menit 15:00 ke Atas</span><p class="well-body">Roshan mulai berpindah pit mengikuti siklus Siang/Malam. Dorong wave sebelum melakukan Smoke, amankan Tormentor untuk Aghanim’s Shard, dan jangan paksa High Ground tanpa Aegis.</p>`;
+      }
     }
 
     // =========================================================================
-    // 4. MIKRO & MAKRO CHECKLIST & FILTER LOGIC (EXACT USER CONTENT)
+    // 5. PLAYBOOK DECISION DRILL (TAB 3)
+    // =========================================================================
+    const quizScenarios = [
+      {
+        id: 'q1',
+        tag: 'Pos 1 (Menit 11:30)',
+        prompt: 'Tower Tier-1 Safe Lane timmu baru hancur dan 3 hero musuh hilang dari minimap. Apa keputusan terbaik sebagai Hard Carry?',
+        options: [
+          'Tetap farm di Safe Lane dekat reruntuhan tower karena masih banyak creep.',
+          'Mundur dari Dead Lane, berpindah ke Ancient Triangle atau Offlane timmu yang lebih aman.'
+        ],
+        correct: 1,
+        badNote: 'Bertahan di Dead Lane tanpa vision membuatmu menjadi target gank paling mudah.',
+        goodNote: 'Menurut BalloonDota, Carry wajib meninggalkan Dead Lane dan mengambil pola Wave ke Camp di sisi aman.'
+      },
+      {
+        id: 'q2',
+        tag: 'Pos 5 (Menit 02:45)',
+        prompt: 'Wave di Safe Lane terdorong jauh ke depan tower musuh menjelang 03:00 Healing Lotus. Apa langkah paling efisien?',
+        options: [
+          'Berdiri di belakang Carry menunggu creep kembali sendiri.',
+          'Kontes Healing Lotus di 03:00 atau lakukan half-pull di detik :15/:45 untuk mereset equilibrium.'
+        ],
+        correct: 1,
+        badNote: 'Berdiri pasif hanya menyedot XP Carry tanpa mengembalikan posisi lane.',
+        goodNote: 'Half-pull mengembalikan wave ke depan tower sendiri, sementara Lotus memberi sustain besar untuk menang trade.'
+      },
+      {
+        id: 'q3',
+        tag: 'Pos 3 (Menit 14:00)',
+        prompt: 'Kamu sebagai Offlaner baru saja menyelesaikan Blink Dagger sementara musuh masih tersebar farming. Apa yang harus dilakukan?',
+        options: [
+          'Lanjut farming camp triangle selama 5 menit lagi untuk menyelesaikan item kedua.',
+          'Segera panggil Pos 2 dan Support pakai Smoke untuk pick-off dan mengambil objektif/Shrine.'
+        ],
+        correct: 1,
+        badNote: 'Menyia-nyiakan timing Blink Dagger memberi waktu Carry musuh menyusul net worth.',
+        goodNote: 'Power spike Offlaner harus langsung dikonversi menjadi area control dan tekanan ke jungle lawan.'
+      },
+      {
+        id: 'q4',
+        tag: 'Pos 2 (Menit 06:00)',
+        prompt: 'Sebagai Mid Laner, kamu baru saja mengamankan Power Rune (Haste) dan mencapai Level 6, namun Tower Mid musuh masih utuh.',
+        options: [
+          'Tetap di Mid lane sampai Tower Tier-1 Mid musuh hancur baru melakukan rotasi.',
+          'Dorong wave Mid secepatnya lalu gunakan Haste untuk menekan side lane atau menyelamatkan rekan.'
+        ],
+        correct: 1,
+        badNote: 'Menunggu Tower Mid hancur baru berotasi membuat momentum Power Rune terbuang percuma.',
+        goodNote: 'Mid Laner mengendalikan tempo sejak level 6 dan Power Rune 06:00, bukan menunggu T1 Mid jatuh.'
+      },
+      {
+        id: 'q5',
+        tag: 'Tim (Menit 28:00)',
+        prompt: 'Timmu unggul 12k net worth dan seluruh Tower Tier-2 musuh sudah hancur. Roshan hidup dan 5 hero musuh hidup.',
+        options: [
+          'Langsung naik ke High Ground Tier-3 musuh karena merasa sudah unggul jauh.',
+          'Pasang vision di sekitar Roshan, dorong 3 lane (Map Starvation), ambil Aegis baru serang High Ground.'
+        ],
+        correct: 1,
+        badNote: 'Memaksa High Ground tanpa Aegis adalah penyebab paling umum terjadinya comeback musuh.',
+        goodNote: 'Kurung lawan di base mereka, ambil Aegis dan Tormentor, lalu gempur High Ground dengan keunggulan aman.'
+      },
+      {
+        id: 'q6',
+        tag: 'Pos 1 (Menit 17:00)',
+        prompt: 'Timmu memulai perang di sisi jauh peta tanpa inisiasi kuat, sedangkan kamu kurang 600 gold lagi menuju BKB.',
+        options: [
+          'Langsung TP ke tengah perang meski belum punya BKB agar tidak disalahkan tim.',
+          'Tahan TP, dorong lane berlawanan untuk menekan tower, dan selesaikan BKB dalam 40 detik.'
+        ],
+        correct: 1,
+        badNote: 'Masuk ke teamfight tanpa BKB hanya berujung mati cepat dan kehilangan 2 hingga 3 menit timing item.',
+        goodNote: 'Disiplin Fight vs Farm (PainDota): selesaikan item spike krusial dulu sambil memberi tekanan split-push.'
+      }
+    ];
+
+    let quizAnswers = {};
+
+    function answerQuiz(qId, choiceIdx) {
+      quizAnswers[qId] = choiceIdx;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      let score = 0;
+      quizScenarios.forEach(q => {
+        if (quizAnswers[q.id] === q.correct) score++;
+      });
+      document.getElementById('quiz-score-badge').textContent = `Skor: ${score}/${quizScenarios.length}`;
+
+      document.getElementById('quiz-container').innerHTML = quizScenarios.map((q, idx) => {
+        const picked = quizAnswers[q.id];
+        const answered = picked !== undefined;
+        return `
+          <div class="panel panel--deep">
+            <div class="panel-header">
+              <span class="chip chip--cool">Skenario ${idx + 1}</span>
+              <span class="panel-meta">${q.tag}</span>
+            </div>
+            <p class="well-title">${q.prompt}</p>
+            <div class="quiz-options">
+              ${q.options.map((opt, optIdx) => {
+                let cls = 'quiz-option';
+                if (answered) {
+                  if (optIdx === q.correct) cls += ' is-correct';
+                  else if (optIdx === picked) cls += ' is-wrong';
+                }
+                return `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${optIdx})">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="diff-table">
+                <div class="diff-row diff-row--minus">
+                  <span class="diff-sign" aria-hidden="true">-</span>
+                  <span>${q.badNote}</span>
+                </div>
+                <div class="diff-row diff-row--plus">
+                  <span class="diff-sign" aria-hidden="true">+</span>
+                  <span>${q.goodNote}</span>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. MIKRO & MAKRO MASTERY CHECKLIST (TAB 4)
     // =========================================================================
     const mechanicsData = [
-      // MIKRO (7 Layers - Ordered from easiest to hardest as written by user)
+      // MIKRO (8 Layers - Easiest to Hardest)
       {
         id: 'mikro-1',
         type: 'mikro',
         layer: 1,
-        difficulty: 'Layer 1 • Paling Mudah',
-        title: 'Last Hitting & Denying',
-        desc: 'Ketepatan waktu (timing) memukul creep untuk mendapatkan gold dan mencegah musuh mendapatkan XP/gold.'
+        level: 'Dasar',
+        title: 'Last Hitting dan Denying (Prioritas Creep)',
+        desc: 'Ketepatan timing memukul creep untuk gold serta mencegah XP musuh, dengan prioritas utama Ranged dan Flagbearer creep.',
+        drill: 'Buka Last Hit Trainer di tab Learn Dota 2 selama 5 menit sebelum ranked. Target minimal 3.000 poin atau 50+ LH di menit 10.'
       },
       {
         id: 'mikro-2',
         type: 'mikro',
         layer: 2,
-        difficulty: 'Layer 2 • Dasar',
-        title: 'Skill Execution & Combo',
-        desc: 'Kecepatan dan akurasi menekan tombol skill dan item secara berurutan (misalnya: Blink Dagger → Hex → stun berantai).'
+        level: 'Dasar',
+        title: 'Creep Aggro dan Tower Aggro Reset',
+        desc: 'Klik kanan hero musuh dalam radius 500 unit untuk menarik creep ke arahmu, serta A-click creep sekutu untuk melepas target tower.',
+        drill: 'Biasakan melakukan Creep Aggro tiap 10 detik di lane untuk mengamankan creep melee tanpa harus maju ke area bahaya.'
       },
       {
         id: 'mikro-3',
         type: 'mikro',
         layer: 3,
-        difficulty: 'Layer 3 • Menengah',
-        title: 'Power Spike & Tempo',
-        desc: 'Memahami kapan tim kita berada di titik terkuat (misalnya saat carry selesai membuat BKB) untuk memaksa teamfight, dan kapan harus bermain defensif menghindar dari perang sambil melakukan farming.'
+        level: 'Dasar',
+        title: 'Skill Execution dan Item Combo',
+        desc: 'Kecepatan dan akurasi menekan urutan skill serta item aktif (misal: Blink Dagger ke Hex lalu stun berantai tanpa jeda).',
+        drill: 'Gunakan Mode Demo Hero selama 3 menit untuk mengulang urutan combo item dan skill hero andalanmu dengan Quickcast jika nyaman.'
       },
       {
         id: 'mikro-4',
         type: 'mikro',
         layer: 4,
-        difficulty: 'Layer 4 • Menengah',
-        title: 'Micro-management Unit',
-        desc: 'Mengendalikan lebih dari satu unit secara bersamaan menggunakan control groups (seperti ilusi Naga Siren, summon Chen/Enchantress, atau Meepo).'
+        level: 'Menengah',
+        title: 'Item dan Cooldown Checking',
+        desc: 'Membiasakan diri mengklik hero musuh setiap terlihat di peta untuk mengecek isi tas mereka (Blink, BKB, Sentry/Observer, atau Stick charges).',
+        drill: 'Setiap kali musuh muncul di minimap saat lane tenang, klik potret atau hero mereka sebelum memutuskan melakukan inisiasi.'
       },
       {
         id: 'mikro-5',
         type: 'mikro',
         layer: 5,
-        difficulty: 'Layer 5 • Lanjutan',
-        title: 'Animation Canceling & Turn Rate',
-        desc: 'Membatalkan animasi backswing setelah serangan atau skill keluar agar bisa bergerak lebih cepat (orb-walking), serta memperhitungkan waktu putar badan hero.'
+        level: 'Menengah',
+        title: 'Animation Canceling dan Turn Rate',
+        desc: 'Membatalkan animasi backswing setelah serangan atau skill keluar agar bisa bergerak mengejar atau mundur lebih cepat (orb-walking).',
+        drill: 'Latih pola Attack lalu Move (klik kanan musuh lalu klik tanah searah gerak musuh) agar tidak berhenti terlalu lama setelah memukul.'
       },
       {
         id: 'mikro-6',
         type: 'mikro',
         layer: 6,
-        difficulty: 'Layer 6 • Lanjutan',
-        title: 'Dodging & Positioning (Teamfight)',
-        desc: 'Menghindari proyektil musuh menggunakan Manta Style, Eul\'s Scepter, atau Blink, serta menjaga posisi agar tidak mudah diinisiasi lawan.'
+        level: 'Lanjutan',
+        title: 'Dodging dan Positioning Teamfight',
+        desc: 'Menghindari proyektil stun dengan Manta Style, Eul’s Scepter, atau Blink, serta menjaga jarak aman sesuai peran di teamfight.',
+        drill: 'Jika bermain hero range atau support, tunggu inisiator musuh muncul di medan perang sebelum melangkah maju mengeluarkan semua skill.'
       },
       {
         id: 'mikro-7',
         type: 'mikro',
         layer: 7,
-        difficulty: 'Layer 7 • Tersulit / Detail',
-        title: 'Tread Switching',
-        desc: 'Mengganti atribut Power Treads ke Intelligence sebelum mengeluarkan skill agar lebih hemat mana, lalu mengembalikannya ke Strength/Agility.'
+        level: 'Lanjutan',
+        title: 'Tread Switching dan Resource Drop',
+        desc: 'Mengubah Power Treads ke Intelligence sebelum casting skill atau memakai Bottle, lalu mengembalikannya ke Strength/Agility.',
+        drill: 'Mulai dengan membiasakan Tread Switch saat farming camp jungle memakai skill spam (seperti Anti-Mage Blink atau Luna Lucent Beam).'
+      },
+      {
+        id: 'mikro-8',
+        type: 'mikro',
+        layer: 8,
+        level: 'Tersulit',
+        title: 'Multi-Unit Micro-management',
+        desc: 'Mengendalikan lebih dari satu unit secara paralel dengan control group dan Tab (ilusi Naga Siren, summon Chen/Enchantress, atau Meepo).',
+        drill: 'Atur tombol khusus di Settings untuk Select Hero, Select All Other Units, dan minimal 2 Control Groups sebelum memainkan hero summon.'
       },
 
-      // MAKRO (6 Layers - Ordered from easiest to hardest as written by user)
+      // MAKRO (8 Layers - Easiest to Hardest)
       {
         id: 'makro-1',
         type: 'makro',
         layer: 1,
-        difficulty: 'Layer 1 • Paling Mudah',
-        title: 'Map Awareness & Vision Control',
-        desc: 'Membaca pergerakan musuh di minimap (menyadari kapan musuh menghilang dari lane untuk melakukan gank), serta menentukan titik penempatan Observer dan Sentry Ward yang strategis.'
+        level: 'Dasar',
+        title: 'Map Awareness dan Kebiasaan Minimap',
+        desc: 'Membaca pergerakan musuh di minimap setiap 3 sampai 5 detik dan menyadari saat hero lawan hilang dari lane.',
+        drill: 'Pasang pengingat mental: setiap selesai mengambil 2 last hit, lirik minimap sekilas untuk menghitung berapa hero musuh yang terlihat.'
       },
       {
         id: 'makro-2',
         type: 'makro',
         layer: 2,
-        difficulty: 'Layer 2 • Dasar',
-        title: 'Objective Gaming',
-        desc: 'Menentukan prioritas dan waktu yang tepat untuk mengambil objektif besar seperti mengkontes Rune, menghancurkan Tower, membunuh Roshan (mengamankan Aegis), atau mengambil Tormentor.'
+        level: 'Dasar',
+        title: 'Lane Equilibrium dan Wave Control',
+        desc: 'Menahan titik pertemuan creep tetap aman di dekat tower sendiri lewat deny, half-pull (:15/:45), dan manajemen wave.',
+        drill: 'Hindari memukul creep dengan HP di atas batas last hit saat ingin membekukan lane; bantu Support menjaga camp pull tetap terbuka.'
       },
       {
         id: 'makro-3',
         type: 'makro',
         layer: 3,
-        difficulty: 'Layer 3 • Menengah',
-        title: 'Drafting & Itemization',
-        desc: 'Memilih hero yang saling bersinergi dan meng-counter komposisi musuh sejak fase draft, serta membeli item yang reaktif terhadap ancaman lawan (misalnya membuat Black King Bar atau Spirit Vessel).'
+        level: 'Menengah',
+        title: 'Objective Gaming dan Disiplin Timer',
+        desc: 'Menentukan prioritas kontes Rune (02:00, 04:00, 06:00), Lotus (03:00), Shrine of Wisdom (07:00), Catapult (05:00), Tormentor, dan Roshan.',
+        drill: 'Lirik jam permainan di detik :40 setiap menit untuk memutuskan: bersiap stack (:53), dorong wave untuk Rune, atau rotasi ke Lotus.'
       },
       {
         id: 'makro-4',
         type: 'makro',
         layer: 4,
-        difficulty: 'Layer 4 • Menengah',
-        title: 'Creep Aggro & Lane Equilibrium',
-        desc: 'Memanipulasi AI creep musuh (dengan klik kanan ke hero lawan) agar mendekat ke arah kita, serta menjaga posisi pertemuan creep tetap aman di dekat tower sendiri.'
+        level: 'Menengah',
+        title: 'Farming Patterns dan Eliminasi Dead Time',
+        desc: 'Menerapkan pola Wave ke Camp secara berputar dan mengutamakan creepwave lane dibanding camp jungle lemah (konsep PainDota).',
+        drill: 'Saat menonton replay, hitung berapa kali kamu berjalan lebih dari 5 detik tanpa rencana yang jelas. Siapkan rencana 30 detik ke depan.'
       },
       {
         id: 'makro-5',
         type: 'makro',
         layer: 5,
-        difficulty: 'Layer 5 • Lanjutan',
-        title: 'Wave Management & Split Pushing',
-        desc: 'Mendorong gelombang creep (shoving waves) untuk menciptakan tekanan di satu sisi peta guna memaksa musuh berpencar, sehingga tim memiliki ruang lebih luas di sisi lain.'
+        level: 'Menengah',
+        title: 'Power Spikes, Tempo, dan Fight vs Farm',
+        desc: 'Memahami kapan tim harus memaksa teamfight (BKB/Blink/Level 6 selesai) dan kapan wajib menghindar sambil menyelesaikan item krusial.',
+        drill: 'Sebelum melakukan TP ke perang jauh, cek item dan ultimate rekan serta lawan; jangan datang ke fight yang jelas kalah angka.'
       },
       {
         id: 'makro-6',
         type: 'makro',
         layer: 6,
-        difficulty: 'Layer 6 • Tersulit / Konsistensi',
-        title: 'Rotasi & Timing',
-        desc: 'Mengetahui kapan harus melakukan Teleport untuk membantu lane lain, mengamankan Power Rune setiap menit genap, Wisdom Shrine setiap menit kelipatan 7, atau stacking neutral camp.'
+        level: 'Lanjutan',
+        title: 'Dead Lane dan Split Pushing (Area Control)',
+        desc: 'Meninggalkan Dead Lane setelah menit 10 sampai 15, mengamankan sisi berlawanan, dan mendorong wave untuk memaksa musuh terpecah (konsep BalloonDota).',
+        drill: 'Dorong wave hingga melintasi sungai lalu segera menghilang dari vision musuh ke arah jungle aman atau gunakan Twin Gate.'
+      },
+      {
+        id: 'makro-7',
+        type: 'makro',
+        layer: 7,
+        level: 'Lanjutan',
+        title: 'Vision Control, Smoke of Deceit, dan Rotasi',
+        desc: 'Menempatkan Observer Ward 45 sampai 60 detik sebelum mengambil objektif, serta memakai Smoke of Deceit menembus ward musuh.',
+        drill: 'Dorong 2 lane terlebih dahulu sebelum mengaktifkan Smoke agar musuh tidak langsung melihat ketiadaan kalian dan terpaksa membersihkan wave.'
+      },
+      {
+        id: 'makro-8',
+        type: 'makro',
+        layer: 8,
+        level: 'Tersulit',
+        title: 'Drafting, Item Reaktif, dan Buyback',
+        desc: 'Memilih hero yang melengkapi komposisi tim, membeli item reaktif (BKB, Vessel, Force, Lotus), dan disiplin menyimpan gold Buyback di late game.',
+        drill: 'Mulai menit 35+, cek status Buyback sebelum keluar dari base. Jangan beli komponen kecil jika itu membuatmu kehilangan cadangan Buyback.'
       }
     ];
 
     let currentMechanicFilter = 'all';
-    let checkedMechanics = JSON.parse(localStorage.getItem('dota2_checked_mechanics') || '{}');
+    let checkedMechanics = {};
+    let openDrills = {};
+    let resetArmed = false;
+
+    try {
+      checkedMechanics = JSON.parse(localStorage.getItem('dota2_mastery_v2') || '{}');
+    } catch (e) {
+      checkedMechanics = {};
+    }
 
     function setMechanicFilter(filter) {
       currentMechanicFilter = filter;
-      const btnAll = document.getElementById('mech-filter-all');
-      const btnMikro = document.getElementById('mech-filter-mikro');
-      const btnMakro = document.getElementById('mech-filter-makro');
-
-      btnAll.className = filter === 'all'
-        ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition'
-        : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-[#19202d] text-slate-300 border border-[#242d3d] hover:text-white transition';
-
-      btnMikro.className = filter === 'mikro'
-        ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white transition'
-        : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-[#19202d] text-rose-400 border border-rose-500/30 hover:bg-rose-950/30 transition';
-
-      btnMakro.className = filter === 'makro'
-        ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white transition'
-        : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-[#19202d] text-sky-400 border border-sky-500/30 hover:bg-sky-950/30 transition';
-
+      ['all', 'mikro', 'makro'].forEach(f => {
+        document.getElementById(`mech-filter-${f}`).setAttribute('aria-pressed', f === filter ? 'true' : 'false');
+      });
       renderMechanicsCards();
     }
 
     function toggleMechanicCheck(id) {
       checkedMechanics[id] = !checkedMechanics[id];
-      localStorage.setItem('dota2_checked_mechanics', JSON.stringify(checkedMechanics));
+      try {
+        localStorage.setItem('dota2_mastery_v2', JSON.stringify(checkedMechanics));
+      } catch (e) {}
       renderMechanicsCards();
     }
 
-    function resetMechanicChecklist() {
+    function toggleDrill(id) {
+      openDrills[id] = !openDrills[id];
+      renderMechanicsCards();
+    }
+
+    function handleResetMasteryClick() {
+      const btn = document.getElementById('btn-reset-checklist');
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = 'Klik lagi untuk konfirmasi';
+        setTimeout(() => {
+          if (resetArmed) {
+            resetArmed = false;
+            btn.textContent = 'Reset Progres';
+          }
+        }, 4000);
+        return;
+      }
+      resetArmed = false;
+      btn.textContent = 'Reset Progres';
       checkedMechanics = {};
-      localStorage.removeItem('dota2_checked_mechanics');
+      try {
+        localStorage.removeItem('dota2_mastery_v2');
+      } catch (e) {}
       renderMechanicsCards();
     }
 
     function updateProgressBars() {
       const mikroItems = mechanicsData.filter(m => m.type === 'mikro');
       const makroItems = mechanicsData.filter(m => m.type === 'makro');
-
       const mikroChecked = mikroItems.filter(m => checkedMechanics[m.id]).length;
       const makroChecked = makroItems.filter(m => checkedMechanics[m.id]).length;
       const totalChecked = mikroChecked + makroChecked;
 
-      const totalPct = Math.round((totalChecked / mechanicsData.length) * 100);
-      const mikroPct = Math.round((mikroChecked / mikroItems.length) * 100);
-      const makroPct = Math.round((makroChecked / makroItems.length) * 100);
+      const totalRatio = totalChecked / mechanicsData.length;
+      const mikroRatio = mikroChecked / mikroItems.length;
+      const makroRatio = makroChecked / makroItems.length;
 
-      document.getElementById('prog-total-text').textContent = `${totalChecked} / ${mechanicsData.length} (${totalPct}%)`;
-      document.getElementById('prog-total-bar').style.width = `${totalPct}%`;
+      document.getElementById('header-progress-count').textContent = `${totalChecked}/${mechanicsData.length}`;
+      document.getElementById('prog-total-text').textContent = `${totalChecked}/${mechanicsData.length} (${Math.round(totalRatio * 100)}%)`;
+      document.getElementById('prog-total-bar').style.transform = `scaleX(${totalRatio})`;
 
-      document.getElementById('prog-mikro-text').textContent = `${mikroChecked} / ${mikroItems.length} (${mikroPct}%)`;
-      document.getElementById('prog-mikro-bar').style.width = `${mikroPct}%`;
+      document.getElementById('prog-mikro-text').textContent = `${mikroChecked}/${mikroItems.length} (${Math.round(mikroRatio * 100)}%)`;
+      document.getElementById('prog-mikro-bar').style.transform = `scaleX(${mikroRatio})`;
 
-      document.getElementById('prog-makro-text').textContent = `${makroChecked} / ${makroItems.length} (${makroPct}%)`;
-      document.getElementById('prog-makro-bar').style.width = `${makroPct}%`;
+      document.getElementById('prog-makro-text').textContent = `${makroChecked}/${makroItems.length} (${Math.round(makroRatio * 100)}%)`;
+      document.getElementById('prog-makro-bar').style.transform = `scaleX(${makroRatio})`;
     }
 
     function renderMechanicsCards() {
       updateProgressBars();
       const grid = document.getElementById('mechanics-cards-grid');
 
-      const renderColumn = (type, title, subtitle, accentColor) => {
+      const renderColumn = (type, title, chipClass) => {
         const items = mechanicsData.filter(m => m.type === type);
         return `
-          <div class="space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-[#242d3d]">
-              <div>
-                <h4 class="font-display text-lg font-bold text-${accentColor}-400">${title}</h4>
-                <span class="text-xs text-slate-400">${subtitle}</span>
-              </div>
-              <span class="px-2.5 py-1 rounded-lg bg-${accentColor}-500/10 text-${accentColor}-300 border border-${accentColor}-500/30 text-xs font-semibold">
-                ${items.length} Layer
-              </span>
+          <div class="panel">
+            <div class="panel-header">
+              <h3 class="panel-title">${title}</h3>
+              <span class="chip ${chipClass}">${items.length} Layer (Termudah ke Tersulit)</span>
             </div>
-            <div class="space-y-3">
+            <div class="mastery-list">
               ${items.map(item => {
-                const isChecked = !!checkedMechanics[item.id];
+                const isDone = !!checkedMechanics[item.id];
+                const isDrillOpen = !!openDrills[item.id];
                 return `
-                  <div onclick="toggleMechanicCheck('${item.id}')" class="cursor-pointer group p-4 rounded-xl border transition-all duration-200 ${isChecked ? `bg-${accentColor}-950/20 border-${accentColor}-500/60` : 'bg-[#0b0e14] border-[#242d3d] hover:border-slate-600'}">
-                    <div class="flex items-start gap-3">
-                      <div class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${isChecked ? `bg-${accentColor}-500 border-${accentColor}-400 text-slate-950` : 'border-slate-600 group-hover:border-slate-400'}">
-                        ${isChecked ? '<i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>' : ''}
-                      </div>
-                      <div class="flex-1">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                          <span class="text-[11px] font-bold uppercase tracking-wider text-${accentColor}-400">${item.difficulty}</span>
-                          ${isChecked ? '<span class="text-[11px] font-semibold text-emerald-400">✓ Dikuasai</span>' : ''}
-                        </div>
-                        <h5 class="font-bold text-sm sm:text-base ${isChecked ? 'text-white' : 'text-slate-200'}">${item.layer}. ${item.title}</h5>
-                        <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">${item.desc}</p>
-                      </div>
+                  <div class="mastery-item ${isDone ? 'is-done' : ''}">
+                    <div class="mastery-row">
+                      <button type="button" class="mastery-check-btn" aria-pressed="${isDone ? 'true' : 'false'}" onclick="toggleMechanicCheck('${item.id}')">
+                        <span class="checkbox-box" aria-hidden="true">
+                          ${isDone ? '<svg viewBox="0 0 24 24" class="icon"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                        </span>
+                        <span class="mastery-copy">
+                          <span class="panel-meta">Layer ${item.layer}, ${item.level}${isDone ? ' (Dikuasai)' : ''}</span>
+                          <span class="mastery-title">${item.layer}. ${item.title}</span>
+                          <span class="mastery-desc">${item.desc}</span>
+                        </span>
+                      </button>
+                      <button type="button" class="btn drill-toggle" aria-expanded="${isDrillOpen ? 'true' : 'false'}" onclick="toggleDrill('${item.id}')">
+                        ${isDrillOpen ? 'Tutup Latihan' : 'Latihan'}
+                      </button>
                     </div>
+                    ${isDrillOpen ? `<div class="drill-box"><strong>Latihan Praktis:</strong> ${item.drill}</div>` : ''}
                   </div>
                 `;
               }).join('')}
@@ -1366,27 +1770,27 @@
       };
 
       if (currentMechanicFilter === 'all') {
-        grid.className = 'grid grid-cols-1 lg:grid-cols-2 gap-6';
+        grid.className = 'panels panels--equal-2';
         grid.innerHTML =
-          renderColumn('mikro', 'Mikro', 'Urutan dari paling mudah ke tersulit', 'rose') +
-          renderColumn('makro', 'Makro', 'Urutan dari paling mudah ke tersulit', 'sky');
+          renderColumn('mikro', 'Mekanik Mikro (Teknis Hero dan Lane)', 'chip--cool') +
+          renderColumn('makro', 'Mekanik Makro (Peta, Tempo, dan Strategi)', 'chip--ok');
       } else if (currentMechanicFilter === 'mikro') {
-        grid.className = 'grid grid-cols-1 gap-6';
-        grid.innerHTML = renderColumn('mikro', 'Mikro', 'Urutan dari paling mudah ke tersulit', 'rose');
+        grid.className = 'panels';
+        grid.innerHTML = renderColumn('mikro', 'Mekanik Mikro (Teknis Hero dan Lane)', 'chip--cool');
       } else {
-        grid.className = 'grid grid-cols-1 gap-6';
-        grid.innerHTML = renderColumn('makro', 'Makro', 'Urutan dari paling mudah ke tersulit', 'sky');
+        grid.className = 'panels';
+        grid.innerHTML = renderColumn('makro', 'Mekanik Makro (Peta, Tempo, dan Strategi)', 'chip--ok');
       }
-
-      lucide.createIcons();
     }
 
-    // Initialize Application on Load
+    // Initialize Application
     window.addEventListener('DOMContentLoaded', () => {
+      switchTab(readInitialTab());
       renderMapVisuals();
+      selectRole(1);
       updateTimerUI();
+      renderQuiz();
       renderMechanicsCards();
-      lucide.createIcons();
     });
   </script>
 </body>

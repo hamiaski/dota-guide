@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dota 2 Tactical Guide: Panduan Peta, Timer Objektif, dan Playbook Coach</title>
+  <meta name="description" content="Beranda panduan taktis Dota 2 berbahasa Indonesia: peta non-mirror, prioritas Pos 1 sampai Pos 5, simulator jam objektif, playbook coach ala BalloonDota dan PainDota, serta glosarium istilah.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./guide.css">
+</head>
+<body class="app-shell">
+
+  <!-- Unified Top Navigation Bar -->
+  <header class="topbar">
+    <div class="app-container topbar-inner">
+      <a href="./index.html" class="brand-lockup" aria-label="Dota 2 Tactical Guide Beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="icon">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <path d="M7 7l10 10"></path>
+            <path d="M15 7h2v2"></path>
+            <path d="M7 15v2h2"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Dota 2 Tactical Guide</span>
+          <span class="brand-sub">HAMIASKI Field Manual</span>
+        </span>
+      </a>
+
+      <nav class="page-links" aria-label="Navigasi halaman">
+        <a href="./index.html" class="page-link" aria-current="page">Beranda</a>
+        <a href="./dota_2_interactive_guide.html" class="page-link">Panduan Interaktif</a>
+        <a href="./glossary.html" class="page-link">Glosarium</a>
+      </nav>
+
+      <div class="status-chip" role="status" aria-live="polite">
+        <span>Progres</span>
+        <span id="home-progress-count" class="measured">0/16</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main app-container">
+    <div class="app-stack">
+
+      <!-- Orientation Header & Primary Action -->
+      <section class="section-head">
+        <div class="section-head-copy">
+          <h1>Panduan Taktis Dota 2: Dari Peta Non-Mirror hingga Makro High-MMR</h1>
+          <p class="section-desc">Manual terstruktur berbahasa Indonesia yang memadukan dasar permainan HAMIASKI dengan kerangka coaching BalloonDota dan PainDota untuk membangun konsistensi keputusan di setiap fase game.</p>
+          <div class="btn-row" style="margin-top: var(--space-sm);">
+            <a href="./dota_2_interactive_guide.html" class="btn btn--primary">Buka Panduan Interaktif</a>
+            <a href="./glossary.html" class="btn">Buka Glosarium Istilah</a>
+          </div>
+        </div>
+        <div class="btn-row">
+          <span class="chip chip--cool">Patch 7.38 sampai 7.42</span>
+          <span class="chip">Bahasa Indonesia</span>
+        </div>
+      </section>
+
+      <!-- 4-Module Interactive Directory -->
+      <section aria-labelledby="dir-heading">
+        <div class="section-head" style="margin-bottom: var(--space-md);">
+          <div class="section-head-copy">
+            <h2 id="dir-heading">Pilih Modul Panduan Interaktif</h2>
+            <p class="section-desc">Setiap kartu di bawah membuka langsung alat interaktif dan materi inti pada bagian terkait.</p>
+          </div>
+        </div>
+
+        <div class="panels panels--equal-2">
+          <a href="./dota_2_interactive_guide.html#tab=peta" class="module-card-link">
+            <div>
+              <div class="panel-header" style="margin-bottom: var(--space-sm);">
+                <h3 class="panel-title">1. Peta Non-Mirror dan Prioritas Role</h3>
+                <span class="chip chip--ok">Peta 4 Mode</span>
+              </div>
+              <p class="well-body">Visualisasi peta Radiant vs Dire dengan 4 tampilan taktis (Lane dan Matchup, Pin Objektif dan Rune, Dead Lane ala BalloonDota, serta Pola Farming Wave-to-Camp ala PainDota) ditambah dossier Pos 1 sampai Pos 5.</p>
+            </div>
+            <span class="module-card-cta">Buka Peta dan Role</span>
+          </a>
+
+          <a href="./dota_2_interactive_guide.html#tab=timer" class="module-card-link">
+            <div>
+              <div class="panel-header" style="margin-bottom: var(--space-sm);">
+                <h3 class="panel-title">2. Simulator Timer Objektif dan Siklus Peta</h3>
+                <span class="chip chip--cool">Simulasi 1x sampai 15x</span>
+              </div>
+              <p class="well-body">Jam simulasi 00:00 sampai 60:00 untuk melatih kesadaran Bounty Rune, Water/Power Rune, Healing Lotus, Shrine of Wisdom, Catapult, Roshan Pit yang berpindah, Tormentor, serta timing Pulling dan Stacking.</p>
+            </div>
+            <span class="module-card-cta">Buka Timer Objektif</span>
+          </a>
+
+          <a href="./dota_2_interactive_guide.html#tab=playbook" class="module-card-link">
+            <div>
+              <div class="panel-header" style="margin-bottom: var(--space-sm);">
+                <h3 class="panel-title">3. Playbook Coach: BalloonDota dan PainDota</h3>
+                <span class="chip chip--accent">6 Skenario Latihan</span>
+              </div>
+              <p class="well-body">Kerangka DPSP 4 fase game, sistem prioritas keputusan di lane, ritme farming anti dead time, warding berbasis objektif, checklist review replay, dan kuis interaktif Autopilot vs High-MMR.</p>
+            </div>
+            <span class="module-card-cta">Buka Playbook Coach</span>
+          </a>
+
+          <a href="./dota_2_interactive_guide.html#tab=mastery" class="module-card-link">
+            <div>
+              <div class="panel-header" style="margin-bottom: var(--space-sm);">
+                <h3 class="panel-title">4. Pelacak Penguasaan Mikro dan Makro</h3>
+                <span id="home-mastery-chip" class="chip">0/16 Dikuasai</span>
+              </div>
+              <p class="well-body">Daftar berurutan dari paling mudah ke tersulit untuk 8 layer Mikro dan 8 layer Makro, lengkap dengan panduan latihan praktis di tiap layer dan penyimpanan progres otomatis di browser.</p>
+            </div>
+            <span class="module-card-cta">Buka Pelacak Mikro dan Makro</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Quick Orientation Summary -->
+      <section aria-labelledby="summary-heading">
+        <div class="section-head" style="margin-bottom: var(--space-md);">
+          <div class="section-head-copy">
+            <h2 id="summary-heading">Ringkasan Cepat Sebelum Masuk Match</h2>
+            <p class="section-desc">Tiga rujukan kilat untuk memandu keputusan awal tanpa perlu membuka banyak halaman.</p>
+          </div>
+          <a href="./glossary.html" class="btn">Cari Istilah di Glosarium</a>
+        </div>
+
+        <div class="panels panels--3col">
+          <div class="panel">
+            <h3 class="panel-title">Tata Letak Tim dan Lane</h3>
+            <p class="well-body"><strong>Radiant (Kiri Bawah):</strong> Safe lane di bawah, Mid di tengah, Offlane di atas.</p>
+            <p class="well-body"><strong>Dire (Kanan Atas):</strong> Safe lane di atas, Mid di tengah, Offlane di bawah. Cek sisi tim di HUD drafting atas sebelum game dimulai.</p>
+            <p class="well-body">Pertemuan creep awal: sekitar <span class="measured">19 sampai 20d</span> di Mid dan <span class="measured">28 sampai 30d</span> di Side lane.</p>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel-title">Jadwal Kunci 15 Menit Pertama</h3>
+            <ul class="trail-list">
+              <li><span class="measured">00:00</span> Kontes 4 Bounty Rune (selanjutnya tiap 4m di jungle).</li>
+              <li><span class="measured">02:00 / 04:00</span> Water Rune di kedua sisi sungai Mid.</li>
+              <li><span class="measured">03:00</span> Healing Lotus Pool pertama di side lane (tiap 3m).</li>
+              <li><span class="measured">05:00</span> Catapult Wave pertama dan masuk malam pertama.</li>
+              <li><span class="measured">06:00</span> Power Rune pertama (tiap 2m di 1 sisi sungai).</li>
+              <li><span class="measured">07:00</span> Shrine of Wisdom aktif (radius 300 unit, tiap 7m).</li>
+              <li><span class="measured">15:00</span> Roshan mulai pindah pit siang/malam, Tormentor (7.42).</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel-title">4 Prinsip Inti Coach</h3>
+            <ul class="trail-list">
+              <li><strong>Prioritas Laning:</strong> Ranged/Flagbearer Creep, lalu Last Hit aman, Deny, baru Harass musuh.</li>
+              <li><strong>Tinggalkan Dead Lane:</strong> Carry pindah ke Triangle/Offlane saat Tower Tier-1 terancam di menit 10 sampai 15.</li>
+              <li><strong>Wave ke Camp:</strong> Utamakan wave lane sebelum camp jungle agar tidak ada waktu berjalan kosong.</li>
+              <li><strong>Disiplin High Ground:</strong> Amankan Aegis, kuasai peta lawan, dan simpan Buyback di late game.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="app-container footer-inner">
+      <span>Dota 2 Tactical Guide: Materi dasar HAMIASKI dengan referensi BalloonDota dan PainDota.</span>
+      <div class="footer-links">
+        <a href="./dota_2_interactive_guide.html" class="footer-link">Panduan Interaktif</a>
+        <a href="./glossary.html" class="footer-link">Glosarium</a>
+        <a href="https://balloondota.com" target="_blank" rel="noopener noreferrer" class="footer-link">balloondota.com</a>
+        <a href="https://paindota.com" target="_blank" rel="noopener noreferrer" class="footer-link">paindota.com</a>
+        <a href="https://github.com/hamiaski/dota-guide" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub Repo</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem('dota2_mastery_v2') || '{}');
+        const count = Object.values(saved).filter(Boolean).length;
+        document.getElementById('home-progress-count').textContent = `${count}/16`;
+        document.getElementById('home-mastery-chip').textContent = `${count}/16 Dikuasai`;
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
