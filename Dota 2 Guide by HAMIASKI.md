@@ -1,131 +1,116 @@
-# Panduan Dasar & Mekanik Dota 2
+# Panduan Dasar, Mekanik, & Playbook Dota 2
 
 ## Game General
 
-Dota 2 game moba yang memiliki 3 lane tanpa sistem mirror pada tiap tim nya, jadi tidak seperti moba lain yang kamu selalu spawn di pojok kiri bawah dan musuh kamu selalu spawn di pojok kanan atas. Perspektif Dota akan tetap sama dari tim manapun kamu berada.
+Dota 2 adalah game MOBA 3 lane tanpa sistem cermin (*non-mirror*) pada tiap timnya. Tidak seperti MOBA lain yang selalu menempatkan pemain di pojok kiri bawah, sudut pandang kamera di Dota 2 tetap sama dari tim mana pun kamu bermain.
 
-> **Catatan Tambahan:** Karena perspektif kamera tidak dibalik (non-mirror), sudut pandang (*camera angle*) saat bermain di tim atas (Dire) akan terasa sedikit berbeda dibandingkan tim bawah (Radiant)—misalnya melihat ke arah bawah layar terasa lebih sempit karena posisi HUD di bagian bawah.
+> **Catatan Sudut Pandang:** Karena perspektif kamera tidak dibalik (*non-mirror*), sudut pandang (*camera angle*) saat bermain di tim atas (Dire) akan terasa sedikit lebih sempit ke arah bawah layar karena posisi HUD berada di bagian bawah.
 
 ---
 
 ## Team
 
-Pembagian tim dota yaitu berupa:
-* **"Radiant"** yang berada di kiri bawah (hijau)
-* **"Dire"** yang berada di kanan atas (merah)
+Pembagian tim di Dota 2 terdiri dari:
+* **Radiant** yang berada di pojok kiri bawah (hijau)
+* **Dire** yang berada di pojok kanan atas (merah)
 
-Cara untuk mengetahui bagaimana mengetahui kamu ada tim yang mana adalah dengan melihat bagian atas ketika drafting (setelah accept dan join game) jika ada di sebelah kiri maka "Radiant" dan jika di sebelah kanan maka "Dire"
+Cara mengetahui posisi timmu saat fase *drafting* (setelah *accept* dan masuk lobi) adalah melihat deretan slot hero di HUD bagian atas: jika berada di sebelah kiri maka kamu tim **Radiant**, dan jika di sebelah kanan maka kamu tim **Dire**.
 
 ---
 
 ## Lane
 
-Seperti yang tadi sempat saya singgung, Dota memiliki 3 lane yaitu Safe lane, Mid lane, dan Offlane. Peletakan lane nya berbeda tiap tim:
-* Jika **Radiant** maka: Safe lane di bawah, Mid di tengah, dan Offlane di atas
-* Sebaliknya, pada **Dire**: Safe lane di atas, Mid di tengah, dan Offlane di bawah
+Dota 2 memiliki 3 lane: **Safe lane**, **Mid lane**, dan **Offlane**. Letaknya berbeda pada tiap tim:
+* **Radiant:** Safe lane di bawah, Mid di tengah, dan Offlane di atas.
+* **Dire:** Safe lane di atas, Mid di tengah, dan Offlane di bawah.
 
-Sehingga tidak seperti moba lainnya, pada Dota musuh di Side lane (Safe lane/Offlane) kamu bukanlah musuh dengan role yang sama. Lane yang memiliki musuh dengan role yang sama hanyalah Mid lane.
+Akibat tata letak asimetris ini, lawanmu di *Side lane* bukanlah role yang sama. Jika kamu bermain Safe lane di Radiant (bawah), lawanmu adalah Offlaner dan Soft Support dari tim Dire. Satu-satunya lane yang mempertemukan role identik (1v1) adalah **Mid lane**.
 
-Misal, jika kamu bermain Safe lane di Radiant maka musuh kamu adalah Offlane dari tim Dire, bukan sesama safelane.
-
-> **Catatan Tambahan:** Dinamakan *Safe lane* karena jarak dari *Tier 1 Tower* ke titik pertemuan *creep* (equilibrium) lebih dekat dan area hutannya (jungle) lebih mudah dijaga/diakses oleh tim sendiri, sehingga relatif lebih aman untuk melakukan *farming*. Sebaliknya, *Offlane* disebut juga *Hard lane* karena jarak ke tower sendiri jauh lebih panjang dan rawan terkena *gank*.
+> **Mengapa disebut Safe Lane vs Hard Lane (Offlane)?** Di *Safe lane*, jarak dari *Tower Tier-1* ke titik pertemuan *creep* (*equilibrium*) lebih dekat dan akses ke hutan (seperti *small camp* untuk *pulling*) lebih terlindungi. Sebaliknya, *Offlane* disebut *Hard lane* karena jarak ke tower sendiri jauh lebih panjang sehingga lebih rawan terkena *gank*.
 
 ---
 
-## Role
+## Role & Position Priority (Pos 1–5)
 
-Di dota terdapat 5 Role (karena tiap tim terdiri dari 5 orang), yaitu Hard Carry, Mid laner, Offlaner, Soft Support, dan Hard Support.
+Setiap tim terdiri dari 5 pemain dengan pembagian **3 Core** (prioritas *farming* dan *last hit*) dan **2 Support** (*warding*, *harassing*, *stacking/pulling*, dan rotasi).
 
-Dengan kategori 3 core dan 2 support, yang dimaksud core adalah yang melakukan "Farming" dan mengambil "Last Hit" dan support melakukan "Warding", "Harrassing", maupun "Stacking/Pulling"
+| Position | Role | Lane Utama | Tugas Inti & Kebiasaan High-MMR |
+| --- | --- | --- | --- |
+| **Pos 1** | **Hard Carry** | Safe Lane | Prioritas resource tertinggi. Jaga equilibrium di early game (50+ LH menit 10), tinggalkan *Dead Lane* setelah menit 10–15 untuk farm di Triangle/Offlane (*Wave-to-Camp*), lalu eksekusi perang setelah item *spike* (seperti BKB) siap. |
+| **Pos 2** | **Mid Laner** | Mid Lane | Mengendalikan tempo permainan (*tempo setter*). Kontrol *Water Rune* (02:00, 04:00) dan *Power Rune* (06:00+). **Jangan menunggu Tower Mid hancur** untuk rotasi; bergeraklah saat mencapai Level 6, mendapatkan Power Rune kuat, atau memakai TP untuk membalas *dive* musuh di side lane. |
+| **Pos 3** | **Offlaner** | Offlane | Mengganggu farm Carry musuh, menghancurkan Tower Tier-1 Safe lane lawan seawal mungkin untuk menciptakan *Dead Lane* bagi mereka, serta membeli item inisiasi/aura (Blink Dagger, Vanguard, Pipe, Crimson) bukan bermain seperti Hard Carry kedua. |
+| **Pos 4** | **Soft Support** | Offlane | Memblokir *small camp* musuh, menjaga *hard camp* sendiri terbuka untuk *pull*, mengawal *Power Rune* 06:00 untuk Mid, mencuri *Shrine of Wisdom* musuh di 07:00, dan menginisiasi rotasi *Smoke of Deceit*. |
+| **Pos 5** | **Hard Support** | Safe Lane | Jauh melampaui sekadar *babysitting* Carry: mengatur *half-pull* di detik `:15`/`:45`, mengkontes *Healing Lotus* (03:00, 06:00), melakukan rotasi lintas peta lewat *Twin Gate*, menjaga *vision* area aman Carry, dan mengamankan *Shrine of Wisdom* tim di 07:00. |
 
-Pembagiannya adalah sebagai berikut:
-* **Hard Carry:** Bermain core pada Safe lane
-* **Mid Laner:** Bermain core pada Mid
-* **Offlaner:** Bermain core pada offlane
-* **Soft Support:** Bermain support pada offlane dan
-* **Hard Support:** Bermain support pada Safe lane untuk melakukan baby sitting pada hard carry
-
-Karena resource (seperti creep, jungle, dan objektif) di dota terbatas, tiap role memiliki prioritas mendapatkan resource yang berbeda, biasanya di dota sering dikenal sepagai "Position" atau "pos"
-
-Pembagiannya berupa:
-* **Pos 1 :** Hard Carry, memiliki prioritas resource paling tinggi 
-* **Pos 2 :** Mid Laner
-* **Pos 3 :** Offlaner
-* **Pos 4 :** Soft Support
-* **Pos 5 :** Hard Support, memiliki prioritas resource paling rendah
-
-Jadi jika kamu bermain Offlaner (Pos 3) dan ketika terdapat jungle camp serta Mid Laner (Pos 2) ada di dekat mu, lebih di prioritaskan agar jungle camp tersebut diambil oleh Mid Laner. Tentu saja dengan beberapa pengecualian, contoh: ketika timer akan reset (hampir bulat 1 menit) yang mana camp tersebut akan respawn kembali, atau ketika role yang memiliki prioritas lebih tinggi berada di dekatmu *(catatan: maksudnya tidak berada di dekatmu / jauh dari area tersebut)*.
-
-Untuk tugas tiap role adalah sebagai berikut:
-* **Hard Carry:** Mendapatkan resource sebanyak mungkin untuk mendapatkan item dan level sehingga bisa memenangkan war
-* **Mid Laner:** Mengendalikan tempo game dengan memanfaatkan map pressure (rotasi ke lane yang perlu bantuan ketika objektif/tower di mid sudah hancur)
-* **Offlaner:** Sebisa mungkin membuat Hard Carry musuh kesusahan farming
-* **Soft Support:** Melakukan rotasi ke lane lain untuk membantu memenangkan lane
-* **Hard Support:** Melakukan baby sitting pada hard carry
-
-> **Catatan Tambahan:** Pembagian *Position* (Pos 1–5) ini sangat dinamis di pertengahan hingga akhir game. Sebagai contoh, jika *Offlaner* (Pos 3) sedang sangat kaya dan selangkah lagi mendapatkan *item* krusial seperti *Blink Dagger*, *Hard Carry* (Pos 1) atau *Mid Laner* (Pos 2) bisa saja mengalah memberikan beberapa *creep* agar tim bisa segera memulai *teamfight*.
+### Aturan Pengecualian Position
+Jika kamu bermain Offlaner (Pos 3) dan ada *jungle camp* di dekat Mid Laner (Pos 2), prioritaskan camp tersebut untuk Mid Laner. Pengecualiannya adalah ketika timer hampir menyentuh menit bulat (sekitar detik `:50` ke atas) sehingga camp akan segera *respawn*, atau ketika core dengan prioritas lebih tinggi **tidak** berada di dekatmu. Di pertengahan hingga akhir game, prioritas ini juga fleksibel (misalnya Pos 1/Pos 2 mengalah jika Pos 3 hanya kurang sedikit gold menuju *Blink Dagger*).
 
 ---
 
 ## Game Mechanics
 
-### Objektif
+### Objektif & Timer Peta (Patch 7.38–7.42)
 
-Objektif pada Dota 2 terikat erat dengan timer.
+* **Bounty Rune:** Muncul di menit **00:00** (4 rune: 2 di sungai + 2 di jungle) lalu setiap **4 menit** (`04:00`, `08:00`, dst.) di area jungle masing-masing tim dan tidak hilang bila belum diambil.
+* **[Mid] Water Rune:** Muncul di kedua sisi sungai Mid pada menit **02:00** dan **04:00** (efektif untuk mengisi Bottle).
+* **[Mid] Power Rune:** Mulai menit **06:00**, muncul 1 rune acak di salah satu sisi sungai setiap **2 menit** (*Amplify Damage, Arcane, Haste, Illusion, Invisibility, Regeneration, Shield*).
+* **[Side Lane] Healing Lotus Pool:** Muncul setiap **3 menit** (maksimal 6 stack per kolam). Berdiri dalam radius 350 unit untuk memetik; pengambilan terhenti jika ada hero musuh di dalam radius kolam. Berkembang menjadi *Great* dan *Greater Lotus* di *late game*.
+* **Flagbearer & Catapult (Siege) Wave:** *Flagbearer Creep* mulai muncul di menit **02:00** setiap 60 detik (memberi bonus aura regen dan gold area). *Catapult Wave* muncul tiap **5 menit** (`05:00`, `10:00`, dst.) untuk timing *push* tower.
+* **[Side Lane / Offlane Jungle] Shrine of Wisdom:** Menggantikan Wisdom Rune sejak Patch 7.38. Aktif tiap **7 menit** (`07:00`, `14:00`, dst.). Hero harus berdiri di radius 300 unit hingga selesai terisi (jeda jika ada musuh), lalu memberikan XP besar kepada pengambil dan rekan satu tim dengan XP terendah.
+* **Roshan Pit:** Ada sejak 00:00 di **Bottom River Pit**, lalu mulai menit **15:00** berpindah antara Top dan Bottom pit sungai setiap 5 menit mengikuti siklus Siang/Malam. *Respawn* antara **8 sampai 11 menit** setelah mati (menjatuhkan *Aegis of the Immortal*, lalu *Cheese*, *Refresher Shard*, atau *Aghanim's Blessing* pada kill berikutnya).
+* **Tormentor & Neutral Items:** Terdapat 1 Tormentor aktif di sudut peta yang berlawanan dengan lokasi Roshan aktif, muncul mulai menit **15:00** (Patch 7.42) atau **20:00** (Patch 7.39–7.41) dengan *respawn* 10 menit dan menjatuhkan *Aghanim's Shard* bagi hero ber-net worth terendah. *Neutral Items* menggunakan sistem *Madstone* & Tier bertahap.
 
-* Kontes **Bounty Rune** pada timer menit 0.
-* **[Mid]** Melakukan Kontes **Water Rune** tiap 2 menit (selama 4 menit awal).
-* **[Mid]** Melakukan Kontes **Power Rune** tiap 2 menit (setelah menit ke 4).
-* **[SideLane]** Melakukan Kontes **Healing Lotus** tiap 3 menit.
-* **[Mid (kalau bottle) atau SideLane]** Mengambil **Bounty Rune** tiap 4 menit.
-* Melakukan push tower (dengan bantuan **Catapult Wave**) tiap 5 menit.
-* **[SideLane]** Melakukan Kontes **Shrine of Wisdom** tiap 7 menit.
-* Melakukan **Tormentor** tiap 15 menit (Jika kuat).
+### Efisiensi Peta, Creep Equilibrium & Timing
 
-Adapun objektif lain untuk efisiensi seperti:
-* **Creepwave** spawn tiap 30 detik, dan akan bertemu di lane equilibrium sekitar 19 detik setelah spawn untuk mid dan **? detik** setelah spawn untuk side lane secara default (bagian titik tengah lane)
-* **Jungle Camp** spawn tiap 1 menit dan dapat spawn ketika tidak ada unit pada area kotak spawn
-* **Outpost** milik musuh dapat diambil alih setelah salah satu Tower Tier-2 musuh hancur.
-
-> **Catatan Tambahan (Jawaban & Info Pelengkap Timer):**
-> * **Waktu Pertemuan Creep Side Lane (`? detik`):** Di *side lane* (Safe lane & Offlane), *creepwave* bertemu secara default di titik tengah lane sekitar **28–30 detik** setelah *spawn* (tepat saat gelombang *creep* berikutnya baru muncul di *base*, yaitu di detik `:00` dan `:30`).
-> * **Day / Night Cycle (Tiap 5 Menit):** Pergantian siang dan malam terjadi setiap **5 menit** (00:00 Siang, 05:00 Malam, 10:00 Siang, dst.). Saat malam hari, jarak pandang (*vision*) sebagian besar hero berkurang drastis sehingga waktu ini sangat ideal bagi *Support* atau *Mid laner* untuk melakukan *gank* (menyergap) ke lane lain.
-> * **Roshan & Aegis of the Immortal:** Roshan sudah ada sejak menit 0, namun biasanya mulai dikontes pada menit **15–25 ke atas** tergantung kekuatan *lineup* tim. Setelah mati, Roshan akan *respawn* secara acak antara **8 hingga 11 menit** kemudian. Selain menjatuhkan *Aegis* (nyawa kedua), Roshan kedua dan seterusnya juga menjatuhkan *Cheese*, *Refresher Shard*, atau *Aghanim's Blessing*.
-> * **Twin Gates:** Portal di ujung pojok kiri atas dan kanan bawah peta (dekat area *Healing Lotus*) yang bisa digunakan kapan saja sejak menit 0 untuk berpindah langsung antara *Safe lane* dan *Offlane* dengan menggunakan sejumlah kecil Mana.
+* **Creepwave Spawn & Pertemuan Lane:** Creep muncul tiap **30 detik** (`:00` dan `:30`). Di **Mid lane**, wave bertemu di sungai sekitar **19–20 detik** setelah *spawn*. Di **Side lane** (Safe lane dan Offlane), wave bertemu sekitar **28–30 detik** setelah *spawn* (tepat saat gelombang baru muncul di base). Hingga menit **07:30**, creep Safe lane sedikit dipercepat dan creep Offlane sedikit diperlambat agar pertemuan awal lebih dekat ke tower Safe lane.
+* **Jungle Camp & Stacking:** *Jungle camp* muncul tiap **1 menit** (`01:00`, `02:00`, dst.) apabila kotak *spawn* kosong dari unit. Untuk melakukan *stack*, serang creep pada detik **:53 sampai :55** lalu tarik keluar kotak *spawn*.
+* **Pulling Side Lane:** Tarik *Small Camp* Safe lane di detik **:15 atau :45**. Gunakan *half-pull* (hanya menarik 2 creep terakhir) bila ingin membersihkan sebagian creep sendiri tanpa mendorong wave kembali ke arah tower musuh.
+* **Twin Gates, Water Streams & Outpost:** *Twin Gates* di pojok kiri atas dan kanan bawah peta menghubungkan Safe lane dan Offlane sejak menit 00:00. *Water Streams* di side lane memberi bonus kecepatan gerak saat berjalan searah arus. *Outpost* di *main jungle* musuh dapat direbut setelah salah satu Tower Tier-2 mereka hancur untuk membuka *vision* dan titik *Teleport*.
+* **Siklus Siang / Malam:** Berganti tiap **5 menit** (`00:00` Siang, `05:00` Malam, `10:00` Siang, dst.). Saat malam, jarak pandang (*vision*) hero menyempit sehingga ideal untuk rotasi *gank*.
 
 ---
 
-### Mikro dan Makro
+## Playbook Coach (Referensi BalloonDota & PainDota)
 
-Mekanik dasar game pada Dota dapat dibagi menjadi 2 seperti moba pada umumnya, yaitu **"Mikro"** dan **"Makro"**
+### 1. Kerangka DPSP (*DotA Phases Step-by-Step Process*, BalloonDota)
+1. **Fase Laning (00:00–10:00):** Fokus memenangkan ekonomi *regen* (habiskan Tango/Salve musuh tanpa mati konyol) dan kendalikan *equilibrium* memakai *Creep Aggro* (klik kanan hero lawan dalam radius 500 unit).
+2. **Fase Transisi & Dead Lane (10:00–18:00):** Ketika Tower Tier-1 Safe lane terancam atau jatuh, lane tersebut menjadi **Dead Lane**. Carry wajib pindah ke *Ancient Triangle* dan sisi Offlane tim sendiri (atau lewat *Twin Gate*), sementara hero yang sulit dibunuh hanya mendorong *Dead Lane* sebentar lalu mundur.
+3. **Fase Mid-Game & Area Control (18:00–30:00):** Hindari *gank* acak tanpa objektif. Selalu dorong creepwave terlebih dahulu (*Shove Wave First*) sebelum menggunakan *Smoke of Deceit*, memasang ward objektif (45–60 detik sebelum Roshan/T2), dan memaksa perang hanya saat item *power spike* (BKB/Blink/Manta) selesai.
+4. **Fase Late Game & High Ground (30:00+):** Jangan naik ke *High Ground* musuh tanpa *Aegis* dan keunggulan angka (*pick-off*). Terapkan *Map Starvation* (kuasai 3 lane dan seluruh jungle lawan) dan selalu sisakan gold untuk **Buyback** sebelum teamfight penentuan.
 
-* Mekanik **"Mikro"** adalah kemampuan mekanis jari, refleks, dan penguasaan detail teknis terhadap hero yang sedang dimainkan dalam situasi jarak dekat (skirmish atau teamfight).
-* Mekanik **"Makro"** adalah pemahaman permainan (game sense), pembacaan peta (map awareness), dan strategi jangka panjang untuk menghancurkan Ancient musuh.
+### 2. Sistem Prioritas Laning & Farming Pattern (PainDota)
+* **Urutan Prioritas di Lane:**
+  1. Amankan **Ranged / Flagbearer Creep** (XP terbesar, gunakan skill bila perlu).
+  2. Ambil **Last Hit Melee Creep** yang aman (target Carry: 50+ LH di 10:00, 180–250+ LH di 20:00).
+  3. **Deny** creep sekutu untuk memotong XP lawan dan menahan posisi lane.
+  4. **Harass / Trade Hit** hanya ketika tidak ada creep yang sekarat.
+* **Pola Wave-to-Camp (Anti Dead Time):** Satu *creepwave* lane memberi gold dan XP jauh lebih besar daripada satu camp jungle biasa sekaligus mendorong peta. Bersihkan *wave* dengan cepat, putar ke *Triangle* atau 1–2 camp terdekat, lalu kembali menangkap *wave* berikutnya tanpa waktu jalan sia-sia.
 
-Menurut saya, hal yang dapat membuat kamu memiliki performa yang konsisten dan dapat meningkatkan chance untuk menang kamu adalah dengan menguasai Makro, karena berdasarkan pengalaman saya, Mikro dapat dengan natural dipelajari/dipahami seiring kamu konsisten bermain suatu hero / role. Akan tetapi untuk Makro, perlu untuk mempelajari untuk mengetahui dasar dari cara melakukannya serta dengan ataupun tanpa sadar dapat meingimplementasikannya kedalam gameplay kamu secara konsisten.
+---
 
-Hal ini dikarenakan ketika bermain kamu akan lebih fokus terhadap apa yang ada di depan mu sehingga sering lupa untuk mengimplementasikan Makro secara konsisten. Untuk membuktikannya cara paling mudah dan ampuh adalah coba download replay dari salah satu game kamu (disarankan game yang kalah), dan coba perhatikan pergerakan/aksi yang kamu lakukan. Biasanya kamu akan merasa seperti *"Kok aku gak ngelakuin ini ya?"*, *"kok pas ini aku diem / muter2 ga jelas ya?"*, *"harusnya aku ..."*, dan sebagainya.
+## Mikro & Makro
 
-Mikro dan Makro sendiri terdiri dari beberapa layer mulai dari yang paling mudah sampai yang termasuk agak susah dan perlu konsistensi, jika harus diurut kan dari yang paling mudah dipelajari dan diimplementasikan, menurut saya akan saya urutkan menjadi seperti berikut:
+* **Mikro** adalah kemampuan mekanis jari, refleks, dan penguasaan teknis hero dalam jarak dekat (*skirmish* maupun *teamfight*).
+* **Makro** adalah pemahaman permainan (*game sense*), pembacaan peta (*map awareness*), tempo, dan strategi jangka panjang untuk menghancurkan Ancient musuh.
 
-#### Mikro
-1. **Last Hitting & Denying:** Ketepatan waktu (timing) memukul creep untuk mendapatkan gold dan mencegah musuh mendapatkan XP/gold.
-2. **Skill Execution & Combo:** Kecepatan dan akurasi menekan tombol skill dan item secara berurutan (misalnya: Blink Dagger $\rightarrow$ Hex $\rightarrow$ stun berantai).
-3. **Power Spike & Tempo:** Memahami kapan tim kita berada di titik terkuat (misalnya saat carry selesai membuat BKB) untuk memaksa teamfight, dan kapan harus bermain defensif menghindar dari perang sambil melakukan farming.
-4. **Micro-management Unit:** Mengendalikan lebih dari satu unit secara bersamaan menggunakan control groups (seperti ilusi Naga Siren, summon Chen/Enchantress, atau Meepo).
-5. **Animation Canceling & Turn Rate:** Membatalkan animasi backswing setelah serangan atau skill keluar agar bisa bergerak lebih cepat (orb-walking), serta memperhitungkan waktu putar badan hero.
-6. **Dodging & Positioning (Teamfight):** Menghindari proyektil musuh menggunakan Manta Style, Eul's Scepter, atau Blink, serta menjaga posisi agar tidak mudah diinisiasi lawan.
-7. **Tread Switching:** Mengganti atribut Power Treads ke Intelligence sebelum mengeluarkan skill agar lebih hemat mana, lalu mengembalikannya ke Strength/Agility.
+Menguasai **Makro** adalah kunci konsistensi kemenangan karena Mikro akan terlatih secara alami seiring jam terbang bermain satu hero/role, sedangkan Makro menuntut kesadaran aktif serta evaluasi lewat **review replay kekalahan** untuk memutus kebiasaan *autopilot*.
 
-#### Makro
-1. **Map Awareness & Vision Control:** Membaca pergerakan musuh di minimap (menyadari kapan musuh menghilang dari lane untuk melakukan gank), serta menentukan titik penempatan Observer dan Sentry Ward yang strategis.
-2. **Objective Gaming:** Menentukan prioritas dan waktu yang tepat untuk mengambil objektif besar seperti mengkontes Rune, menghancurkan Tower, membunuh Roshan (mengamankan Aegis), atau mengambil Tormentor.
-3. **Drafting & Itemization:** Memilih hero yang saling bersinergi dan meng-counter komposisi musuh sejak fase draft, serta membeli item yang reaktif terhadap ancaman lawan (misalnya membuat Black King Bar atau Spirit Vessel).
-4. **Creep Aggro & Lane Equilibrium:** Memanipulasi AI creep musuh (dengan klik kanan ke hero lawan) agar mendekat ke arah kita, serta menjaga posisi pertemuan creep tetap aman di dekat tower sendiri.
-5. **Wave Management & Split Pushing:** Mendorong gelombang creep (shoving waves) untuk menciptakan tekanan di satu sisi peta guna memaksa musuh berpencar, sehingga tim memiliki ruang lebih luas di sisi lain.
-6. **Rotasi & Timing:** Mengetahui kapan harus melakukan Teleport untuk membantu lane lain, mengamankan Power Rune setiap menit genap, Wisdom Shrine setiap menit kelipatan 7, atau stacking neutral camp.
+### Layer Mikro (Urutan Termudah ke Tersulit)
+1. **Last Hitting & Denying:** Ketepatan timing memukul creep dengan prioritas Ranged dan Flagbearer.
+2. **Creep Aggro & Tower Aggro Reset:** Menarik creep mendekat dan melepas target tower dengan A-click ke creep sekutu.
+3. **Skill Execution & Item Combo:** Kecepatan dan akurasi menekan urutan skill serta item aktif (contoh: Blink → Hex → stun berantai).
+4. **Item & Cooldown Checking:** Mengklik hero musuh setiap terlihat di peta untuk mengecek isi tas mereka (*Blink, BKB, Ward*) sebelum menginisiasi perang.
+5. **Animation Canceling & Turn Rate:** Membatalkan *backswing* setelah serangan/skill agar lebih cepat bergerak (*orb-walking*) dan memperhitungkan waktu putar badan hero.
+6. **Dodging & Positioning (Teamfight):** Menghindari proyektil dengan *Manta Style*, *Eul's Scepter*, atau *Blink*, serta menjaga jarak aman.
+7. **Tread Switching & Resource Efficiency:** Mengubah *Power Treads* ke Intelligence sebelum mengeluarkan skill, lalu mengembalikannya ke Strength/Agility.
+8. **Multi-Unit Micro-management:** Mengendalikan unit ganda atau ilusi secara paralel menggunakan *control groups* (Naga Siren, Chen, Enchantress, Meepo).
 
-> **Catatan Tambahan (Poin Pelengkap Mikro & Makro):**
-> * **Tambahan Mikro — Item & Cooldown Checking:** Membiasakan diri mengklik hero musuh saat terlihat di peta untuk mengecek isi *inventory* mereka (misalnya mendeteksi apakah lawan sudah punya *Blink Dagger*, *Black King Bar*, atau membawa *Observer Ward*) sebelum memutuskan untuk menyerang.
-> * **Tambahan Makro — Buyback Management:** Menyimpan sejumlah *gold* cadangan di fase *late game* (menit 35+) agar bisa hidup kembali secara instan (*Buyback*) untuk mempertahankan *High Ground* atau membalikkan keadaan saat *teamfight* penentuan.
-> * **Tambahan Makro — Smoke of Deceit Usage:** Menggunakan item *Smoke of Deceit* bersama tim untuk bergerak menembus *Observer Ward* musuh tanpa terdeteksi demi menculik hero inti lawan (*pick-off*) atau menyelinap ke area Roshan.
+### Layer Makro (Urutan Termudah ke Tersulit)
+1. **Map Awareness & Kebiasaan Minimap:** Memantau minimap setiap 3–5 detik dan sadar saat musuh menghilang dari lane.
+2. **Lane Equilibrium & Wave Control:** Menjaga posisi pertemuan creep di dekat tower sendiri melalui *deny* dan *half-pull*.
+3. **Objective Gaming & Disiplin Timer:** Mengatur rotasi ke Rune, Healing Lotus, Catapult, Shrine of Wisdom, Tormentor, dan Roshan.
+4. **Farming Patterns & Eliminasi Dead Time:** Menjalankan ritme *Wave-to-Camp* dan menghindari berjalan kosong di hutan tanpa tujuan.
+5. **Power Spikes, Tempo & Fight vs Farm:** Memahami momen tim terkuat (misal BKB atau Blink selesai) untuk memaksa perang, serta kapan harus menghindar sambil farming.
+6. **Dead Lane & Split Pushing (Area Control):** Meninggalkan *Dead Lane* setelah menit 10–15 dan mendorong wave di sisi berlawanan untuk memecah formasi lawan.
+7. **Vision Control, Smoke of Deceit & Rotasi:** Memasang ward berbasis objektif dan bergerak bersama tim menggunakan *Smoke* untuk *pick-off* atau mengambil Roshan.
+8. **Drafting, Reactive Itemization & Buyback Management:** Memilih hero sesuai sinergi/counter, membeli item reaktif (*BKB, Vessel, Force Staff*), serta disiplin menyimpan gold *Buyback* di menit 35+.
