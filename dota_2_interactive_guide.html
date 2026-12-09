@@ -143,10 +143,10 @@
           <!-- Interactive SVG Map -->
           <div class="map-frame">
             <svg id="dota-map-svg" viewBox="0 0 400 400" class="map-svg" role="img" aria-label="Peta Taktis Dota 2 Interaktif dengan posisi lane, tower, objektif, dan pola farming">
-              <!-- Official Dota 2 7.39 Minimap Terrain Layer -->
+              <!-- Official Dota 2 7.39 Minimap Terrain Layer (border cropped cleanly to 0..400) -->
               <g id="svg-terrain-layer">
-                <image href="./assets/dota_minimap_739.png" x="0" y="0" width="400" height="400" opacity="0.65" preserveAspectRatio="xMidYMid slice"></image>
-                <rect x="0" y="0" width="400" height="400" fill="var(--color-paper-3)" opacity="0.32"></rect>
+                <image href="./assets/dota_minimap_739.png" x="-26.5" y="-26.5" width="453" height="453" opacity="0.72" preserveAspectRatio="xMidYMid slice"></image>
+                <rect x="0" y="0" width="400" height="400" fill="var(--color-paper-3)" opacity="0.28"></rect>
               </g>
               <!-- Subtle coordinate grid -->
               <g aria-hidden="true">
@@ -160,40 +160,42 @@
                 <line x1="0" y1="320" x2="400" y2="320" class="map-grid-line"></line>
               </g>
 
-              <!-- River Diagonal & Side Waterways (Patch 7.38+ streams) -->
-              <path d="M 48 52 Q 145 155, 200 200 T 352 348" class="map-river"></path>
-              <path d="M 48 52 Q 145 155, 200 200 T 352 348" class="map-river-center"></path>
-              <path d="M 28 190 Q 48 110, 48 52" class="map-stream"></path>
-              <path d="M 372 210 Q 352 290, 352 348" class="map-stream"></path>
+              <!-- Schematic River & Side Waterways (shown when real minimap is toggled OFF) -->
+              <g id="svg-schematic-river-layer" style="display: none;">
+                <path d="M 59 76 Q 145 155, 200 200 T 341 324" class="map-river"></path>
+                <path d="M 59 76 Q 145 155, 200 200 T 341 324" class="map-river-center"></path>
+                <path d="M 32 190 Q 52 115, 59 76" class="map-stream"></path>
+                <path d="M 368 210 Q 348 285, 341 324" class="map-stream"></path>
+              </g>
 
               <!-- Top Lane -->
               <g id="svg-lane-top" class="map-lane-group" onclick="setMapLaneFilter(currentTeam === 'radiant' ? 'offlane' : 'safelane')">
-                <path d="M 48 310 L 48 52 L 310 52" class="map-lane-bed"></path>
-                <path id="path-top-highlight" d="M 48 310 L 48 52 L 310 52" class="map-lane-line" stroke="var(--color-warn)"></path>
+                <path d="M 58 260 L 59 102 Q 59 68, 94 68 L 262 70" class="map-lane-bed"></path>
+                <path id="path-top-highlight" d="M 58 260 L 59 102 Q 59 68, 94 68 L 262 70" class="map-lane-line" stroke="var(--color-warn)"></path>
               </g>
 
               <!-- Mid Lane -->
               <g id="svg-lane-mid" class="map-lane-group" onclick="setMapLaneFilter('midlane')">
-                <line x1="76" y1="324" x2="324" y2="76" class="map-lane-bed"></line>
-                <line id="path-mid-highlight" x1="76" y1="324" x2="324" y2="76" class="map-lane-line" stroke="var(--color-cool)"></line>
+                <line x1="112" y1="279" x2="288" y2="125" class="map-lane-bed"></line>
+                <line id="path-mid-highlight" x1="112" y1="279" x2="288" y2="125" class="map-lane-line" stroke="var(--color-cool)"></line>
               </g>
 
               <!-- Bottom Lane -->
               <g id="svg-lane-bot" class="map-lane-group" onclick="setMapLaneFilter(currentTeam === 'radiant' ? 'safelane' : 'offlane')">
-                <path d="M 90 352 L 352 352 L 352 90" class="map-lane-bed"></path>
-                <path id="path-bot-highlight" d="M 90 352 L 352 352 L 352 90" class="map-lane-line" stroke="var(--color-ok)"></path>
+                <path d="M 129 331 L 306 331 Q 340 331, 340 296 L 341 146" class="map-lane-bed"></path>
+                <path id="path-bot-highlight" d="M 129 331 L 306 331 Q 340 331, 340 296 L 341 146" class="map-lane-line" stroke="var(--color-ok)"></path>
               </g>
 
               <!-- Radiant & Dire Ancients -->
-              <g transform="translate(52, 348)">
-                <circle r="32" fill="var(--color-ok-soft)" stroke="var(--color-ok)" stroke-width="2"></circle>
-                <text y="-2" text-anchor="middle" fill="var(--color-ink)" font-size="9" font-weight="500">RADIANT</text>
-                <text y="10" text-anchor="middle" fill="var(--color-ok)" font-size="7.5">Kiri Bawah</text>
+              <g transform="translate(72, 322)">
+                <circle r="25" fill="var(--color-ok-soft)" stroke="var(--color-ok)" stroke-width="2"></circle>
+                <text y="-2" text-anchor="middle" fill="var(--color-ink)" font-size="8" font-weight="500">RADIANT</text>
+                <text y="9" text-anchor="middle" fill="var(--color-ok)" font-size="6.8">Kiri Bawah</text>
               </g>
-              <g transform="translate(348, 52)">
-                <circle r="32" fill="var(--color-bad-soft)" stroke="var(--color-bad)" stroke-width="2"></circle>
-                <text y="-2" text-anchor="middle" fill="var(--color-ink)" font-size="9" font-weight="500">DIRE</text>
-                <text y="10" text-anchor="middle" fill="var(--color-bad)" font-size="7.5">Kanan Atas</text>
+              <g transform="translate(328, 78)">
+                <circle r="25" fill="var(--color-bad-soft)" stroke="var(--color-bad)" stroke-width="2"></circle>
+                <text y="-2" text-anchor="middle" fill="var(--color-ink)" font-size="8" font-weight="500">DIRE</text>
+                <text y="9" text-anchor="middle" fill="var(--color-bad)" font-size="6.8">Kanan Atas</text>
               </g>
 
               <!-- Dynamic Overlay Layer -->
@@ -1025,8 +1027,10 @@
     function toggleRealMinimap() {
       showRealMinimap = !showRealMinimap;
       const layer = document.getElementById('svg-terrain-layer');
+      const riverLayer = document.getElementById('svg-schematic-river-layer');
       const btn = document.getElementById('btn-map-terrain');
       if (layer) layer.style.display = showRealMinimap ? 'inline' : 'none';
+      if (riverLayer) riverLayer.style.display = showRealMinimap ? 'none' : 'inline';
       if (btn) {
         btn.setAttribute('aria-pressed', showRealMinimap ? 'true' : 'false');
         btn.textContent = showRealMinimap ? 'Peta Asli 7.39' : 'Skema Bersih';
@@ -1150,58 +1154,90 @@
       let svgContent = '';
 
       if (currentMapOverlay === 'lanes') {
-        // Tower Tier 1 positions illustrating Safe Lane closer T1 vs Offlane longer T1
-        svgContent += `
-          <rect x="42" y="138" width="12" height="12" rx="2" fill="var(--color-ok)" stroke="var(--color-paper-3)" stroke-width="1.5"></rect>
-          <rect x="42" y="218" width="12" height="12" rx="2" fill="var(--color-ok)" stroke="var(--color-paper-3)" stroke-width="1.5"></rect>
-          <rect x="260" y="346" width="12" height="12" rx="2" fill="var(--color-ok)" stroke="var(--color-paper-3)" stroke-width="1.5"></rect>
-          <rect x="175" y="346" width="12" height="12" rx="2" fill="var(--color-ok)" stroke="var(--color-paper-3)" stroke-width="1.5"></rect>
-          <rect x="148" y="240" width="12" height="12" rx="2" fill="var(--color-ok)" stroke="var(--color-paper-3)" stroke-width="1.5"></rect>
+        const topOp = (currentLaneFilter === 'all' || currentLaneFilter === topRoleType) ? 1 : 0.22;
+        const midOp = (currentLaneFilter === 'all' || currentLaneFilter === 'midlane') ? 1 : 0.22;
+        const botOp = (currentLaneFilter === 'all' || currentLaneFilter === botRoleType) ? 1 : 0.22;
 
-          <rect x="132" y="46" width="12" height="12" rx="2" fill="var(--color-bad)" stroke="var(--color-paper-3)" stroke-width="1.5"></rect>
-          <rect x="218" y="46" width="12" height="12" rx="2" fill="var(--color-bad)" stroke="var(--color-paper-3)" stroke-width="1.5"></rect>
-          <rect x="346" y="254" width="12" height="12" rx="2" fill="var(--color-bad)" stroke="var(--color-paper-3)" stroke-width="1.5"></rect>
-          <rect x="346" y="172" width="12" height="12" rx="2" fill="var(--color-bad)" stroke="var(--color-paper-3)" stroke-width="1.5"></rect>
-          <rect x="240" y="148" width="12" height="12" rx="2" fill="var(--color-bad)" stroke="var(--color-paper-3)" stroke-width="1.5"></rect>
-        `;
+        const drawTower = (cx, cy, tier, side, title, opacity) => {
+          const fill = side === 'rad' ? 'var(--color-ok)' : 'var(--color-bad)';
+          return `
+            <g transform="translate(${cx}, ${cy})" opacity="${opacity}">
+              <title>${title}</title>
+              <rect x="-6" y="-6" width="12" height="12" rx="2" fill="${fill}" stroke="var(--color-paper-3)" stroke-width="1.4"></rect>
+              <text y="2.6" text-anchor="middle" fill="var(--color-paper-3)" font-size="7.5" font-weight="600">${tier}</text>
+            </g>
+          `;
+        };
 
-        // Equilibrium clash points
-        svgContent += `
-          <circle cx="96" cy="52" r="9" fill="var(--color-paper-3)" stroke="var(--color-accent)" stroke-width="2"></circle>
-          <text x="96" y="55" text-anchor="middle" fill="var(--color-accent)" font-size="7.5" font-weight="500">VS</text>
-          <circle cx="200" cy="200" r="10" fill="var(--color-paper-3)" stroke="var(--color-cool)" stroke-width="2"></circle>
-          <text x="200" y="203" text-anchor="middle" fill="var(--color-cool)" font-size="7.5" font-weight="500">VS</text>
-          <circle cx="304" cy="352" r="9" fill="var(--color-paper-3)" stroke="var(--color-accent)" stroke-width="2"></circle>
-          <text x="304" y="355" text-anchor="middle" fill="var(--color-accent)" font-size="7.5" font-weight="500">VS</text>
-        `;
+        // Top Lane Towers (Radiant Offlane vs Dire Safe Lane) + Wave Clash
+        svgContent += [
+          drawTower(58, 260, 3, 'rad', 'Radiant Top Tier 3 (High Ground)', topOp),
+          drawTower(59, 212, 2, 'rad', 'Radiant Top Tier 2 (Offlane)', topOp),
+          drawTower(59, 140, 1, 'rad', 'Radiant Top Tier 1 (Offlane)', topOp),
+          drawTower(106, 68, 1, 'dire', 'Dire Top Tier 1 (Safe Lane)', topOp),
+          drawTower(186, 68, 2, 'dire', 'Dire Top Tier 2 (Safe Lane)', topOp),
+          drawTower(262, 70, 3, 'dire', 'Dire Top Tier 3 (High Ground)', topOp),
+          `<g opacity="${topOp}">
+            <circle cx="67" cy="82" r="9" fill="var(--color-paper-3)" stroke="var(--color-accent)" stroke-width="2"></circle>
+            <text x="67" y="85" text-anchor="middle" fill="var(--color-accent)" font-size="7.5" font-weight="500">VS</text>
+          </g>`
+        ].join('');
 
-        // Lane Labels
+        // Mid Lane Towers (Pos 2 vs Pos 2) + Wave Clash
+        svgContent += [
+          drawTower(112, 279, 3, 'rad', 'Radiant Mid Tier 3 (High Ground)', midOp),
+          drawTower(138, 255, 2, 'rad', 'Radiant Mid Tier 2', midOp),
+          drawTower(166, 229, 1, 'rad', 'Radiant Mid Tier 1', midOp),
+          drawTower(229, 173, 1, 'dire', 'Dire Mid Tier 1', midOp),
+          drawTower(258, 149, 2, 'dire', 'Dire Mid Tier 2', midOp),
+          drawTower(288, 125, 3, 'dire', 'Dire Mid Tier 3 (High Ground)', midOp),
+          `<g opacity="${midOp}">
+            <circle cx="198" cy="200" r="10" fill="var(--color-paper-3)" stroke="var(--color-cool)" stroke-width="2"></circle>
+            <text x="198" y="203" text-anchor="middle" fill="var(--color-cool)" font-size="7.5" font-weight="500">VS</text>
+          </g>`
+        ].join('');
+
+        // Bottom Lane Towers (Radiant Safe Lane vs Dire Offlane) + Wave Clash
+        svgContent += [
+          drawTower(129, 331, 3, 'rad', 'Radiant Bot Tier 3 (High Ground)', botOp),
+          drawTower(212, 331, 2, 'rad', 'Radiant Bot Tier 2 (Safe Lane)', botOp),
+          drawTower(296, 331, 1, 'rad', 'Radiant Bot Tier 1 (Safe Lane)', botOp),
+          drawTower(340, 248, 1, 'dire', 'Dire Bot Tier 1 (Offlane)', botOp),
+          drawTower(341, 196, 2, 'dire', 'Dire Bot Tier 2 (Offlane)', botOp),
+          drawTower(341, 146, 3, 'dire', 'Dire Bot Tier 3 (High Ground)', botOp),
+          `<g opacity="${botOp}">
+            <circle cx="333" cy="316" r="9" fill="var(--color-paper-3)" stroke="var(--color-accent)" stroke-width="2"></circle>
+            <text x="333" y="319" text-anchor="middle" fill="var(--color-accent)" font-size="7.5" font-weight="500">VS</text>
+          </g>`
+        ].join('');
+
+        // Lane Labels positioned clear of towers and clashes
         if (isRad) {
           svgContent += `
-            <g transform="translate(205, 24)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'offlane') ? 1 : 0.25}">
+            <g transform="translate(184, 30)" opacity="${topOp}">
               <rect x="-80" y="-11" width="160" height="22" rx="5" fill="var(--color-paper-3)" stroke="var(--color-warn)" stroke-width="1.2"></rect>
               <text y="3" text-anchor="middle" fill="var(--color-warn)" font-size="8.5" font-weight="500">Top: Offlane (Pos 3 dan 4)</text>
             </g>
-            <g transform="translate(200, 174)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'midlane') ? 1 : 0.25}">
+            <g transform="translate(278, 232)" opacity="${midOp}">
               <rect x="-66" y="-11" width="132" height="22" rx="5" fill="var(--color-paper-3)" stroke="var(--color-cool)" stroke-width="1.2"></rect>
               <text y="3" text-anchor="middle" fill="var(--color-cool)" font-size="8.5" font-weight="500">Mid: Pos 2 vs Pos 2</text>
             </g>
-            <g transform="translate(200, 378)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'safelane') ? 1 : 0.25}">
+            <g transform="translate(216, 372)" opacity="${botOp}">
               <rect x="-82" y="-11" width="164" height="22" rx="5" fill="var(--color-paper-3)" stroke="var(--color-ok)" stroke-width="1.2"></rect>
               <text y="3" text-anchor="middle" fill="var(--color-ok)" font-size="8.5" font-weight="500">Bot: Safe Lane (Pos 1 dan 5)</text>
             </g>
           `;
         } else {
           svgContent += `
-            <g transform="translate(205, 24)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'safelane') ? 1 : 0.25}">
+            <g transform="translate(184, 30)" opacity="${topOp}">
               <rect x="-82" y="-11" width="164" height="22" rx="5" fill="var(--color-paper-3)" stroke="var(--color-ok)" stroke-width="1.2"></rect>
               <text y="3" text-anchor="middle" fill="var(--color-ok)" font-size="8.5" font-weight="500">Top: Safe Lane (Pos 1 dan 5)</text>
             </g>
-            <g transform="translate(200, 174)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'midlane') ? 1 : 0.25}">
+            <g transform="translate(278, 232)" opacity="${midOp}">
               <rect x="-66" y="-11" width="132" height="22" rx="5" fill="var(--color-paper-3)" stroke="var(--color-cool)" stroke-width="1.2"></rect>
               <text y="3" text-anchor="middle" fill="var(--color-cool)" font-size="8.5" font-weight="500">Mid: Pos 2 vs Pos 2</text>
             </g>
-            <g transform="translate(200, 378)" opacity="${(currentLaneFilter === 'all' || currentLaneFilter === 'offlane') ? 1 : 0.25}">
+            <g transform="translate(216, 372)" opacity="${botOp}">
               <rect x="-80" y="-11" width="160" height="22" rx="5" fill="var(--color-paper-3)" stroke="var(--color-warn)" stroke-width="1.2"></rect>
               <text y="3" text-anchor="middle" fill="var(--color-warn)" font-size="8.5" font-weight="500">Bot: Offlane (Pos 3 dan 4)</text>
             </g>
@@ -1212,7 +1248,7 @@
           <span class="legend-item"><span class="legend-swatch legend-swatch--ok"></span>Safe Lane (Pos 1 dan 5)</span>
           <span class="legend-item"><span class="legend-swatch legend-swatch--cool"></span>Mid Lane (Pos 2)</span>
           <span class="legend-item"><span class="legend-swatch legend-swatch--warn"></span>Offlane (Pos 3 dan 4)</span>
-          <span class="legend-item"><span class="legend-swatch legend-swatch--accent"></span>Titik Pertemuan Creep</span>
+          <span class="legend-item"><span class="legend-swatch legend-swatch--accent"></span>Kotak 1/2/3: Tower Tier 1 sampai 3 dan Titik Temu Creep</span>
         `;
 
         if (currentLaneFilter === 'all') {
@@ -1239,16 +1275,16 @@
 
       } else if (currentMapOverlay === 'objectives') {
         const pins = [
-          { key: 'lotusTop', x: 26, y: 66, label: 'L+G', color: 'var(--color-ok)' },
-          { key: 'lotusBot', x: 374, y: 334, label: 'L+G', color: 'var(--color-ok)' },
-          { key: 'roshTop', x: 108, y: 112, label: 'Rosh', color: 'var(--color-bad)' },
-          { key: 'roshBot', x: 292, y: 288, label: 'Rosh', color: 'var(--color-bad)' },
-          { key: 'waterPower', x: 158, y: 162, label: 'Rune', color: 'var(--color-cool)' },
-          { key: 'waterPower', x: 242, y: 238, label: 'Rune', color: 'var(--color-cool)' },
-          { key: 'wisdomTop', x: 26, y: 186, label: 'Shr/T', color: 'var(--color-accent)' },
-          { key: 'wisdomBot', x: 374, y: 214, label: 'Shr/T', color: 'var(--color-accent)' },
-          { key: 'bounty', x: 144, y: 298, label: 'Bty', color: 'var(--color-warn)' },
-          { key: 'bounty', x: 256, y: 102, label: 'Bty', color: 'var(--color-warn)' }
+          { key: 'lotusTop', x: 40, y: 44, label: 'L+G', color: 'var(--color-ok)' },
+          { key: 'lotusBot', x: 360, y: 356, label: 'L+G', color: 'var(--color-ok)' },
+          { key: 'roshTop', x: 134, y: 141, label: 'Rosh', color: 'var(--color-bad)' },
+          { key: 'roshBot', x: 264, y: 251, label: 'Rosh', color: 'var(--color-bad)' },
+          { key: 'waterPower', x: 166, y: 168, label: 'Rune', color: 'var(--color-cool)' },
+          { key: 'waterPower', x: 232, y: 232, label: 'Rune', color: 'var(--color-cool)' },
+          { key: 'wisdomTop', x: 24, y: 152, label: 'Shr/T', color: 'var(--color-accent)' },
+          { key: 'wisdomBot', x: 376, y: 248, label: 'Shr/T', color: 'var(--color-accent)' },
+          { key: 'bounty', x: 184, y: 286, label: 'Bty', color: 'var(--color-warn)' },
+          { key: 'bounty', x: 216, y: 114, label: 'Bty', color: 'var(--color-warn)' }
         ];
 
         svgContent = pins.map(p => `
@@ -1283,28 +1319,28 @@
         if (isRad) {
           svgContent = `
             <!-- Radiant Dead Lane (Bot & Main Jungle) -->
-            <path d="M 130 352 L 352 352 L 352 170" fill="none" stroke="var(--color-bad)" stroke-width="14" stroke-opacity="0.35" stroke-linecap="round"></path>
-            <circle cx="240" cy="306" r="46" fill="var(--color-bad-soft)" fill-opacity="0.65" stroke="var(--color-bad)" stroke-dasharray="4 4"></circle>
-            <text x="240" y="302" text-anchor="middle" fill="var(--color-bad)" font-size="9" font-weight="500">DEAD LANE</text>
-            <text x="240" y="314" text-anchor="middle" fill="var(--color-ink)" font-size="7.5">Pos 1 rawan di-gank</text>
+            <path d="M 145 331 L 306 331 Q 340 331, 340 296 L 340 205" fill="none" stroke="var(--color-bad)" stroke-width="14" stroke-opacity="0.35" stroke-linecap="round"></path>
+            <circle cx="235" cy="290" r="46" fill="var(--color-bad-soft)" fill-opacity="0.65" stroke="var(--color-bad)" stroke-dasharray="4 4"></circle>
+            <text x="235" y="286" text-anchor="middle" fill="var(--color-bad)" font-size="9" font-weight="500">DEAD LANE</text>
+            <text x="235" y="298" text-anchor="middle" fill="var(--color-ink)" font-size="7.5">Pos 1 rawan di-gank</text>
 
             <!-- Radiant Safe Farming Area (Triangle + Top Offlane) -->
-            <ellipse cx="115" cy="185" rx="54" ry="44" fill="var(--color-ok-soft)" fill-opacity="0.7" stroke="var(--color-ok)" stroke-width="1.5"></ellipse>
-            <text x="115" y="182" text-anchor="middle" fill="var(--color-ok)" font-size="8.5" font-weight="500">ZONA AMAN POS 1</text>
-            <text x="115" y="194" text-anchor="middle" fill="var(--color-ink)" font-size="7.5">Triangle dan Top Lane</text>
+            <ellipse cx="112" cy="212" rx="52" ry="42" fill="var(--color-ok-soft)" fill-opacity="0.7" stroke="var(--color-ok)" stroke-width="1.5"></ellipse>
+            <text x="112" y="209" text-anchor="middle" fill="var(--color-ok)" font-size="8.5" font-weight="500">ZONA AMAN POS 1</text>
+            <text x="112" y="221" text-anchor="middle" fill="var(--color-ink)" font-size="7.5">Triangle dan Top Lane</text>
           `;
         } else {
           svgContent = `
             <!-- Dire Dead Lane (Top & Main Jungle) -->
-            <path d="M 48 230 L 48 52 L 270 52" fill="none" stroke="var(--color-bad)" stroke-width="14" stroke-opacity="0.35" stroke-linecap="round"></path>
-            <circle cx="160" cy="96" r="46" fill="var(--color-bad-soft)" fill-opacity="0.65" stroke="var(--color-bad)" stroke-dasharray="4 4"></circle>
-            <text x="160" y="92" text-anchor="middle" fill="var(--color-bad)" font-size="9" font-weight="500">DEAD LANE</text>
-            <text x="160" y="104" text-anchor="middle" fill="var(--color-ink)" font-size="7.5">Pos 1 rawan di-gank</text>
+            <path d="M 59 195 L 59 102 Q 59 68, 94 68 L 250 68" fill="none" stroke="var(--color-bad)" stroke-width="14" stroke-opacity="0.35" stroke-linecap="round"></path>
+            <circle cx="165" cy="110" r="46" fill="var(--color-bad-soft)" fill-opacity="0.65" stroke="var(--color-bad)" stroke-dasharray="4 4"></circle>
+            <text x="165" y="106" text-anchor="middle" fill="var(--color-bad)" font-size="9" font-weight="500">DEAD LANE</text>
+            <text x="165" y="118" text-anchor="middle" fill="var(--color-ink)" font-size="7.5">Pos 1 rawan di-gank</text>
 
             <!-- Dire Safe Farming Area (Triangle + Bot Offlane) -->
-            <ellipse cx="285" cy="215" rx="54" ry="44" fill="var(--color-ok-soft)" fill-opacity="0.7" stroke="var(--color-ok)" stroke-width="1.5"></ellipse>
-            <text x="285" y="212" text-anchor="middle" fill="var(--color-ok)" font-size="8.5" font-weight="500">ZONA AMAN POS 1</text>
-            <text x="285" y="224" text-anchor="middle" fill="var(--color-ink)" font-size="7.5">Triangle dan Bot Lane</text>
+            <ellipse cx="288" cy="188" rx="52" ry="42" fill="var(--color-ok-soft)" fill-opacity="0.7" stroke="var(--color-ok)" stroke-width="1.5"></ellipse>
+            <text x="288" y="185" text-anchor="middle" fill="var(--color-ok)" font-size="8.5" font-weight="500">ZONA AMAN POS 1</text>
+            <text x="288" y="197" text-anchor="middle" fill="var(--color-ink)" font-size="7.5">Triangle dan Bot Lane</text>
           `;
         }
 
@@ -1321,23 +1357,23 @@
       } else if (currentMapOverlay === 'farming') {
         if (isRad) {
           svgContent = `
-            <path d="M 52 105 C 52 160, 88 180, 120 190 C 145 198, 128 240, 82 225 C 52 215, 48 155, 52 105 Z" fill="none" stroke="var(--color-accent)" stroke-width="2.5" stroke-dasharray="6 4"></path>
-            <circle cx="52" cy="105" r="7" fill="var(--color-accent)"></circle>
-            <text x="88" y="96" fill="var(--color-accent)" font-size="8.5" font-weight="500">1. Bersihkan Wave</text>
-            <circle cx="122" cy="186" r="7" fill="var(--color-cool)"></circle>
-            <text x="165" y="182" fill="var(--color-cool)" font-size="8.5" font-weight="500">2. Triangle / Ancient</text>
-            <circle cx="82" cy="224" r="7" fill="var(--color-ok)"></circle>
-            <text x="128" y="246" fill="var(--color-ok)" font-size="8.5" font-weight="500">3. Camp Dekat Lane</text>
+            <path d="M 59 128 C 65 170, 90 198, 114 212 C 132 222, 112 248, 82 232 C 58 220, 56 170, 59 128 Z" fill="none" stroke="var(--color-accent)" stroke-width="2.5" stroke-dasharray="6 4"></path>
+            <circle cx="59" cy="128" r="7" fill="var(--color-accent)"></circle>
+            <text x="92" y="122" fill="var(--color-accent)" font-size="8.5" font-weight="500">1. Bersihkan Wave</text>
+            <circle cx="114" cy="212" r="7" fill="var(--color-cool)"></circle>
+            <text x="158" y="208" fill="var(--color-cool)" font-size="8.5" font-weight="500">2. Triangle / Ancient</text>
+            <circle cx="82" cy="232" r="7" fill="var(--color-ok)"></circle>
+            <text x="128" y="248" fill="var(--color-ok)" font-size="8.5" font-weight="500">3. Camp Dekat Lane</text>
           `;
         } else {
           svgContent = `
-            <path d="M 348 295 C 348 240, 312 220, 280 210 C 255 202, 272 160, 318 175 C 348 185, 352 245, 348 295 Z" fill="none" stroke="var(--color-accent)" stroke-width="2.5" stroke-dasharray="6 4"></path>
-            <circle cx="348" cy="295" r="7" fill="var(--color-accent)"></circle>
-            <text x="275" y="314" fill="var(--color-accent)" font-size="8.5" font-weight="500">1. Bersihkan Wave</text>
-            <circle cx="278" cy="214" r="7" fill="var(--color-cool)"></circle>
-            <text x="200" y="206" fill="var(--color-cool)" font-size="8.5" font-weight="500">2. Triangle / Ancient</text>
-            <circle cx="318" cy="176" r="7" fill="var(--color-ok)"></circle>
-            <text x="235" y="164" fill="var(--color-ok)" font-size="8.5" font-weight="500">3. Camp Dekat Lane</text>
+            <path d="M 341 272 C 335 230, 310 202, 286 188 C 268 178, 288 152, 318 168 C 342 180, 344 230, 341 272 Z" fill="none" stroke="var(--color-accent)" stroke-width="2.5" stroke-dasharray="6 4"></path>
+            <circle cx="341" cy="272" r="7" fill="var(--color-accent)"></circle>
+            <text x="275" y="290" fill="var(--color-accent)" font-size="8.5" font-weight="500">1. Bersihkan Wave</text>
+            <circle cx="286" cy="188" r="7" fill="var(--color-cool)"></circle>
+            <text x="208" y="182" fill="var(--color-cool)" font-size="8.5" font-weight="500">2. Triangle / Ancient</text>
+            <circle cx="318" cy="168" r="7" fill="var(--color-ok)"></circle>
+            <text x="238" y="156" fill="var(--color-ok)" font-size="8.5" font-weight="500">3. Camp Dekat Lane</text>
           `;
         }
 
