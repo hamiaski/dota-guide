@@ -70,15 +70,15 @@ Jika kamu bermain Offlaner (Pos 3) dan ada *jungle camp* di dekat Mid Laner (Pos
 
 ---
 
-## Playbook Coach (Referensi BalloonDota & PainDota)
+## Playbook Taktis & Prioritas Permainan
 
-### 1. Kerangka DPSP (*DotA Phases Step-by-Step Process*, BalloonDota)
+### 1. Alur Keputusan 4 Fase Pertandingan
 1. **Fase Laning (00:00–10:00):** Fokus memenangkan ekonomi *regen* (habiskan Tango/Salve musuh tanpa mati konyol) dan kendalikan *equilibrium* memakai *Creep Aggro* (klik kanan hero lawan dalam radius 500 unit).
 2. **Fase Transisi & Dead Lane (10:00–18:00):** Ketika Tower Tier-1 Safe lane terancam atau jatuh, lane tersebut menjadi **Dead Lane**. Carry wajib pindah ke *Ancient Triangle* dan sisi Offlane tim sendiri (atau lewat *Twin Gate*), sementara hero yang sulit dibunuh hanya mendorong *Dead Lane* sebentar lalu mundur.
 3. **Fase Mid-Game & Area Control (18:00–30:00):** Hindari *gank* acak tanpa objektif. Selalu dorong creepwave terlebih dahulu (*Shove Wave First*) sebelum menggunakan *Smoke of Deceit*, memasang ward objektif (45–60 detik sebelum Roshan/T2), dan memaksa perang hanya saat item *power spike* (BKB/Blink/Manta) selesai.
 4. **Fase Late Game & High Ground (30:00+):** Jangan naik ke *High Ground* musuh tanpa *Aegis* dan keunggulan angka (*pick-off*). Terapkan *Map Starvation* (kuasai 3 lane dan seluruh jungle lawan) dan selalu sisakan gold untuk **Buyback** sebelum teamfight penentuan.
 
-### 2. Sistem Prioritas Laning & Farming Pattern (PainDota)
+### 2. Sistem Prioritas Laning & Farming Pattern
 * **Urutan Prioritas di Lane:**
   1. Amankan **Ranged / Flagbearer Creep** (XP terbesar, gunakan skill bila perlu).
   2. Ambil **Last Hit Melee Creep** yang aman (target Carry: 50+ LH di 10:00, 180–250+ LH di 20:00).
@@ -144,7 +144,7 @@ Menguasai **Makro** adalah kunci konsistensi kemenangan karena Mikro terlatih al
 3. **Creep Cutting & Wave Dragging:** Pada matchup sulit, potong wave di belakang Tower Tier-1 lawan dan tarik ke depan tower sendiri.
 4. **Tower Aggro Reset:** Lakukan A-click ke creep sekutu saat menyelam di sekitar Tower Tier-1 lawan.
 5. **Blink & Initiation dari Fog of War:** Mulai inisiasi dari balik pepohonan atau *high-ground* tanpa terlihat ward.
-6. **Hard Commit vs Soft Commit (BalloonDota):** Pancing BKB atau spell penyelamat lawan sebelum membuang ultimate besar.
+6. **Hard Commit vs Soft Commit:** Pancing BKB atau spell penyelamat lawan sebelum membuang ultimate besar.
 7. **Timing Aura & Item Defensif:** Aktifkan Crimson Guard, Pipe, Lotus Orb, atau Blade Mail pada detik awal bentrokan.
 8. **Target Locking & Peeling:** Tentukan secara sadar kapan melompat ke backline lawan versus melindungi Carry tim.
 
@@ -173,7 +173,7 @@ Menguasai **Makro** adalah kunci konsistensi kemenangan karena Mikro terlatih al
 1. **Blokir Small Camp Musuh vs Buka Hard Camp Sendiri:** Putus akses pull Pos 5 lawan di 3 menit pertama.
 2. **Rotasi Terjadwal Lotus (`03:00`) & Power Rune (`05:50`):** Kawal Power Rune pertama di sungai Mid untuk Pos 2 setelah memberi pesan ke Offlaner.
 3. **Mencuri Shrine of Wisdom Musuh (`06:50` & `13:50`):** Masuki radius 300 unit Shrine lawan untuk menunda klaim XP mereka atau mencurinya.
-4. **Menghindari Gank Acak Tanpa Tujuan (BalloonDota):** Setiap rotasi wajib terikat objektif (Rune, Lotus, Shrine, atau menyelamatkan tower).
+4. **Menghindari Gank Acak Tanpa Tujuan:** Setiap rotasi wajib terikat objektif (Rune, Lotus, Shrine, atau menyelamatkan tower).
 5. **Menempel pada Core Terkuat di Mid-Game:** Dampingi Pos 2 atau Pos 3 yang paling siap bertarung di menit 12–18.
 6. **Deep Aggressive Warding & Dewarding:** Taruh Observer jauh dari bukit standar (*cliff*) agar tidak mudah di-deward.
 7. **Orkestrasi Smoke Setelah Wave Didorong:** Dorong 2 lane dulu sebelum mengaktifkan Smoke of Deceit.
@@ -202,30 +202,18 @@ Menguasai **Makro** adalah kunci konsistensi kemenangan karena Mikro terlatih al
 
 ---
 
-## Referensi Video Coach (PainDota, BalloonDota, & Eixn)
+## Ringkasan Aksi Fase Permainan & Tips Praktis
 
-### Fundamental & Mindset (Semua Role)
-* [How to Lane like Pros: Carry, Mid & Offlane (Prioritization System) — PainDota](https://www.youtube.com/watch?v=CT_WayfJxdo&t=30s)
-* [10K Coach Explains How to 1v9 in 2k (Full Guide) — PainDota](https://www.youtube.com/watch?v=7fzpCtj-9hc)
-* [The Secret Behind Losing Streaks in Dota — PainDota](https://www.youtube.com/watch?v=ydq1g7HfXvI)
+### Panduan Kondisi Tiap Fase (Semua Role Pos 1–Pos 5)
+* **Laning Phase (Unggul vs Tertekan):** Saat unggul *hero power* (Level 2/3/6), kuasai *equilibrium* dekat tower atau tekan *Carry* musuh bersama *Catapult Wave* (`05:00`/`10:00`) dan amankan *Lotus* (`03:00`) + *Power Rune* (`06:00`). Saat kalah matchup, prioritaskan *Creep Aggro*, beli ekstra regen/stat murah, tarik *Hard Camp* (`:17/:47`) / *Creep Cutting* (Offlane), dan segera pindah *Triangle*/*Jungle* apabila terlalu berisiko mati sebelum menit 10.
+* **Mid Game (Menang vs Kalah Lane):** Saat menang lane, konversi item timing pertama (*Blink*, *BKB*, *Orchid*, *Battle Fury*) menjadi kendali *jungle* lawan lewat *Smoke terencana setelah 2 lane didorong*. Saat kalah lane, dorong *side lane* terjauh dari pergerakan musuh secara aman, hindari war meragukan saat item kunci belum jadi, dan tempatkan *vision* defensif di pintu masuk *Ancient Triangle*.
+* **Late Game (Menutup Game vs Bertahan):** Saat unggul, terapkan *Map Starvation* di 3 lane, ambil *Roshan* (*Aegis*) dan *Tormentor* sebelum mengetuk *Tower Tier-3*, dan sisakan *Buyback*. Saat bertahan, simpan *Buyback* wajib, fokus memutus inisiasi di dekat *High Ground* setelah *BKB* lawan habis, dan gunakan item penyelamat (*Force*, *Glimmer*, *Lotus*, *Nullifier*).
 
-### Carry (Pos 1)
-* [How to NOT Suck as Carry: 4 Lifechanging Tips — PainDota](https://www.youtube.com/watch?v=JVjXQ5bxajY)
-* [Why Most Carries Fail (And How to SUCCEED) — PainDota](https://www.youtube.com/watch?v=viTEjgflfAg)
-* [The Only 7.42a Sven Guide You'll Need — PainDota](https://www.youtube.com/watch?v=MCwKM-Lu3l4)
-
-### Mid Laner (Pos 2)
-* [How To Play Mid & Get Immortal Fast! (NO BS) — BalloonDota](https://www.youtube.com/watch?v=u97jEwxTko8)
-* [How to Play Mid & Climb to Immortal: Advanced Mid Lane Guide — PainDota](https://www.youtube.com/watch?v=5JFEKcEMh5c)
-
-### Offlaner (Pos 3)
-* [10K Coach Explains How to 1v9 in 2k as an Offlaner — PainDota](https://www.youtube.com/watch?v=RlWKj0sQu_Y)
-* [Give Me 13 Minutes and I'll Make Your Offlane Unbeatable — Eixn](https://www.youtube.com/watch?v=b5Wpenp0TFQ)
-* [How to NOT Suck at Offlane (Most Updated Guide) — BalloonDota](https://www.youtube.com/watch?v=-aLHsAHif1I)
-
-### Support (Pos 4 & Pos 5)
-* [Step by Step Guide to Learn Position 5 Support — PainDota](https://www.youtube.com/watch?v=RXQ67XvDrb0)
-* [Why You SUCK at Support (And How to Fix It) — BalloonDota](https://www.youtube.com/watch?v=J1tJo1mLwz0)
-* [The Difference Between 2K & 5K Supports in Lane — BalloonDota](https://www.youtube.com/watch?v=5WhAsrupwUI)
-* [How to Play Support & WIN More Games — BalloonDota](https://www.youtube.com/watch?v=98Tjh4398Kw)
+### 6 Tips & Trik Praktis di Dalam Match
+1. **Jarak Maksimum Blink Dagger:** Klik kursor tepat di dalam jarak 1200 unit agar jarak lompatan penuh tidak menyusut ke 960 unit.
+2. **Efisiensi Backpack & Tread Switching:** Pindahkan/simpan sementara item penambah *max HP/Mana* di tempat aman sebelum memakai *Wand/Lotus*, dan ubah *Power Treads* ke Intelligence saat casting *spell farming*.
+3. **Global Creep Aggro & Tower Aggro Reset:** Klik A-attack ke hero musuh di lane lain (Global Aggro) dalam radius 500 unit creep bila lawan di lane hilang, dan A-click creep sekutu ber-HP penuh untuk melepas tembakan Tower.
+4. **Cek Bukti High Ground dengan Kurir/Spell:** Selalu buka *vision* bukit memakai *spell* atau kurir sejenak sebelum menanam *Sentry* agar Support tidak mati terculik.
+5. **Hemat TP Scroll Memakai Twin Gate:** Berjalan kembali ke lane aman bila tidak ada ancaman *dive*, dan pakai *Twin Gate* untuk gank *side lane*.
+6. **Komunikasi Objektif Anti-Tilt:** Gunakan *Alt-click* pada cooldown item, status *Buyback*, dan jam *Rune* agar koordinasi tim tetap fokus pada objektif.
 

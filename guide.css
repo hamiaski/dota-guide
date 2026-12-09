@@ -797,7 +797,7 @@
   border-bottom: none;
 }
 
-/* Console Audit Trail (DPSP Game Phases) */
+/* Console Audit Trail (Game Phase Flow) */
 .trail {
   display: flex;
   flex-direction: column;
@@ -1138,7 +1138,7 @@ a.btn {
   gap: var(--space-sm);
 }
 
-/* Role Picker Grid & Video Reference Rows (Tab 4) */
+/* Role Picker Grid (Tab 3 & Tab 4) */
 .role-picker-grid {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
@@ -1504,7 +1504,7 @@ a.btn {
   gap: var(--space-sm);
 }
 
-/* Visual YouTube Video Cards (Tab 4) */
+/* Secondary Card Grid Helpers */
 .video-cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));

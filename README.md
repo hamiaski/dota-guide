@@ -10,9 +10,9 @@ Panduan taktis Dota 2 berbahasa Indonesia yang interaktif, ringan (tanpa build s
 
 | Halaman | Fungsi | Konten Utama |
 | --- | --- | --- |
-| [`index.html`](index.html) | **Homepage (Entry GitHub Pages)** | Direktori 4 modul interaktif, ringkasan tata letak tim/lane, jadwal 15 menit pertama, dan 4 prinsip inti coaching. |
-| [`dota_2_interactive_guide.html`](dota_2_interactive_guide.html) | **Workbench Panduan Interaktif (4 Tab)** | **1. Peta & Role:** Peta SVG 4 mode (*Lane & Matchup*, *Objektif & Rune*, *Dead Lane*, *Wave-to-Camp*) dan dossier Pos 1–Pos 5.<br>**2. Timer Objektif:** Simulasi jam pertandingan (`1x`/`5x`/`15x`), siklus Siang/Malam, perpindahan Roshan Pit, radar objektif, dan timing *Pulling/Stacking*.<br>**3. Playbook Coach:** Kerangka DPSP 4 fase, sistem prioritas laning, checklist review replay, dan 6 skenario latihan keputusan (*Autopilot vs High-MMR*).<br>**4. Mikro & Makro (Per Role):** Pemilih role Pos 1–Pos 5 dengan total 80 layer kurikulum (8 Mikro + 8 Makro per role), latihan praktis, `localStorage` per role, dan 15 referensi video YouTube coach. |
-| [`glossary.html`](glossary.html) | **Glosarium & Referensi Cepat** | Pencarian dan filter kategori untuk 20 istilah penting (*Creep Aggro*, *Half-Pull*, *Shrine of Wisdom*, *Healing Lotus Pool*, *Tormentor*, *Madstone*, *Dead Lane*, *Wave-to-Camp*, *Map Starvation*, *Buyback Management*, dll.). |
+| [`index.html`](index.html) | **Homepage (Entry GitHub Pages)** | Direktori 5 modul interaktif, pratinjau peta 7.39, strip cepat 5 role, ringkasan tata letak tim/lane, jadwal 15 menit pertama, dan 4 prinsip inti permainan. |
+| [`dota_2_interactive_guide.html`](dota_2_interactive_guide.html) | **Workbench Panduan Interaktif (5 Tab)** | **1. Peta & Role:** Peta 7.39 interaktif 4 mode dengan seluruh 18 tower dan rincian Pos 1–Pos 5.<br>**2. Timer Objektif:** Simulasi jam pertandingan (`1x`/`5x`/`15x`), siklus Siang/Malam, perpindahan Roshan Pit, siklus mikro 60 detik, dan jadwal *Pulling/Stacking*.<br>**3. Fase Permainan:** Panduan tindakan (`+` Lakukan / `-` Hindari) per role (Pos 1–Pos 5) di Laning, Mid Game, dan Late Game saat kondisi unggul maupun tertinggal.<br>**4. Mikro & Makro (Per Role):** Pemilih role Pos 1–Pos 5 dengan 80 layer kurikulum (8 Mikro + 8 Makro per role), latihan praktis, dan `localStorage` per role.<br>**5. Playbook & Tips:** Alur keputusan 4 fase, prioritas laning, 6 tips dan trik praktis di match, ensiklopedia 7 Power Rune, pemilih counter-item, checklist replay, dan 6 skenario kuis. |
+| [`glossary.html`](glossary.html) | **Glosarium Istilah Dota 2** | Pencarian dan filter kategori untuk 20 istilah penting (*Creep Aggro*, *Half-Pull*, *Shrine of Wisdom*, *Healing Lotus Pool*, *Tormentor*, *Madstone*, *Dead Lane*, *Wave-to-Camp*, *Map Starvation*, *Buyback Management*, dll.) lengkap dengan ikon item. |
 
 ---
 
@@ -21,7 +21,7 @@ Panduan taktis Dota 2 berbahasa Indonesia yang interaktif, ringan (tanpa build s
 ```text
 .
 ├── index.html                          # Homepage utama (entry point GitHub Pages)
-├── dota_2_interactive_guide.html       # Aplikasi workbench interaktif 4 tab
+| [`dota_2_interactive_guide.html`](dota_2_interactive_guide.html) | **Workbench Panduan Interaktif (5 Tab)** |
 ├── glossary.html                       # Halaman detail glosarium istilah & pencarian
 ├── tokens.css                          # Design tokens warna OKLCH, spasi, & tipografi
 ├── base.css                            # Reset & aturan aksesibilitas dasar
@@ -58,8 +58,6 @@ Karena seluruh halaman memakai HTML, CSS, dan JavaScript statis dengan path rela
 
 ---
 
-## Referensi Materi
+## Penyusun
 
-* Catatan dasar & struktur layer oleh **HAMIASKI**
-* Konsep makro, *DPSP Framework*, dan *Dead Lane* terinspirasi dari materi coaching [BalloonDota](https://balloondota.com)
-* Konsep *Laning Prioritization System* dan pola farming *Wave-to-Camp* terinspirasi dari materi coaching [PainDota](https://paindota.com)
+Disusun dalam Bahasa Indonesia sebagai manual taktis praktis Dota 2 oleh **HAMIASKI**.
