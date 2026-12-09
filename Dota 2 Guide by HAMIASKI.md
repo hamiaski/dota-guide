@@ -88,29 +88,144 @@ Jika kamu bermain Offlaner (Pos 3) dan ada *jungle camp* di dekat Mid Laner (Pos
 
 ---
 
-## Mikro & Makro
+## Mikro & Makro Berdasarkan Role (Pos 1–Pos 5)
 
-* **Mikro** adalah kemampuan mekanis jari, refleks, dan penguasaan teknis hero dalam jarak dekat (*skirmish* maupun *teamfight*).
-* **Makro** adalah pemahaman permainan (*game sense*), pembacaan peta (*map awareness*), tempo, dan strategi jangka panjang untuk menghancurkan Ancient musuh.
+* **Mikro** adalah kemampuan mekanis jari, refleks, trading di lane, dan penguasaan teknis hero dalam jarak dekat (*skirmish* maupun *teamfight*).
+* **Makro** adalah pemahaman permainan (*game sense*), pembacaan peta (*map awareness*), tempo, rotasi, dan strategi jangka panjang untuk menghancurkan Ancient musuh.
 
-Menguasai **Makro** adalah kunci konsistensi kemenangan karena Mikro akan terlatih secara alami seiring jam terbang bermain satu hero/role, sedangkan Makro menuntut kesadaran aktif serta evaluasi lewat **review replay kekalahan** untuk memutus kebiasaan *autopilot*.
+Menguasai **Makro** adalah kunci konsistensi kemenangan karena Mikro terlatih alami seiring jam terbang memainkan suatu hero, sedangkan Makro menuntut kesadaran aktif serta evaluasi lewat **review replay kekalahan** untuk memutus kebiasaan *autopilot*. Karena setiap posisi memiliki tanggung jawab berbeda, berikut urutan 8 layer Mikro dan 8 layer Makro (dari termudah ke tersulit) untuk masing-masing role:
 
-### Layer Mikro (Urutan Termudah ke Tersulit)
-1. **Last Hitting & Denying:** Ketepatan timing memukul creep dengan prioritas Ranged dan Flagbearer.
-2. **Creep Aggro & Tower Aggro Reset:** Menarik creep mendekat dan melepas target tower dengan A-click ke creep sekutu.
-3. **Skill Execution & Item Combo:** Kecepatan dan akurasi menekan urutan skill serta item aktif (contoh: Blink → Hex → stun berantai).
-4. **Item & Cooldown Checking:** Mengklik hero musuh setiap terlihat di peta untuk mengecek isi tas mereka (*Blink, BKB, Ward*) sebelum menginisiasi perang.
-5. **Animation Canceling & Turn Rate:** Membatalkan *backswing* setelah serangan/skill agar lebih cepat bergerak (*orb-walking*) dan memperhitungkan waktu putar badan hero.
-6. **Dodging & Positioning (Teamfight):** Menghindari proyektil dengan *Manta Style*, *Eul's Scepter*, atau *Blink*, serta menjaga jarak aman.
-7. **Tread Switching & Resource Efficiency:** Mengubah *Power Treads* ke Intelligence sebelum mengeluarkan skill, lalu mengembalikannya ke Strength/Agility.
-8. **Multi-Unit Micro-management:** Mengendalikan unit ganda atau ilusi secara paralel menggunakan *control groups* (Naga Siren, Chen, Enchantress, Meepo).
+### Pos 1 — Hard Carry (Safe Lane)
+**Mikro:**
+1. **Last Hitting & Prioritization System:** Utamakan Ranged dan Flagbearer creep, lalu Last Hit melee aman, Deny, baru harass.
+2. **Creep Aggro & Defensive Equilibrium:** Tarik melee creep musuh ke arah kita (radius 500 unit) agar aman dari Offlaner.
+3. **Efisiensi Spell & Cleave Farming:** Atur posisi agar Cleave/spell area mengenai seluruh neutral creep sekaligus.
+4. **Item, Cooldown & Kill-Threat Checking:** Klik hero lawan di minimap untuk mengecek Blink, BKB, atau Spirit Vessel.
+5. **Animation Canceling & Attack-Move:** Batalkan *backswing* serangan (*orb-walking*) saat mengejar atau mundur.
+6. **Tread Switching & Resource Efficiency:** Ubah *Power Treads* ke Intelligence sebelum casting spell farming, lalu ke Agility/Strength.
+7. **Defensive Spell Dodging (Manta, BKB, Satanic):** Gunakan Manta Style untuk menepis silence/root/proyektil dan tekan BKB sebelum chain-stun.
+8. **Target Prioritization & Illusion Micro:** Kirim ilusi untuk mendorong *Dead Lane* atau scouting sambil menjaga hero asli aman.
 
-### Layer Makro (Urutan Termudah ke Tersulit)
-1. **Map Awareness & Kebiasaan Minimap:** Memantau minimap setiap 3–5 detik dan sadar saat musuh menghilang dari lane.
-2. **Lane Equilibrium & Wave Control:** Menjaga posisi pertemuan creep di dekat tower sendiri melalui *deny* dan *half-pull*.
-3. **Objective Gaming & Disiplin Timer:** Mengatur rotasi ke Rune, Healing Lotus, Catapult, Shrine of Wisdom, Tormentor, dan Roshan.
-4. **Farming Patterns & Eliminasi Dead Time:** Menjalankan ritme *Wave-to-Camp* dan menghindari berjalan kosong di hutan tanpa tujuan.
-5. **Power Spikes, Tempo & Fight vs Farm:** Memahami momen tim terkuat (misal BKB atau Blink selesai) untuk memaksa perang, serta kapan harus menghindar sambil farming.
-6. **Dead Lane & Split Pushing (Area Control):** Meninggalkan *Dead Lane* setelah menit 10–15 dan mendorong wave di sisi berlawanan untuk memecah formasi lawan.
-7. **Vision Control, Smoke of Deceit & Rotasi:** Memasang ward berbasis objektif dan bergerak bersama tim menggunakan *Smoke* untuk *pick-off* atau mengambil Roshan.
-8. **Drafting, Reactive Itemization & Buyback Management:** Memilih hero sesuai sinergi/counter, membeli item reaktif (*BKB, Vessel, Force Staff*), serta disiplin menyimpan gold *Buyback* di menit 35+.
+**Makro:**
+1. **Map Awareness & Threat Counting:** Hitung hero lawan di minimap; mundur ke *fog* jika 3+ musuh hilang.
+2. **Lane Sustainability & Timing Meninggalkan Lane:** Pindah ke jungle/Offlane jika lane tidak aman atau mati dua kali sebelum menit 10.
+3. **Ritme Wave-to-Camp (Anti Dead Time):** Utamakan *creepwave* lane daripada camp kecil (target 50+ LH menit 10, 180–250+ LH menit 20).
+4. **Dead Lane Avoidance & Safe Zone Relocation:** Tinggalkan Safe lane setelah menit 10–15 dan pindah ke Ancient Triangle serta sisi Offlane.
+5. **Disiplin Fighting vs Farming:** Hindari TP ke perang meragukan saat item kunci (Battle Fury/Manta/BKB) kurang dari 600 gold.
+6. **Reactive Carry Itemization:** Pilih item sesuai ancaman (BKB, Nullifier, Silver Edge, Linken's Sphere).
+7. **Aegis Timing & Disiplin High Ground:** Amankan Roshan dan dorong minimal 2 lane sebelum menyentuh Tower Tier-3 musuh.
+8. **Map Starvation & Late-Game Buyback:** Kunci musuh di base dan selalu sisakan gold *Buyback* mulai menit 35 ke atas.
+
+### Pos 2 — Mid Laner (Mid Lane)
+**Mikro:**
+1. **Block Creep 00:00 & High-Ground Miss:** Tahan gelombang creep pertama di tepi tanjakan tower sendiri agar lawan mengalami peluang *miss* 25%.
+2. **Double-Wave Securing & Creep Aggro 1v1:** Amankan Ranged creep dengan skill dan tarik creep musuh ke dekat tower.
+3. **Bottle Micro, Water Rune & Fountain Refill:** Manfaatkan *charge* Bottle dan TP refill dari Support yang baru *respawn*.
+4. **Trading Around Cooldowns & Wave Advantage:** Ajak duel tepat saat lawan baru menghabiskan skill nuking pada creep.
+5. **Rune Timing Shove (:45):** Dorong wave Mid di detik `:45` sebelum menit genap agar musuh rugi XP saat kontes Rune.
+6. **Fast Combo & Solo Kill Threshold:** Hitung *burst damage* plus isi Magic Stick musuh sebelum menyelam di bawah tower.
+7. **Spell Dodging & Skirmish Positioning:** Masuk-keluar teamfight menunggu cooldown rotasi skill kedua.
+8. **Multi-Unit & Illusion Rune Micro:** Kirim ilusi Rune untuk menumpuk camp (`:53`) atau melakukan *scouting*.
+
+**Makro:**
+1. **Kontrol Water Rune (02:00, 04:00) & Power Rune (06:00+):** Komunikasikan sisi Power Rune sejak `05:45` agar Support mengawal sungai.
+2. **Mid-to-Camp Loop & Self-Stacking:** Bersihkan wave Mid cepat lalu pukul atau stack camp terdekat di jeda antar wave.
+3. **Rotasi Proaktif Level 6 / Power Rune:** Jangan menunggu Tower Tier-1 Mid jatuh untuk rotasi; manfaatkan Haste/Amplify Damage/Arcane atau Level 6.
+4. **Tekanan Tower dengan Catapult Wave (05:00 & 10:00):** Gempur Tower Tier-1 Mid saat lawan lengah atau melakukan gank ke side lane.
+5. **Tempo Post-Laning Bersama Offlaner & Support:** Ambil alih jungle lawan dengan *Smoke* setelah item aktif pertama selesai.
+6. **Shoving Side Lane & Kontes Shrine of Wisdom:** Dorong side lane kosong untuk membuka ruang objektif.
+7. **Keseimbangan Tempo Agresif vs Scaling 20+:** Jaga ritme farm di sela rotasi agar tidak tertinggal level dan net worth.
+8. **Itemisasi Tempo Reaktif & Pick-Off Late Game:** Pilih item penjawab ancaman (BKB, Scythe of Vyse, Shiva, Wind Waker) dan incar backline kunci.
+
+### Pos 3 — Offlaner (Offlane)
+**Mikro:**
+1. **Aggro Pull & Denial Ranged/Flagbearer:** Tarik creep ke arahmu untuk memotong XP dan gold Carry lawan.
+2. **Efficient Sustain Trading & Stat Abuse:** Gunakan base HP/armor dan ekstra regen untuk menguras *consumables* lawan.
+3. **Creep Cutting & Wave Dragging:** Pada matchup sulit, potong wave di belakang Tower Tier-1 lawan dan tarik ke depan tower sendiri.
+4. **Tower Aggro Reset:** Lakukan A-click ke creep sekutu saat menyelam di sekitar Tower Tier-1 lawan.
+5. **Blink & Initiation dari Fog of War:** Mulai inisiasi dari balik pepohonan atau *high-ground* tanpa terlihat ward.
+6. **Hard Commit vs Soft Commit (BalloonDota):** Pancing BKB atau spell penyelamat lawan sebelum membuang ultimate besar.
+7. **Timing Aura & Item Defensif:** Aktifkan Crimson Guard, Pipe, Lotus Orb, atau Blade Mail pada detik awal bentrokan.
+8. **Target Locking & Peeling:** Tentukan secara sadar kapan melompat ke backline lawan versus melindungi Carry tim.
+
+**Makro:**
+1. **Membaca Matchup & Spike Level 2/3/6:** Ketahui jendela kekuatan duo Offlane untuk langsung menekan HP Carry musuh.
+2. **Menghancurkan Tower Tier-1 Safe Lane Musuh:** Ciptakan *Dead Lane* bagi Carry lawan seawal mungkin bersama Catapult Wave.
+3. **Menduduki Jungle Musuh & Area Control:** Kuasai persimpangan jungle lawan bersama Support setelah Tier-1 mereka jatuh.
+4. **Scaling Tanpa Menyedot Farm Aman Pos 1:** Ambil lane berbahaya atau jungle musuh, bukan berdiam di Ancient Triangle milik Carry.
+5. **Konversi Item Timing Pertama ke Smoke Play:** Panggil Pos 2 dan Support memakai Smoke begitu Blink/Vanguard selesai.
+6. **Group vs Farm Berdasarkan Cooldown Ultimate:** Farm agresif saat ultimate cooldown; berkumpul untuk objektif saat ultimate siap.
+7. **Itemisasi Anti-Carry & Utility Tim:** Bangun aura/utility (Crimson, Pipe, Halberd, Lotus) alih-alih bermain seperti Hard Carry kedua.
+8. **Frontlining Roshan, High Ground & Buyback:** Serap inisiasi pertama saat siege Tower Tier-3 dan sisakan Buyback di late game.
+
+### Pos 4 — Soft Support (Offlane & Roaming)
+**Mikro:**
+1. **Starting Items, Blood Grenade & Regen:** Hindari membeli Boots terlalu dini; bawa stat, Blood Grenade, Tango, dan Sentry untuk menang di 3 menit awal.
+2. **1v1 Trading dari Fog Tanpa Memicu Aggro:** Pukul Pos 5/Carry musuh dari celah pohon di luar radius aggro 500 unit.
+3. **Body-Blocking & Sentry Camp Control (`:59`):** Blokir Small Camp musuh menggunakan badan (`:56–:00`) atau Sentry tersembunyi di balik pohon.
+4. **Side-Pulling Hard Camp (`:17/:47`) & Ranged Creep:** Tarik Hard Camp saat wave terdorong jauh dan bantu amankan Ranged creep bila perlu.
+5. **Courier Sniping & Disable Timing Rune/Lotus:** Cegat kurir regen musuh dan siapkan stun di `02:58` / `05:58`.
+6. **Twin Gate Gank & Chain-Stun Layering:** Susun stun berurutan (tidak bertumpuk) saat menyergap lewat Twin Gate.
+7. **Positioning Teamfight dari Fog:** Keluar-masuk jarak skill untuk melepas rotasi spell kedua dan ketiga tanpa langsung mati.
+8. **Mikro Item Utilitas:** Eksekusi akurat Spirit Vessel, Eul's, Force Staff, Glimmer Cape, atau Lotus Orb.
+
+**Makro:**
+1. **Blokir Small Camp Musuh vs Buka Hard Camp Sendiri:** Putus akses pull Pos 5 lawan di 3 menit pertama.
+2. **Rotasi Terjadwal Lotus (`03:00`) & Power Rune (`05:50`):** Kawal Power Rune pertama di sungai Mid untuk Pos 2 setelah memberi pesan ke Offlaner.
+3. **Mencuri Shrine of Wisdom Musuh (`06:50` & `13:50`):** Masuki radius 300 unit Shrine lawan untuk menunda klaim XP mereka atau mencurinya.
+4. **Menghindari Gank Acak Tanpa Tujuan (BalloonDota):** Setiap rotasi wajib terikat objektif (Rune, Lotus, Shrine, atau menyelamatkan tower).
+5. **Menempel pada Core Terkuat di Mid-Game:** Dampingi Pos 2 atau Pos 3 yang paling siap bertarung di menit 12–18.
+6. **Deep Aggressive Warding & Dewarding:** Taruh Observer jauh dari bukit standar (*cliff*) agar tidak mudah di-deward.
+7. **Orkestrasi Smoke Setelah Wave Didorong:** Dorong 2 lane dulu sebelum mengaktifkan Smoke of Deceit.
+8. **Membersihkan Dead Lane Aman, Vision Invisible & Buyback:** Dorong balik Dead Lane dari fog memakai spell, bawa Dust/Sentry, dan simpan Buyback.
+
+### Pos 5 — Hard Support (Safe Lane)
+**Mikro:**
+1. **Starting Items & Regen Sharing (2K vs 5K Support):** Jadikan HP dan Mana sebagai alat tukar di lane dengan ekstra Tango, Salve, Blood Grenade, dan Sentry.
+2. **Aggro-Free Trading & Posisi Sejajar Carry:** Berdiri aktif sejajar dengan Carry (bukan bersembunyi pasif di belakang pohon) untuk menekan Pos 4 lawan.
+3. **Presisi Half-Pull (`:15/:45`) Tanpa Griefing Lane:** Tarik hanya 2 creep terakhir agar equilibrium kembali aman ke depan tower sendiri.
+4. **Unblock Small Camp & Blokir Hard Camp Musuh:** Pastikan Small Camp sendiri terbuka sebelum `01:00` dan blokir Hard Camp musuh.
+5. **Eksploitasi Spike Level 2 & Blood Grenade:** Langsung all-in atau paksa musuh mundur begitu mencapai Level 2 lebih dulu.
+6. **Reaksi TP Defensif & Clutch Save:** Selalu siapkan TP Scroll untuk menolong Mid atau Offlane yang di-*dive* musuh.
+7. **Positioning Backline & Timing Item Save:** Gunakan Glimmer Cape, Force Staff, Solar Crest, atau Pavise tepat saat Core terkena inisiasi.
+8. **Safe Dewarding Tanpa Pick-Off:** Buka vision bukit memakai skill atau kurir sebelum naik menanam Sentry.
+
+**Makro:**
+1. **Warding Pre-Game & Rencana Matchup Lane:** Pasang vision pelindung Mid/jalur Pos 4 dan sesuaikan gaya main agresif atau bertahan.
+2. **Kontes Healing Lotus Pool (`03:00/06:00`) & Equilibrium:** Siapkan wave menjelang menit kelipatan 3 agar aman memetik Lotus (radius 350 unit).
+3. **Timing Memberi Solo XP Carry & Rotasi Twin Gate:** Mundur dari jarak XP saat Carry sudah aman untuk *stack*, mengawal Rune `05:50`, atau gank lewat Twin Gate.
+4. **Mengamankan Shrine of Wisdom Tim (`07:00` & `14:00`):** Jaga radius 300 unit Shrine agar XP terbagi ke rekan ber-XP terendah tanpa dicuri Pos 4 lawan.
+5. **Warding Zona Aman Carry Saat Safe Lane Jadi Dead Lane:** Pindahkan Observer ke pintu masuk Triangle dan sungai begitu Carry relokasi di menit 10–15.
+6. **Vision 45–60 Detik Sebelum Roshan/Tormentor:** Siapkan Observer, Sentry, dan Smoke sebelum tim menginisiasi objektif besar.
+7. **Itemisasi Save Reaktif & Memecahkan Smoke Musuh:** Pilih Force/Glimmer/Lotus sesuai ancaman lawan dan jaga garis depan vision dengan aman.
+8. **Pertahanan High Ground, Sentry Roshan & Buyback:** Tutup pintu pit Roshan dengan Sentry, pertahankan base dengan Buyback siap pakai untuk cast spell kedua.
+
+---
+
+## Referensi Video Coach (PainDota, BalloonDota, & Eixn)
+
+### Fundamental & Mindset (Semua Role)
+* [How to Lane like Pros: Carry, Mid & Offlane (Prioritization System) — PainDota](https://www.youtube.com/watch?v=CT_WayfJxdo&t=30s)
+* [10K Coach Explains How to 1v9 in 2k (Full Guide) — PainDota](https://www.youtube.com/watch?v=7fzpCtj-9hc)
+* [The Secret Behind Losing Streaks in Dota — PainDota](https://www.youtube.com/watch?v=ydq1g7HfXvI)
+
+### Carry (Pos 1)
+* [How to NOT Suck as Carry: 4 Lifechanging Tips — PainDota](https://www.youtube.com/watch?v=JVjXQ5bxajY)
+* [Why Most Carries Fail (And How to SUCCEED) — PainDota](https://www.youtube.com/watch?v=viTEjgflfAg)
+* [The Only 7.42a Sven Guide You'll Need — PainDota](https://www.youtube.com/watch?v=MCwKM-Lu3l4)
+
+### Mid Laner (Pos 2)
+* [How To Play Mid & Get Immortal Fast! (NO BS) — BalloonDota](https://www.youtube.com/watch?v=u97jEwxTko8)
+* [How to Play Mid & Climb to Immortal: Advanced Mid Lane Guide — PainDota](https://www.youtube.com/watch?v=5JFEKcEMh5c)
+
+### Offlaner (Pos 3)
+* [10K Coach Explains How to 1v9 in 2k as an Offlaner — PainDota](https://www.youtube.com/watch?v=RlWKj0sQu_Y)
+* [Give Me 13 Minutes and I'll Make Your Offlane Unbeatable — Eixn](https://www.youtube.com/watch?v=b5Wpenp0TFQ)
+* [How to NOT Suck at Offlane (Most Updated Guide) — BalloonDota](https://www.youtube.com/watch?v=-aLHsAHif1I)
+
+### Support (Pos 4 & Pos 5)
+* [Step by Step Guide to Learn Position 5 Support — PainDota](https://www.youtube.com/watch?v=RXQ67XvDrb0)
+* [Why You SUCK at Support (And How to Fix It) — BalloonDota](https://www.youtube.com/watch?v=J1tJo1mLwz0)
+* [The Difference Between 2K & 5K Supports in Lane — BalloonDota](https://www.youtube.com/watch?v=5WhAsrupwUI)
+* [How to Play Support & WIN More Games — BalloonDota](https://www.youtube.com/watch?v=98Tjh4398Kw)
+
