@@ -111,10 +111,10 @@
           <a href="./dota_2_interactive_guide.html#tab=mastery" class="module-card-link">
             <div>
               <div class="panel-header" style="margin-bottom: var(--space-sm);">
-                <h3 class="panel-title">4. Pelacak Penguasaan Mikro dan Makro</h3>
-                <span id="home-mastery-chip" class="chip">0/16 Dikuasai</span>
+                <h3 class="panel-title">4. Pelacak Penguasaan Mikro dan Makro (Pos 1 sampai Pos 5)</h3>
+                <span id="home-mastery-chip" class="chip">0/80 Dikuasai</span>
               </div>
-              <p class="well-body">Daftar berurutan dari paling mudah ke tersulit untuk 8 layer Mikro dan 8 layer Makro, lengkap dengan panduan latihan praktis di tiap layer dan penyimpanan progres otomatis di browser.</p>
+              <p class="well-body">Pilih role utama (Pos 1 sampai Pos 5) untuk membuka 8 layer Mikro dan 8 layer Makro khusus role tersebut, lengkap dengan latihan praktis, video coach, dan penyimpanan progres di browser.</p>
             </div>
             <span class="module-card-cta">Buka Pelacak Mikro dan Makro</span>
           </a>
@@ -183,10 +183,21 @@
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       try {
-        const saved = JSON.parse(localStorage.getItem('dota2_mastery_v2') || '{}');
-        const count = Object.values(saved).filter(Boolean).length;
-        document.getElementById('home-progress-count').textContent = `${count}/16`;
-        document.getElementById('home-mastery-chip').textContent = `${count}/16 Dikuasai`;
+        let total = 0;
+        const rawV3 = localStorage.getItem('dota2_mastery_roles_v3');
+        if (rawV3) {
+          const parsed = JSON.parse(rawV3);
+          ['pos1', 'pos2', 'pos3', 'pos4', 'pos5'].forEach(rk => {
+            if (parsed && parsed[rk]) {
+              total += Object.values(parsed[rk]).filter(Boolean).length;
+            }
+          });
+        } else {
+          const saved = JSON.parse(localStorage.getItem('dota2_mastery_v2') || '{}');
+          total = Object.values(saved).filter(Boolean).length;
+        }
+        document.getElementById('home-progress-count').textContent = `${total}/80`;
+        document.getElementById('home-mastery-chip').textContent = `${total}/80 Dikuasai`;
       } catch (e) {}
     });
   </script>

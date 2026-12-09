@@ -623,68 +623,175 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 4: MIKRO DAN MAKRO MASTERY TRACKER                    -->
+    <!-- TAB 4: MIKRO DAN MAKRO MASTERY TRACKER (PER ROLE)         -->
     <!-- ========================================================= -->
     <section id="section-mastery" class="tab-panel" role="tabpanel" aria-labelledby="tab-mastery" hidden>
 
       <div class="section-head">
         <div class="section-head-copy">
-          <h2>Checklist Penguasaan Mikro dan Makro (Termudah ke Tersulit)</h2>
-          <p class="section-desc">Mikro dapat terlatih secara alami seiring jam terbang memainkan satu hero, sedangkan Makro perlu dipelajari secara sadar dan diaudit lewat replay agar performa dan winrate konsisten.</p>
+          <h2>Pilih Role untuk Mekanik Mikro dan Makro</h2>
+          <p class="section-desc">Mikro dan Makro setiap peran di Dota 2 berbeda jauh antara Carry, Mid, Offlane, hingga Support. Pilih role utama yang ingin kamu pelajari terlebih dahulu (Pos 1 sampai Pos 5).</p>
         </div>
-        <div class="btn-row">
-          <button type="button" id="mech-filter-all" class="btn btn--accent-active" aria-pressed="true" onclick="setMechanicFilter('all')">Semua (16)</button>
-          <button type="button" id="mech-filter-mikro" class="btn" aria-pressed="false" onclick="setMechanicFilter('mikro')">Mikro (8)</button>
-          <button type="button" id="mech-filter-makro" class="btn" aria-pressed="false" onclick="setMechanicFilter('makro')">Makro (8)</button>
-          <button type="button" id="btn-reset-checklist" class="btn btn--bad" onclick="handleResetMasteryClick()">Reset Progres</button>
+        <span id="mastery-overall-chip" class="chip chip--cool measured">Total 5 Role: 0/80</span>
+      </div>
+
+      <!-- 5-Role Selector Grid -->
+      <div class="panels role-picker-grid" role="group" aria-label="Pilih role Pos 1 sampai Pos 5">
+        <div id="mastery-cell-pos1" class="role-pick-cell">
+          <button type="button" id="mastery-role-pos1" class="role-pick-btn" aria-pressed="false" onclick="selectMasteryRole('pos1')">
+            <span class="role-pick-top">
+              <span class="chip chip--accent">Pos 1</span>
+              <span id="role-prog-pos1" class="panel-meta measured">0/16</span>
+            </span>
+            <span class="role-pick-name">Hard Carry</span>
+          </button>
+          <p class="role-pick-sub">Safe Lane: farming, Dead Lane, dan teamfight carry.</p>
+        </div>
+        <div id="mastery-cell-pos2" class="role-pick-cell">
+          <button type="button" id="mastery-role-pos2" class="role-pick-btn" aria-pressed="false" onclick="selectMasteryRole('pos2')">
+            <span class="role-pick-top">
+              <span class="chip chip--cool">Pos 2</span>
+              <span id="role-prog-pos2" class="panel-meta measured">0/16</span>
+            </span>
+            <span class="role-pick-name">Mid Laner</span>
+          </button>
+          <p class="role-pick-sub">Mid Lane: kontrol Rune, tempo rotasi, dan scaling.</p>
+        </div>
+        <div id="mastery-cell-pos3" class="role-pick-cell">
+          <button type="button" id="mastery-role-pos3" class="role-pick-btn" aria-pressed="false" onclick="selectMasteryRole('pos3')">
+            <span class="role-pick-top">
+              <span class="chip chip--warn">Pos 3</span>
+              <span id="role-prog-pos3" class="panel-meta measured">0/16</span>
+            </span>
+            <span class="role-pick-name">Offlaner</span>
+          </button>
+          <p class="role-pick-sub">Offlane: tekan Carry lawan, area control, dan inisiasi.</p>
+        </div>
+        <div id="mastery-cell-pos4" class="role-pick-cell">
+          <button type="button" id="mastery-role-pos4" class="role-pick-btn" aria-pressed="false" onclick="selectMasteryRole('pos4')">
+            <span class="role-pick-top">
+              <span class="chip">Pos 4</span>
+              <span id="role-prog-pos4" class="panel-meta measured">0/16</span>
+            </span>
+            <span class="role-pick-name">Soft Support</span>
+          </button>
+          <p class="role-pick-sub">Offlane Support: blokir camp, Rune 06:00, curi Shrine, Smoke.</p>
+        </div>
+        <div id="mastery-cell-pos5" class="role-pick-cell">
+          <button type="button" id="mastery-role-pos5" class="role-pick-btn" aria-pressed="false" onclick="selectMasteryRole('pos5')">
+            <span class="role-pick-top">
+              <span class="chip chip--ok">Pos 5</span>
+              <span id="role-prog-pos5" class="panel-meta measured">0/16</span>
+            </span>
+            <span class="role-pick-name">Hard Support</span>
+          </button>
+          <p class="role-pick-sub">Safe Lane Support: trading, half-pull, Lotus, dan save.</p>
         </div>
       </div>
 
-      <!-- Core Insight & Progress Meters -->
-      <div class="panels panels--3col">
+      <!-- Prompt State Before Choosing Role -->
+      <div id="mastery-prompt-panel" class="panels">
         <div class="panel">
           <div class="panel-header">
-            <span class="panel-meta">Total Penguasaan</span>
-            <span id="prog-total-text" class="measured" style="color: var(--color-accent);">0/16 (0%)</span>
+            <h3 class="panel-title">Mulai dari Role yang Sedang Kamu Mainkan</h3>
+            <span class="chip">80 Layer Kurikulum Lengkap</span>
           </div>
-          <div class="meter-track">
-            <div id="prog-total-bar" class="meter-fill meter-fill--accent"></div>
+          <p class="well-body">Setiap role di atas memiliki <strong>8 layer Mikro</strong> dan <strong>8 layer Makro</strong> yang disusun berurutan dari paling dasar hingga lanjutan sesuai referensi PainDota, BalloonDota, dan Eixn. Pilih salah satu kartu role di atas, atau buka cepat lewat tombol di bawah.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary" onclick="selectMasteryRole('pos5')">Mulai dari Pos 5 (Hard Support)</button>
+            <button type="button" class="btn" onclick="selectMasteryRole('pos4')">Mulai dari Pos 4 (Soft Support)</button>
+            <button type="button" class="btn" onclick="selectMasteryRole('pos1')">Mulai dari Pos 1 (Hard Carry)</button>
           </div>
-          <p class="panel-meta">Progres tersimpan otomatis di browser ini.</p>
-        </div>
-
-        <div class="panel">
-          <div class="panel-header">
-            <span class="panel-meta">Layer Mikro (Mekanik Jari dan Hero)</span>
-            <span id="prog-mikro-text" class="measured" style="color: var(--color-cool);">0/8 (0%)</span>
+          <div class="well well--cool">
+            <span class="well-title">Referensi Video Fundamental dan Mindset (Semua Role)</span>
+            <p class="well-body">Tiga video pengantar dari PainDota yang berlaku untuk semua posisi sebelum mendalami mekanik tiap role.</p>
           </div>
-          <div class="meter-track">
-            <div id="prog-mikro-bar" class="meter-fill meter-fill--cool"></div>
+          <div id="general-videos-prompt" class="video-list">
+            <!-- Populated by JS -->
           </div>
-          <p class="panel-meta">Eksekusi lane, aggro, combo, dan teamfight.</p>
-        </div>
-
-        <div class="panel">
-          <div class="panel-header">
-            <span class="panel-meta">Layer Makro (Game Sense dan Peta)</span>
-            <span id="prog-makro-text" class="measured" style="color: var(--color-ok);">0/8 (0%)</span>
-          </div>
-          <div class="meter-track">
-            <div id="prog-makro-bar" class="meter-fill meter-fill--ok"></div>
-          </div>
-          <p class="panel-meta">Minimap, tempo, dead lane, dan objektif.</p>
         </div>
       </div>
 
-      <!-- Interactive Mastery Checklist Columns -->
-      <div id="mechanics-cards-grid" class="panels panels--equal-2">
-        <!-- Populated by JS -->
+      <!-- Active Role Mastery Workspace -->
+      <div id="mastery-workspace" class="app-stack" hidden>
+        <div class="section-head">
+          <div class="section-head-copy">
+            <h3 id="active-role-title" style="font-size: var(--text-xl);">Pos 1: Hard Carry</h3>
+            <p id="active-role-summary" class="section-desc"></p>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="mech-filter-all" class="btn btn--accent-active" aria-pressed="true" onclick="setMechanicFilter('all')">Semua (16)</button>
+            <button type="button" id="mech-filter-mikro" class="btn" aria-pressed="false" onclick="setMechanicFilter('mikro')">Mikro (8)</button>
+            <button type="button" id="mech-filter-makro" class="btn" aria-pressed="false" onclick="setMechanicFilter('makro')">Makro (8)</button>
+            <button type="button" id="btn-reset-checklist" class="btn btn--bad" onclick="handleResetMasteryClick()">Reset Role Ini</button>
+          </div>
+        </div>
+
+        <!-- Role Progress Meters -->
+        <div class="panels panels--3col">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-meta">Penguasaan Role Ini</span>
+              <span id="prog-total-text" class="measured" style="color: var(--color-accent);">0/16 (0%)</span>
+            </div>
+            <div class="meter-track">
+              <div id="prog-total-bar" class="meter-fill meter-fill--accent"></div>
+            </div>
+            <p class="panel-meta">Progres tersimpan otomatis per role di browser.</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-meta">Layer Mikro Role Ini</span>
+              <span id="prog-mikro-text" class="measured" style="color: var(--color-cool);">0/8 (0%)</span>
+            </div>
+            <div class="meter-track">
+              <div id="prog-mikro-bar" class="meter-fill meter-fill--cool"></div>
+            </div>
+            <p class="panel-meta">Mekanik jari, trading lane, dan eksekusi teknis.</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-meta">Layer Makro Role Ini</span>
+              <span id="prog-makro-text" class="measured" style="color: var(--color-ok);">0/8 (0%)</span>
+            </div>
+            <div class="meter-track">
+              <div id="prog-makro-bar" class="meter-fill meter-fill--ok"></div>
+            </div>
+            <p class="panel-meta">Rotasi, vision, tempo, dan keputusan peta.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Checklist Columns -->
+        <div id="mechanics-cards-grid" class="panels panels--equal-2">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Role & General Coaching Video References -->
+        <div class="panels panels--2col">
+          <div class="panel">
+            <div class="panel-header">
+              <h3 class="panel-title">Referensi Video Khusus Role Ini</h3>
+              <span id="role-video-chip" class="chip chip--accent">YouTube Coach</span>
+            </div>
+            <div id="role-videos-list" class="video-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3 class="panel-title">Video Fundamental dan Mindset (Umum)</h3>
+              <span class="chip chip--cool">Semua Role</span>
+            </div>
+            <div id="general-videos-list" class="video-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="well well--cool">
-        <span class="well-title">Catatan Penyesuaian Klasifikasi</span>
-        <p class="well-body">Pada versi terbaru ini, <strong>Power Spike dan Tempo</strong> dipindahkan dari kategori Mikro ke Makro karena menentukan keputusan kapan tim harus memaksa fight atau menghindari perang (game sense). Poin penting seperti <strong>Item dan Cooldown Checking</strong>, <strong>Smoke of Deceit</strong>, serta <strong>Buyback Management</strong> juga masuk ke daftar layer utama lengkap dengan panduan latihan praktisnya.</p>
-      </div>
     </section>
   </main>
 
@@ -706,6 +813,16 @@
     // =========================================================================
     const TAB_KEYS = ['peta', 'timer', 'playbook', 'mastery'];
 
+    function syncHash(tabName) {
+      let nextHash = `#tab=${tabName}`;
+      if (tabName === 'mastery' && selectedMasteryRole) {
+        nextHash = `#tab=mastery&role=${selectedMasteryRole}`;
+      }
+      if (window.location.hash !== nextHash) {
+        history.replaceState(null, '', nextHash);
+      }
+    }
+
     function switchTab(tabName) {
       if (!TAB_KEYS.includes(tabName)) tabName = 'peta';
       TAB_KEYS.forEach(key => {
@@ -715,14 +832,16 @@
         panel.hidden = !isActive;
         btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
       });
-      if (window.location.hash !== `#tab=${tabName}`) {
-        history.replaceState(null, '', `#tab=${tabName}`);
-      }
+      syncHash(tabName);
     }
 
-    function readInitialTab() {
-      const match = window.location.hash.match(/tab=([a-z]+)/);
-      return match && TAB_KEYS.includes(match[1]) ? match[1] : 'peta';
+    function readInitialState() {
+      const tabMatch = window.location.hash.match(/tab=([a-z]+)/);
+      const roleMatch = window.location.hash.match(/role=(pos[1-5])/);
+      return {
+        tab: tabMatch && TAB_KEYS.includes(tabMatch[1]) ? tabMatch[1] : 'peta',
+        role: roleMatch ? roleMatch[1] : null
+      };
     }
 
     // =========================================================================
@@ -1156,6 +1275,9 @@
             <span><strong>Eksekusi High-MMR:</strong> ${r.goodHabit}</span>
           </div>
         </div>
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="openMasteryForRole('pos${pos}')">Buka Checklist Mikro dan Makro Pos ${pos}</button>
+        </div>
       `;
     }
 
@@ -1499,167 +1621,953 @@
     }
 
     // =========================================================================
-    // 6. MIKRO & MAKRO MASTERY CHECKLIST (TAB 4)
+    // 6. ROLE-BASED MIKRO & MAKRO MASTERY CHECKLIST (TAB 4)
     // =========================================================================
-    const mechanicsData = [
-      // MIKRO (8 Layers - Easiest to Hardest)
+    const generalVideos = [
       {
-        id: 'mikro-1',
-        type: 'mikro',
-        layer: 1,
-        level: 'Dasar',
-        title: 'Last Hitting dan Denying (Prioritas Creep)',
-        desc: 'Ketepatan timing memukul creep untuk gold serta mencegah XP musuh, dengan prioritas utama Ranged dan Flagbearer creep.',
-        drill: 'Buka Last Hit Trainer di tab Learn Dota 2 selama 5 menit sebelum ranked. Target minimal 3.000 poin atau 50+ LH di menit 10.'
+        title: 'How to Lane like Pros: Carry, Mid, dan Offlane (Prioritization System)',
+        coach: 'PainDota',
+        focus: 'Fundamental Laning',
+        url: 'https://www.youtube.com/watch?v=CT_WayfJxdo&t=30s'
       },
       {
-        id: 'mikro-2',
-        type: 'mikro',
-        layer: 2,
-        level: 'Dasar',
-        title: 'Creep Aggro dan Tower Aggro Reset',
-        desc: 'Klik kanan hero musuh dalam radius 500 unit untuk menarik creep ke arahmu, serta A-click creep sekutu untuk melepas target tower.',
-        drill: 'Biasakan melakukan Creep Aggro tiap 10 detik di lane untuk mengamankan creep melee tanpa harus maju ke area bahaya.'
+        title: '10K Coach Explains How to 1v9 in 2k (Full Guide)',
+        coach: 'PainDota',
+        focus: 'Kenaikan Rank',
+        url: 'https://www.youtube.com/watch?v=7fzpCtj-9hc'
       },
       {
-        id: 'mikro-3',
-        type: 'mikro',
-        layer: 3,
-        level: 'Dasar',
-        title: 'Skill Execution dan Item Combo',
-        desc: 'Kecepatan dan akurasi menekan urutan skill serta item aktif (misal: Blink Dagger ke Hex lalu stun berantai tanpa jeda).',
-        drill: 'Gunakan Mode Demo Hero selama 3 menit untuk mengulang urutan combo item dan skill hero andalanmu dengan Quickcast jika nyaman.'
-      },
-      {
-        id: 'mikro-4',
-        type: 'mikro',
-        layer: 4,
-        level: 'Menengah',
-        title: 'Item dan Cooldown Checking',
-        desc: 'Membiasakan diri mengklik hero musuh setiap terlihat di peta untuk mengecek isi tas mereka (Blink, BKB, Sentry/Observer, atau Stick charges).',
-        drill: 'Setiap kali musuh muncul di minimap saat lane tenang, klik potret atau hero mereka sebelum memutuskan melakukan inisiasi.'
-      },
-      {
-        id: 'mikro-5',
-        type: 'mikro',
-        layer: 5,
-        level: 'Menengah',
-        title: 'Animation Canceling dan Turn Rate',
-        desc: 'Membatalkan animasi backswing setelah serangan atau skill keluar agar bisa bergerak mengejar atau mundur lebih cepat (orb-walking).',
-        drill: 'Latih pola Attack lalu Move (klik kanan musuh lalu klik tanah searah gerak musuh) agar tidak berhenti terlalu lama setelah memukul.'
-      },
-      {
-        id: 'mikro-6',
-        type: 'mikro',
-        layer: 6,
-        level: 'Lanjutan',
-        title: 'Dodging dan Positioning Teamfight',
-        desc: 'Menghindari proyektil stun dengan Manta Style, Eul’s Scepter, atau Blink, serta menjaga jarak aman sesuai peran di teamfight.',
-        drill: 'Jika bermain hero range atau support, tunggu inisiator musuh muncul di medan perang sebelum melangkah maju mengeluarkan semua skill.'
-      },
-      {
-        id: 'mikro-7',
-        type: 'mikro',
-        layer: 7,
-        level: 'Lanjutan',
-        title: 'Tread Switching dan Resource Drop',
-        desc: 'Mengubah Power Treads ke Intelligence sebelum casting skill atau memakai Bottle, lalu mengembalikannya ke Strength/Agility.',
-        drill: 'Mulai dengan membiasakan Tread Switch saat farming camp jungle memakai skill spam (seperti Anti-Mage Blink atau Luna Lucent Beam).'
-      },
-      {
-        id: 'mikro-8',
-        type: 'mikro',
-        layer: 8,
-        level: 'Tersulit',
-        title: 'Multi-Unit Micro-management',
-        desc: 'Mengendalikan lebih dari satu unit secara paralel dengan control group dan Tab (ilusi Naga Siren, summon Chen/Enchantress, atau Meepo).',
-        drill: 'Atur tombol khusus di Settings untuk Select Hero, Select All Other Units, dan minimal 2 Control Groups sebelum memainkan hero summon.'
-      },
-
-      // MAKRO (8 Layers - Easiest to Hardest)
-      {
-        id: 'makro-1',
-        type: 'makro',
-        layer: 1,
-        level: 'Dasar',
-        title: 'Map Awareness dan Kebiasaan Minimap',
-        desc: 'Membaca pergerakan musuh di minimap setiap 3 sampai 5 detik dan menyadari saat hero lawan hilang dari lane.',
-        drill: 'Pasang pengingat mental: setiap selesai mengambil 2 last hit, lirik minimap sekilas untuk menghitung berapa hero musuh yang terlihat.'
-      },
-      {
-        id: 'makro-2',
-        type: 'makro',
-        layer: 2,
-        level: 'Dasar',
-        title: 'Lane Equilibrium dan Wave Control',
-        desc: 'Menahan titik pertemuan creep tetap aman di dekat tower sendiri lewat deny, half-pull (:15/:45), dan manajemen wave.',
-        drill: 'Hindari memukul creep dengan HP di atas batas last hit saat ingin membekukan lane; bantu Support menjaga camp pull tetap terbuka.'
-      },
-      {
-        id: 'makro-3',
-        type: 'makro',
-        layer: 3,
-        level: 'Menengah',
-        title: 'Objective Gaming dan Disiplin Timer',
-        desc: 'Menentukan prioritas kontes Rune (02:00, 04:00, 06:00), Lotus (03:00), Shrine of Wisdom (07:00), Catapult (05:00), Tormentor, dan Roshan.',
-        drill: 'Lirik jam permainan di detik :40 setiap menit untuk memutuskan: bersiap stack (:53), dorong wave untuk Rune, atau rotasi ke Lotus.'
-      },
-      {
-        id: 'makro-4',
-        type: 'makro',
-        layer: 4,
-        level: 'Menengah',
-        title: 'Farming Patterns dan Eliminasi Dead Time',
-        desc: 'Menerapkan pola Wave ke Camp secara berputar dan mengutamakan creepwave lane dibanding camp jungle lemah (konsep PainDota).',
-        drill: 'Saat menonton replay, hitung berapa kali kamu berjalan lebih dari 5 detik tanpa rencana yang jelas. Siapkan rencana 30 detik ke depan.'
-      },
-      {
-        id: 'makro-5',
-        type: 'makro',
-        layer: 5,
-        level: 'Menengah',
-        title: 'Power Spikes, Tempo, dan Fight vs Farm',
-        desc: 'Memahami kapan tim harus memaksa teamfight (BKB/Blink/Level 6 selesai) dan kapan wajib menghindar sambil menyelesaikan item krusial.',
-        drill: 'Sebelum melakukan TP ke perang jauh, cek item dan ultimate rekan serta lawan; jangan datang ke fight yang jelas kalah angka.'
-      },
-      {
-        id: 'makro-6',
-        type: 'makro',
-        layer: 6,
-        level: 'Lanjutan',
-        title: 'Dead Lane dan Split Pushing (Area Control)',
-        desc: 'Meninggalkan Dead Lane setelah menit 10 sampai 15, mengamankan sisi berlawanan, dan mendorong wave untuk memaksa musuh terpecah (konsep BalloonDota).',
-        drill: 'Dorong wave hingga melintasi sungai lalu segera menghilang dari vision musuh ke arah jungle aman atau gunakan Twin Gate.'
-      },
-      {
-        id: 'makro-7',
-        type: 'makro',
-        layer: 7,
-        level: 'Lanjutan',
-        title: 'Vision Control, Smoke of Deceit, dan Rotasi',
-        desc: 'Menempatkan Observer Ward 45 sampai 60 detik sebelum mengambil objektif, serta memakai Smoke of Deceit menembus ward musuh.',
-        drill: 'Dorong 2 lane terlebih dahulu sebelum mengaktifkan Smoke agar musuh tidak langsung melihat ketiadaan kalian dan terpaksa membersihkan wave.'
-      },
-      {
-        id: 'makro-8',
-        type: 'makro',
-        layer: 8,
-        level: 'Tersulit',
-        title: 'Drafting, Item Reaktif, dan Buyback',
-        desc: 'Memilih hero yang melengkapi komposisi tim, membeli item reaktif (BKB, Vessel, Force, Lotus), dan disiplin menyimpan gold Buyback di late game.',
-        drill: 'Mulai menit 35+, cek status Buyback sebelum keluar dari base. Jangan beli komponen kecil jika itu membuatmu kehilangan cadangan Buyback.'
+        title: 'The Secret Behind Losing Streaks in Dota',
+        coach: 'PainDota',
+        focus: 'Mindset dan Anti-Tilt',
+        url: 'https://www.youtube.com/watch?v=ydq1g7HfXvI'
       }
     ];
 
+    const roleMechanicsData = {
+      pos1: {
+        shortLabel: 'Pos 1',
+        title: 'Pos 1: Hard Carry (Safe Lane)',
+        summary: 'Fokus utama Carry adalah memaksimalkan efisiensi gold di awal game, meninggalkan Dead Lane pada waktunya, lalu mengonversi item spike menjadi kemenangan teamfight dan bangunan.',
+        videos: [
+          {
+            title: 'How to NOT Suck as Carry: 4 Lifechanging Tips',
+            coach: 'PainDota',
+            focus: 'Benchmark Net Worth dan Disiplin',
+            url: 'https://www.youtube.com/watch?v=JVjXQ5bxajY'
+          },
+          {
+            title: 'Why Most Carries Fail (And How to SUCCEED)',
+            coach: 'PainDota',
+            focus: 'Farming Pattern dan Pathing',
+            url: 'https://www.youtube.com/watch?v=viTEjgflfAg'
+          },
+          {
+            title: 'The Only 7.42a Sven Guide You’ll Need',
+            coach: 'PainDota',
+            focus: 'Eksekusi Carry dan Itemisasi Patch',
+            url: 'https://www.youtube.com/watch?v=MCwKM-Lu3l4'
+          }
+        ],
+        items: [
+          {
+            id: 'pos1-mikro-1',
+            type: 'mikro',
+            layer: 1,
+            level: 'Dasar',
+            title: 'Last Hitting dan Prioritization System',
+            desc: 'Utamakan Ranged dan Flagbearer creep (pakai skill bila perlu), lalu Last Hit melee aman, Deny, dan baru harass ketika tidak ada creep sekarat.',
+            drill: 'Latihan 5 menit di Last Hit Trainer sebelum ranked dengan target minimal 3.000 poin atau 50+ LH di menit 10.'
+          },
+          {
+            id: 'pos1-mikro-2',
+            type: 'mikro',
+            layer: 2,
+            level: 'Dasar',
+            title: 'Creep Aggro dan Defensive Equilibrium',
+            desc: 'Klik kanan hero musuh dalam radius 500 unit untuk menarik creep melee lawan mundur mendekati tower sendiri agar aman dari Offlaner.',
+            drill: 'Lakukan Creep Aggro setiap 10 detik saat lane seimbang agar kamu tidak perlu berdiri terlalu maju ke jarak skill musuh.'
+          },
+          {
+            id: 'pos1-mikro-3',
+            type: 'mikro',
+            layer: 3,
+            level: 'Dasar',
+            title: 'Efisiensi Spell dan Cleave Farming',
+            desc: 'Atur posisi berdiri saat membersihkan camp jungle agar spell area atau Cleave mengenai seluruh neutral creep secara bersamaan.',
+            drill: 'Di menit 7 sampai 14, pukul creep besar sembari menarik camp keluar sedikit ke arah tujuan jalanmu berikutnya.'
+          },
+          {
+            id: 'pos1-mikro-4',
+            type: 'mikro',
+            layer: 4,
+            level: 'Menengah',
+            title: 'Item, Cooldown, dan Kill-Threat Checking',
+            desc: 'Klik hero musuh di peta untuk mengecek Blink Dagger, BKB, Spirit Vessel, atau Wand charges sebelum berani masuk perang atau farm maju.',
+            drill: 'Setiap kali hero inisiator musuh muncul di minimap, klik hero tersebut untuk mencatat item terbarunya.'
+          },
+          {
+            id: 'pos1-mikro-5',
+            type: 'mikro',
+            layer: 5,
+            level: 'Menengah',
+            title: 'Animation Canceling dan Attack-Move',
+            desc: 'Batalkan backswing serangan dengan perintah gerak (orb-walking) agar tetap menempel ke target saat mengejar atau mundur lebih cepat.',
+            drill: 'Gunakan pola Attack lalu Move di Mode Demo Hero selama 3 menit pada target bergerak.'
+          },
+          {
+            id: 'pos1-mikro-6',
+            type: 'mikro',
+            layer: 6,
+            level: 'Lanjutan',
+            title: 'Tread Switching dan Resource Efficiency',
+            desc: 'Ubah Power Treads ke Intelligence sebelum casting spell farming, lalu kembalikan ke Agility atau Strength saat memukul atau menerima damage.',
+            drill: 'Biasakan Tread Switch setiap kali memakai skill mobilitas atau nuke saat memutar camp jungle.'
+          },
+          {
+            id: 'pos1-mikro-7',
+            type: 'mikro',
+            layer: 7,
+            level: 'Lanjutan',
+            title: 'Defensive Spell Dodging (Manta, BKB, Satanic)',
+            desc: 'Gunakan Manta Style untuk menepis silence/root atau menghindari proyektil stun, dan tekan BKB tepat sebelum chain-stun musuh masuk.',
+            drill: 'Masuk teamfight satu langkah setelah inisiator musuh keluar, lalu simpan Manta khusus untuk dispel ancaman utama.'
+          },
+          {
+            id: 'pos1-mikro-8',
+            type: 'mikro',
+            layer: 8,
+            level: 'Tersulit',
+            title: 'Target Prioritization dan Illusion Micro',
+            desc: 'Kirim ilusi Manta/skill untuk mendorong Dead Lane berbahaya atau mengambil vision sambil menjaga hero asli tetap aman di Triangle.',
+            drill: 'Bind tombol Select All Other Units untuk mengirim ilusi membersihkan wave lane saat hero asli farm Ancient camp.'
+          },
+          {
+            id: 'pos1-makro-1',
+            type: 'makro',
+            layer: 1,
+            level: 'Dasar',
+            title: 'Map Awareness dan Threat Counting',
+            desc: 'Hitung berapa hero musuh yang terlihat di minimap. Jika 3 atau lebih hilang termasuk inisiator utama, segera mundur ke fog.',
+            drill: 'Setiap selesai membersihkan 1 wave creep, cek minimap selama 1 detik sebelum memutuskan bergerak maju atau mundur.'
+          },
+          {
+            id: 'pos1-makro-2',
+            type: 'makro',
+            layer: 2,
+            level: 'Dasar',
+            title: 'Lane Sustainability dan Timing Meninggalkan Lane',
+            desc: 'Kenali kapan Safe Lane tidak lagi aman untuk ditinggali (biasanya saat Offlaner level 6 atau Tower Tier-1 terancam hancur).',
+            drill: 'Jika kamu mati dua kali di lane yang sama sebelum menit 10, segera pindah ke jungle atau Twin Gate ke Offlane.'
+          },
+          {
+            id: 'pos1-makro-3',
+            type: 'makro',
+            layer: 3,
+            level: 'Menengah',
+            title: 'Ritme Wave-to-Camp (Anti Dead Time)',
+            desc: 'Utamakan creepwave lane daripada camp jungle kecil. Bersihkan wave, putar ke 1 sampai 2 camp terdekat atau Triangle, lalu kembali ke wave berikutnya.',
+            drill: 'Kejar benchmark PainDota: 50+ LH di menit 10 dan 180 sampai 250+ LH di menit 20 dengan menekan waktu jalan kosong.'
+          },
+          {
+            id: 'pos1-makro-4',
+            type: 'makro',
+            layer: 4,
+            level: 'Menengah',
+            title: 'Dead Lane Avoidance dan Safe Zone Relocation',
+            desc: 'Tinggalkan Safe Lane timmu setelah menit 10 sampai 15 dan pindah farm ke Ancient Triangle serta sisi Offlane bersama Support.',
+            drill: 'Gunakan Twin Gate atau Teleport ke Offlane ketika Offlaner timmu mulai berpindah mencari perang di peta.'
+          },
+          {
+            id: 'pos1-makro-5',
+            type: 'makro',
+            layer: 5,
+            level: 'Menengah',
+            title: 'Disiplin Fighting vs Farming (Item Timings)',
+            desc: 'Hindari TP ke teamfight yang meragukan saat item kunci (Battle Fury, Manta, atau BKB) tinggal kurang dari 600 gold.',
+            drill: 'Sebelum menekan TP ke sisi lain peta, pastikan ada target tower/Roshan yang bisa diambil dan item spike-mu sudah jadi.'
+          },
+          {
+            id: 'pos1-makro-6',
+            type: 'makro',
+            layer: 6,
+            level: 'Lanjutan',
+            title: 'Reactive Carry Itemization',
+            desc: 'Sesuaikan item setelah core build: BKB untuk kontrol crowd, Nullifier untuk Glimmer/Ghost/Eul’s, Silver Edge untuk pasif hero keras, Linken untuk single-target.',
+            drill: 'Saat menit 15, lihat daftar hero lawan dan tentukan dari sekarang 2 item reaktif yang wajib kamu beli di late game.'
+          },
+          {
+            id: 'pos1-makro-7',
+            type: 'makro',
+            layer: 7,
+            level: 'Lanjutan',
+            title: 'Aegis Timing dan Disiplin High Ground',
+            desc: 'Jangan memaksa naik High Ground musuh tanpa Aegis of the Immortal, pick-off penting, dan dorongan wave di minimal 2 lane.',
+            drill: 'Ajak tim mengambil Roshan terlebih dahulu setelah unggul Tower Tier-2 sebelum menyentuh Tower Tier-3 musuh.'
+          },
+          {
+            id: 'pos1-makro-8',
+            type: 'makro',
+            layer: 8,
+            level: 'Tersulit',
+            title: 'Map Starvation dan Late-Game Buyback',
+            desc: 'Kunci musuh di dalam base untuk menguasai seluruh camp peta serta selalu sisakan gold Buyback mulai menit 35 ke atas.',
+            drill: 'Cek angka gold Buyback di HUD setiap kali ingin membeli komponen item keenam atau Moon Shard.'
+          }
+        ]
+      },
+      pos2: {
+        shortLabel: 'Pos 2',
+        title: 'Pos 2: Mid Laner (Mid Lane)',
+        summary: 'Mid Laner mengatur tempo permainan dari awal. Kemenangan di Mid berasal dari kontrol wave, Bottle sustain lewat Water dan Power Rune, serta rotasi cepat pada spike Level 6.',
+        videos: [
+          {
+            title: 'How To Play Mid & Get Immortal Fast! (NO BS)',
+            coach: 'BalloonDota',
+            focus: 'Makro Mid dan Efisiensi Scaling',
+            url: 'https://www.youtube.com/watch?v=u97jEwxTko8'
+          },
+          {
+            title: 'How to Play Mid & Climb to Immortal: Advanced Guide',
+            coach: 'PainDota',
+            focus: 'Kontrol Rune, Siege, dan Post-Laning',
+            url: 'https://www.youtube.com/watch?v=5JFEKcEMh5c'
+          }
+        ],
+        items: [
+          {
+            id: 'pos2-mikro-1',
+            type: 'mikro',
+            layer: 1,
+            level: 'Dasar',
+            title: 'Block Creep 00:00 dan High-Ground Miss Advantage',
+            desc: 'Blokir creepwave pertama agar berhenti di sisi tanjakan tower sendiri, memaksa Mid lawan memukul dari low-ground dengan peluang miss 25%.',
+            drill: 'Latih body-block Mid di custom lobby hingga ranged creep musuh tertahan tepat di tepi anak tangga sungai.'
+          },
+          {
+            id: 'pos2-mikro-2',
+            type: 'mikro',
+            layer: 2,
+            level: 'Dasar',
+            title: 'Double-Wave Securing dan Creep Aggro 1v1',
+            desc: 'Gunakan Creep Aggro untuk menarik creep melee musuh ke dekat tower dan amankan Ranged creep memakai skill nuking tanpa memberi deny gratis.',
+            drill: 'Pastikan Ranged creep wave pertama dan kedua tidak ter-deny oleh lawan di setiap game Mid.'
+          },
+          {
+            id: 'pos2-mikro-3',
+            type: 'mikro',
+            layer: 3,
+            level: 'Dasar',
+            title: 'Bottle Micro, Water Rune, dan Fountain Refill',
+            desc: 'Maksimalkan tiap charge Bottle (termasuk meminumnya saat menerima TP refill dari Support yang baru respawn) untuk menjaga HP dan Mana tetap tinggi.',
+            drill: 'Minta Support yang baru mati agar berdiri dekatmu sejenak saat TP ke Mid untuk mengisi ulang Bottle gratis.'
+          },
+          {
+            id: 'pos2-mikro-4',
+            type: 'mikro',
+            layer: 4,
+            level: 'Menengah',
+            title: 'Trading Around Cooldowns dan Wave Advantage',
+            desc: 'Ajak duel atau pukul Mid lawan tepat setelah mereka menghabiskan skill nuking untuk last hit, dan saat jumlah creep kita lebih banyak.',
+            drill: 'Jangan paksa trade hit saat gelombang creep musuh masih utuh di sekitarmu karena damage creep awal sangat besar.'
+          },
+          {
+            id: 'pos2-mikro-5',
+            type: 'mikro',
+            layer: 5,
+            level: 'Menengah',
+            title: 'Rune Timing Shove di Detik :45',
+            desc: 'Dorong wave Mid secepat mungkin pada detik :45 sebelum menit genap (01:45, 03:45, 05:45) agar musuh rugi XP jika berani mengkontes Rune.',
+            drill: 'Lirik jam di detik :40 lalu langsung habiskan wave Mid dengan skill sebelum bergerak turun ke sungai.'
+          },
+          {
+            id: 'pos2-mikro-6',
+            type: 'mikro',
+            layer: 6,
+            level: 'Lanjutan',
+            title: 'Fast Combo Execution dan Solo Kill Threshold',
+            desc: 'Hitung total burst damage skill plus item (misal Witch Blade, Orchid, Blink) untuk mengeksekusi solo kill sebelum lawan sempat minum Wand.',
+            drill: 'Cek isi inventory dan Magic Stick lawan dulu sebelum all-in di bawah tower Mid musuh.'
+          },
+          {
+            id: 'pos2-mikro-7',
+            type: 'mikro',
+            layer: 7,
+            level: 'Lanjutan',
+            title: 'Spell Dodging dan Skirmish Positioning',
+            desc: 'Gunakan Blink, Eul’s Scepter, atau skill mobilitas untuk masuk-keluar teamfight menunggu cooldown skill kedua tanpa mati terlalu cepat.',
+            drill: 'Setelah mengeluarkan rotasi skill pertama, mundur ke tepi jangkauan musuh hingga cooldown kembali siap.'
+          },
+          {
+            id: 'pos2-mikro-8',
+            type: 'mikro',
+            layer: 8,
+            level: 'Tersulit',
+            title: 'Multi-Unit dan Illusion Rune Micro',
+            desc: 'Kontrol ilusi dari Power Rune atau Manta untuk melakukan stack camp hutan, mengecek posisi Support musuh, atau mendorong lane kosong.',
+            drill: 'Setiap kali mendapat Illusion Rune di sungai, kirim 1 ilusi untuk menumpuk camp di detik :53 dan 1 ilusi untuk scouting.'
+          },
+          {
+            id: 'pos2-makro-1',
+            type: 'makro',
+            layer: 1,
+            level: 'Dasar',
+            title: 'Kontrol Water Rune (02:00, 04:00) dan Power Rune (06:00+)',
+            desc: 'Pastikan selalu mengamankan minimal 1 Water Rune di early game dan komunikasikan sisi Power Rune 06:00 kepada Support timmu.',
+            drill: 'Berikan ping di salah satu spot sungai pada menit 05:45 agar Support tahu sisi mana yang perlu dikawal.'
+          },
+          {
+            id: 'pos2-makro-2',
+            type: 'makro',
+            layer: 2,
+            level: 'Dasar',
+            title: 'Mid-to-Camp Farming Loop dan Self-Stacking',
+            desc: 'Bersihkan wave Mid dengan cepat menggunakan nuke lalu langsung mundur membersihkan camp dekat Mid (atau stack di detik :53) sebelum kembali ke lane.',
+            drill: 'Hindari berdiri diam di antara dua wave Mid; manfaatkan jeda 20 detik untuk memukul atau menumpuk camp terdekat.'
+          },
+          {
+            id: 'pos2-makro-3',
+            type: 'makro',
+            layer: 3,
+            level: 'Menengah',
+            title: 'Rotasi Proaktif pada Level 6 atau Power Rune',
+            desc: 'Jangan menunggu Tower Tier-1 Mid musuh hancur baru bergerak. Gunakan Haste, Amplify Damage, Arcane, atau Level 6 untuk gank side lane maupun TP balasan.',
+            drill: 'Begitu mengambil Power Rune menit 06:00 atau 08:00, langsung cek lane mana yang wave musuhnya paling maju ke tower tim.'
+          },
+          {
+            id: 'pos2-makro-4',
+            type: 'makro',
+            layer: 4,
+            level: 'Menengah',
+            title: 'Tekanan Tower dengan Catapult Wave (05:00 dan 10:00)',
+            desc: 'Manfaatkan Catapult Wave di menit 05:00 dan 10:00 bersama Support untuk mengambil Tower Tier-1 Mid atau memaksa rotasi besar lawan.',
+            drill: 'Jika musuh meninggalkan Mid untuk gank di menit 05:00, hancurkan Tower Tier-1 Mid mereka memakai Catapult.'
+          },
+          {
+            id: 'pos2-makro-5',
+            type: 'makro',
+            layer: 5,
+            level: 'Menengah',
+            title: 'Tempo Post-Laning Bersama Offlaner dan Support',
+            desc: 'Setelah Tower Tier-1 Mid jatuh, gabung dengan Pos 3 dan Pos 4 untuk menduduki jungle lawan serta menciptakan ruang aman bagi Carry.',
+            drill: 'Ajak Support memakai Smoke begitu item aktif pertamamu selesai (misal Orchid, Blink, atau Kaya/Sange).'
+          },
+          {
+            id: 'pos2-makro-6',
+            type: 'makro',
+            layer: 6,
+            level: 'Lanjutan',
+            title: 'Shoving Side Lane dan Kontes Shrine of Wisdom',
+            desc: 'Dorong lane samping yang kosong saat tidak ada target gank untuk memaksa lawan bertahan dan membuka kesempatan tim mengambil Shrine atau Tormentor.',
+            drill: 'Jangan bergerombol berlima di Mid tanpa mendorong kedua side lane terlebih dahulu.'
+          },
+          {
+            id: 'pos2-makro-7',
+            type: 'makro',
+            layer: 7,
+            level: 'Lanjutan',
+            title: 'Keseimbangan Tempo Agresif vs Scaling Menit 20+',
+            desc: 'Jangan sampai tertinggal level dan net worth karena terlalu sering mengejar kill tanpa hasil. Pastikan tetap menjaga ritme farm di sela rotasi.',
+            drill: 'Evaluasi net worth-mu di menit 20 dalam replay; hindari roaming tanpa tujuan lebih dari 25 detik.'
+          },
+          {
+            id: 'pos2-makro-8',
+            type: 'makro',
+            layer: 8,
+            level: 'Tersulit',
+            title: 'Itemisasi Tempo Reaktif dan Pick-Off Late Game',
+            desc: 'Beli item yang menjawab ancaman terbesar musuh (BKB, Hex, Shiva, Linken, Wind Waker) dan incar backline/support kunci saat teamfight penentuan.',
+            drill: 'Cek apakah tim butuh kontrol tambahan (Scythe of Vyse) atau penyelamat sebelum memilih item kelima.'
+          }
+        ]
+      },
+      pos3: {
+        shortLabel: 'Pos 3',
+        title: 'Pos 3: Offlaner (Offlane)',
+        summary: 'Offlaner bukanlah Hard Carry kedua. Tugas utamamu adalah mengganggu farm Carry lawan, meruntuhkan Tower Tier-1 Safe Lane mereka untuk menciptakan Dead Lane, dan memimpin area control tim.',
+        videos: [
+          {
+            title: '10K Coach Explains How to 1v9 in 2k as an Offlaner',
+            coach: 'PainDota',
+            focus: 'Laning Trading dan Scaling Offlane',
+            url: 'https://www.youtube.com/watch?v=RlWKj0sQu_Y'
+          },
+          {
+            title: 'Give Me 13 Minutes and I’ll Make Your Offlane Unbeatable',
+            coach: 'Eixn',
+            focus: 'Posisi Teamfight dan Itemisasi Offlane',
+            url: 'https://www.youtube.com/watch?v=b5Wpenp0TFQ'
+          },
+          {
+            title: 'How to NOT Suck at Offlane (Most Updated Guide)',
+            coach: 'BalloonDota',
+            focus: 'Area Control, Hard/Soft Commit, dan Makro Pos 3',
+            url: 'https://www.youtube.com/watch?v=-aLHsAHif1I'
+          }
+        ],
+        items: [
+          {
+            id: 'pos3-mikro-1',
+            type: 'mikro',
+            layer: 1,
+            level: 'Dasar',
+            title: 'Aggro Pull dan Denial Ranged/Flagbearer Creep',
+            desc: 'Gunakan Creep Aggro di Offlane yang panjang agar wave mendekat ke arahmu dan fokuskan serangan untuk men-deny Ranged/Flagbearer creep Carry lawan.',
+            drill: 'Tarik creep lawan ke arah ranged creep-mu sendiri setiap kali Pos 5 lawan mencoba memukulmu dari sisi lane.'
+          },
+          {
+            id: 'pos3-mikro-2',
+            type: 'mikro',
+            layer: 2,
+            level: 'Dasar',
+            title: 'Efficient Sustain Trading dan Stat Abuse',
+            desc: 'Manfaatkan keunggulan base HP, armor, dan regen awal (Bracer/Vanguard/Tango) untuk memaksa Carry dan Pos 5 musuh menghabiskan consumables mereka.',
+            drill: 'Selalu bawa ekstra Tango/Salve jika lane berat agar kamu tetap bisa menekan Carry lawan daripada berdiri pasif di bawah tower.'
+          },
+          {
+            id: 'pos3-mikro-3',
+            type: 'mikro',
+            layer: 3,
+            level: 'Dasar',
+            title: 'Creep Cutting dan Wave Dragging pada Matchup Sulit',
+            desc: 'Ketika lane tidak bisa dimenangkan 2v2, potong gelombang creep musuh di belakang Tower Tier-1 mereka dan tarik ke antara Tier-1 dan Tier-2 sendiri.',
+            drill: 'Pastikan kamu punya sepatu atau ward di jungle musuh sebelum melakukan creep cutting agar tidak terjebak.'
+          },
+          {
+            id: 'pos3-mikro-4',
+            type: 'mikro',
+            layer: 4,
+            level: 'Menengah',
+            title: 'Tower Aggro Reset Saat Menekan Tier-1 Lawan',
+            desc: 'Lakukan A-click ke creep sekutu ketika menyelam atau memukul musuh di sekitar Tower Tier-1 mereka untuk menghentikan serangan tower.',
+            drill: 'Latih reflek A-click creep sendiri sebelum damage tower menembus 2 hingga 3 tembakan.'
+          },
+          {
+            id: 'pos3-mikro-5',
+            type: 'mikro',
+            layer: 5,
+            level: 'Menengah',
+            title: 'Blink dan Initiation Range dari Fog of War',
+            desc: 'Posisikan diri di balik pepohonan atau high-ground tanpa terlihat ward sebelum melakukan Blink agar musuh tidak sempat menekan BKB atau Force Staff.',
+            drill: 'Hindari berjalan terlihat di creepwave sebelum melakukan inisiasi Blink Dagger.'
+          },
+          {
+            id: 'pos3-mikro-6',
+            type: 'mikro',
+            layer: 6,
+            level: 'Lanjutan',
+            title: 'Eksekusi Hard Commit vs Soft Commit (BalloonDota)',
+            desc: 'Bedakan kapan harus menyelam penuh dengan seluruh ultimate (Hard Commit) versus sekadar memancing reaksi BKB musuh lalu mundur (Soft Commit).',
+            drill: 'Jika target punya penyelamat (Dazzle/Oracle/Venge), pancing spell save mereka terlebih dahulu sebelum membuang ultimate besar.'
+          },
+          {
+            id: 'pos3-mikro-7',
+            type: 'mikro',
+            layer: 7,
+            level: 'Lanjutan',
+            title: 'Timing Aktifasi Aura dan Item Defensif',
+            desc: 'Tekan Crimson Guard, Pipe of Insight, Lotus Orb, atau Blade Mail pada detik awal bentrokan saat burst musuh baru dimulai, bukan setelah sekarat.',
+            drill: 'Aktifkan Pipe atau Crimson tepat saat inisiator kedua tim mulai bertemu di garis depan.'
+          },
+          {
+            id: 'pos3-mikro-8',
+            type: 'mikro',
+            layer: 8,
+            level: 'Tersulit',
+            title: 'Target Locking dan Peeling untuk Core Tim',
+            desc: 'Tentukan secara sadar di setiap teamfight apakah tugasmu mengunci backline musuh atau berbalik melindungi Pos 1/Pos 2 timmu dari assassin lawan.',
+            drill: 'Cek sebelum fight dimulai: apakah timmu butuh kamu melompat ke depan atau menjaga Carry dari Storm/Slark/PA.'
+          },
+          {
+            id: 'pos3-makro-1',
+            type: 'makro',
+            layer: 1,
+            level: 'Dasar',
+            title: 'Membaca Matchup Lane dan Spike Level 2/3/6',
+            desc: 'Kenali titik level ketika duo Offlane-mu lebih kuat dari Carry musuh untuk langsung bermain agresif menguras HP mereka.',
+            drill: 'Komunikasikan dengan Pos 4 sebelum horn berbunyi apakah kalian menang duel di Level 2 atau harus bermain sabar menunggu Level 3/6.'
+          },
+          {
+            id: 'pos3-makro-2',
+            type: 'makro',
+            layer: 2,
+            level: 'Dasar',
+            title: 'Menghancurkan Tower Tier-1 Safe Lane Musuh',
+            desc: 'Prioritaskan meruntuhkan Tower Tier-1 Safe Lane lawan seawal mungkin (terutama lewat Catapult Wave 05:00/10:00) untuk menciptakan Dead Lane bagi Carry mereka.',
+            drill: 'Tetap dorong Offlane bersama Pos 4 saat Carry lawan terpaksa mundur ke hutan sampai Tower Tier-1 mereka hancur.'
+          },
+          {
+            id: 'pos3-makro-3',
+            type: 'makro',
+            layer: 3,
+            level: 'Menengah',
+            title: 'Menduduki Jungle Musuh dan Area Control',
+            desc: 'Setelah Tower Tier-1 Safe Lane musuh jatuh, ambil alih area jungle mereka bersama Support untuk menyempitkan ruang farming Carry lawan.',
+            drill: 'Minta Support menaruh Observer di persimpangan jungle musuh agar kamu bisa farm wave sekaligus camp mereka dengan aman.'
+          },
+          {
+            id: 'pos3-makro-4',
+            type: 'makro',
+            layer: 4,
+            level: 'Menengah',
+            title: 'Efisiensi Scaling Tanpa Menyedot Farm Aman Pos 1',
+            desc: 'Ambil farm di area berbahaya atau lane yang terdorong jauh, bukan berdiam di Ancient Triangle dan mengambil jatah farm aman Hard Carry timmu.',
+            drill: 'Selalu cek posisi Pos 1 di minimap; ambil lane yang berlawanan atau sisi jungle musuh.'
+          },
+          {
+            id: 'pos3-makro-5',
+            type: 'makro',
+            layer: 5,
+            level: 'Menengah',
+            title: 'Konversi Item Timing Pertama ke Smoke Play',
+            desc: 'Begitu Blink Dagger, Vanguard, atau item aura pertama selesai, langsung panggil Pos 2 dan Support memakai Smoke sebelum lawan sadar kamu sudah punya spike.',
+            drill: 'Ping item timing yang baru selesai di chat agar Support langsung menyiapkan Smoke of Deceit.'
+          },
+          {
+            id: 'pos3-makro-6',
+            type: 'makro',
+            layer: 6,
+            level: 'Lanjutan',
+            title: 'Keputusan Group vs Farm Berdasarkan Cooldown Ultimate',
+            desc: 'Dorong lane dan farm agresif saat ultimate besar (Ravage, Black Hole, Arena, Chronosphere) masih cooldown; berkumpul dengan tim saat ultimate siap.',
+            drill: 'Jangan paksa war besar tanpa ultimate jika musuh masih lengkap berlima.'
+          },
+          {
+            id: 'pos3-makro-7',
+            type: 'makro',
+            layer: 7,
+            level: 'Lanjutan',
+            title: 'Itemisasi Anti-Carry dan Utility Tim',
+            desc: 'Bangun item sesuai kebutuhan tim seperti Crimson Guard (lawan physical/illusion), Pipe (lawan magic), Halberd, Lotus Orb, atau Aghanim’s/Shiva daripada item egois.',
+            drill: 'Hindari membeli Hand of Midas atau Radiance ketika timmu membutuhkan aura dan inisiasi cepat.'
+          },
+          {
+            id: 'pos3-makro-8',
+            type: 'makro',
+            layer: 8,
+            level: 'Tersulit',
+            title: 'Frontlining Roshan, Siege High Ground, dan Buyback',
+            desc: 'Berdiri di garis depan memberi vision aman saat Carry mengambil Aegis atau memukul Tower Tier-3, serta pastikan Buyback tersedia di late game.',
+            drill: 'Saat siege High Ground, jangan semua hero berdiri menumpuk di tanjakan; tugas Offlaner berdiri di depan menyerap inisiasi pertama.'
+          }
+        ]
+      },
+      pos4: {
+        shortLabel: 'Pos 4',
+        title: 'Pos 4: Soft Support (Offlane dan Roaming)',
+        summary: 'Soft Support (Pos 4) adalah motor penggerak tempo awal: mengganggu pull camp Carry lawan, mengawal Power Rune 06:00 untuk Mid, mencuri Shrine of Wisdom musuh di 07:00, dan memimpin Smoke gank.',
+        videos: [
+          {
+            title: 'Why You SUCK at Support (And How to Fix It)',
+            coach: 'BalloonDota',
+            focus: 'Rotasi Terencana vs Gank Acak dan Area Control',
+            url: 'https://www.youtube.com/watch?v=J1tJo1mLwz0'
+          },
+          {
+            title: 'The Difference Between 2K & 5K Supports in Lane',
+            coach: 'BalloonDota',
+            focus: 'Trading Regen, Blood Grenade, dan Camp Control',
+            url: 'https://www.youtube.com/watch?v=5WhAsrupwUI'
+          },
+          {
+            title: 'How to Play Support & WIN More Games',
+            coach: 'BalloonDota',
+            focus: 'Mid-Game Impact dan Objective Priority',
+            url: 'https://www.youtube.com/watch?v=98Tjh4398Kw'
+          },
+          {
+            title: 'Step by Step Guide to Learn Position 5 (Dasar Support)',
+            coach: 'PainDota',
+            focus: 'Fondasi Starting Items, Pull, dan Warding',
+            url: 'https://www.youtube.com/watch?v=RXQ67XvDrb0'
+          }
+        ],
+        items: [
+          {
+            id: 'pos4-mikro-1',
+            type: 'mikro',
+            layer: 1,
+            level: 'Dasar',
+            title: 'Starting Items, Blood Grenade, dan Ekonomi Regen',
+            desc: 'Hindari jebakan membeli Boots terlalu cepat di menit awal. Prioritaskan stat, Blood Grenade, Tango, Sentry, dan Mana regen untuk mendominasi 3 menit pertama.',
+            drill: 'Selalu bawa minimal 1 Blood Grenade, 1 Sentry, dan Tango cukup di menit 00:00 sebelum keluar base.'
+          },
+          {
+            id: 'pos4-mikro-2',
+            type: 'mikro',
+            layer: 2,
+            level: 'Dasar',
+            title: '1v1 Trading dari Fog Tanpa Memicu Creep Aggro',
+            desc: 'Berdiri di celah pepohonan samping lane untuk memukul Pos 5 atau Carry musuh di luar radius aggro 500 unit creep.',
+            drill: 'Masuk kembali ke fog pepohonan setiap kali selesai melempar 1 sampai 2 pukulan agar tidak diserang creep atau Pos 5 lawan.'
+          },
+          {
+            id: 'pos4-mikro-3',
+            type: 'mikro',
+            layer: 3,
+            level: 'Dasar',
+            title: 'Body-Blocking dan Sentry Camp Control (:59)',
+            desc: 'Gunakan badanmu di detik :56 sampai :00 atau tanam Sentry di sudut kotak spawn Small Camp musuh agar Pos 5 lawan gagal melakukan pull.',
+            drill: 'Cek kotak spawn camp dengan menahan tombol Alt agar Sentry tersembunyi di balik pepohonan namun tetap memblokir spawn.'
+          },
+          {
+            id: 'pos4-mikro-4',
+            type: 'mikro',
+            layer: 4,
+            level: 'Menengah',
+            title: 'Side-Pulling Hard Camp (:17/:47) dan Amankan Ranged Creep',
+            desc: 'Tarik Hard Camp Offlane ke lane di detik :17 atau :47 saat wave terlalu jauh di depan tower musuh, serta bantu nuke Ranged creep jika Offlaner kesulitan.',
+            drill: 'Pastikan Hard Camp sendiri tidak terblokir Sentry musuh sebelum wave terdorong ke depan tower lawan.'
+          },
+          {
+            id: 'pos4-mikro-5',
+            type: 'mikro',
+            layer: 5,
+            level: 'Menengah',
+            title: 'Courier Sniping dan Disable Timing di Rune/Lotus',
+            desc: 'Pasang ward dekat jalur kurir di lane atau siapkan stun tepat pada detik 02:58 dan 05:58 untuk merebut Healing Lotus dan Power Rune.',
+            drill: 'Perhatikan arah datang kurir musuh di belakang tower saat mereka kehabisan Tango/Salve di menit 2 sampai 4.'
+          },
+          {
+            id: 'pos4-mikro-6',
+            type: 'mikro',
+            layer: 6,
+            level: 'Lanjutan',
+            title: 'Eksekusi Twin Gate Gank dan Chain-Stun Layering',
+            desc: 'Gunakan Twin Gate menuju Safe Lane saat musuh terlalu maju, lalu susun stun secara berurutan (tidak bertumpuk di detik yang sama) dengan Pos 5 dan Carry.',
+            drill: 'Tunggu durasi stun rekan hampir habis sebelum melempar stun berikutnya agar musuh terkunci maksimal.'
+          },
+          {
+            id: 'pos4-mikro-7',
+            type: 'mikro',
+            layer: 7,
+            level: 'Lanjutan',
+            title: 'Positioning Teamfight dari Fog untuk Multi-Rotasi Spell',
+            desc: 'Jangan langsung mati di detik pertama setelah membuang 1 spell. Mundur ke fog atau pepohonan untuk melepas rotasi skill kedua dan ketiga.',
+            drill: 'Setelah cast combo pertama, langsung tarik posisi ke jarak aman selama 4 sampai 6 detik hingga cooldown selesai.'
+          },
+          {
+            id: 'pos4-mikro-8',
+            type: 'mikro',
+            layer: 8,
+            level: 'Tersulit',
+            title: 'Mikro Item Utilitas (Vessel, Eul’s, Force, Glimmer)',
+            desc: 'Gunakan Spirit Vessel ke target regen tinggi, Force Staff untuk menyelamatkan core atau memutus channeling, dan Lotus Orb ke inisiator.',
+            drill: 'Latih reflek quick-cast atau double-tap Force Staff/Glimmer Cape ke diri sendiri dan rekan.'
+          },
+          {
+            id: 'pos4-makro-1',
+            type: 'makro',
+            layer: 1,
+            level: 'Dasar',
+            title: 'Prioritas Blokir Small Camp Musuh vs Buka Hard Camp',
+            desc: 'Memutus akses pull Small Camp musuh di 3 menit pertama adalah cara tercepat membuat Carry musuh kehilangan keamanan di lane.',
+            drill: 'Jika Sentry pertama-mu di-deward, siapkan Sentry kedua atau body-block di menit 01:58 agar pull musuh tetap gagal.'
+          },
+          {
+            id: 'pos4-makro-2',
+            type: 'makro',
+            layer: 2,
+            level: 'Dasar',
+            title: 'Rotasi Terjadwal ke Lotus (03:00) dan Power Rune Mid (05:50)',
+            desc: 'Selalu hadir membantu kontrol Healing Lotus menit 03:00 dan bergerak ke sungai Mid di menit 05:45 agar Pos 2 aman mengambil Power Rune pertama.',
+            drill: 'Berikan pesan singkat ke Offlaner sebelum meninggalkan lane di 05:40 agar ia bermain lebih aman selama 30 detik.'
+          },
+          {
+            id: 'pos4-makro-3',
+            type: 'makro',
+            layer: 3,
+            level: 'Menengah',
+            title: 'Mencuri Shrine of Wisdom Musuh (06:50 dan 13:50)',
+            desc: 'Setelah mengawal Power Rune 06:00, lanjut bergerak ke area Shrine of Wisdom musuh sebelum menit 07:00 untuk mencuri XP besar atau menunda klaim lawan.',
+            drill: 'Ingat mekanik baru: berdiri di radius 300 unit Shrine dan halangi musuh masuk area agar pengisian mereka terhenti.'
+          },
+          {
+            id: 'pos4-makro-4',
+            type: 'makro',
+            layer: 4,
+            level: 'Menengah',
+            title: 'Menghindari Gank Acak Tanpa Tujuan (BalloonDota)',
+            desc: 'Jangan berkeliling peta tanpa tujuan hanya berharap menemukan kill. Setiap rotasi wajib punya alasan jelas: Rune, Lotus, Shrine, atau menyelamatkan tower.',
+            drill: 'Tanyakan pada diri sendiri sebelum berjalan jauh: jika tidak dapat kill dalam 15 detik, objektif apa yang bisa kuambil?'
+          },
+          {
+            id: 'pos4-makro-5',
+            type: 'makro',
+            layer: 5,
+            level: 'Menengah',
+            title: 'Menempel pada Core Terkuat (Mid/Offlaner) di Mid-Game',
+            desc: 'Begitu fase laning selesai, bergerak bersama Pos 2 atau Pos 3 yang sudah mencapai power spike untuk menaklukkan jungle dan Tower Tier-1 musuh.',
+            drill: 'Lihat scoreboard untuk mencari siapa core timmu yang paling siap bertarung di menit 12 sampai 18, lalu ikuti pergerakannya.'
+          },
+          {
+            id: 'pos4-makro-6',
+            type: 'makro',
+            layer: 6,
+            level: 'Lanjutan',
+            title: 'Deep Aggressive Warding dan Dewarding Berbasis Objektif',
+            desc: 'Tanam Observer Ward di luar bukit standar (cliff) ketika menyerang area musuh agar tidak langsung di-deward Sentry mereka.',
+            drill: 'Pasang ward di jalur rotasi hutan musuh 45 detik sebelum timmu mendorong Tower Tier-2 atau mengambil Roshan.'
+          },
+          {
+            id: 'pos4-makro-7',
+            type: 'makro',
+            layer: 7,
+            level: 'Lanjutan',
+            title: 'Orkestrasi Smoke of Deceit Setelah Wave Didorong',
+            desc: 'Gunakan Smoke of Deceit bersama 2 sampai 3 rekan tepat setelah wave lane terdorong ke tower lawan agar musuh terlihat saat membersihkan creep.',
+            drill: 'Jangan pernah mengaktifkan Smoke di tempat yang masih terlihat oleh creepwave atau ward musuh yang jelas.'
+          },
+          {
+            id: 'pos4-makro-8',
+            type: 'makro',
+            layer: 8,
+            level: 'Tersulit',
+            title: 'Membersihkan Dead Lane Aman, Vision Invisible, dan Buyback',
+            desc: 'Dorong balik Dead Lane memakai spell dari jarak jauh atau fog ketika core tidak berani kesana, selalu bawa Dust/Sentry, dan sisakan Buyback di late game.',
+            drill: 'Gunakan 1 spell wave-clear di Dead Lane lalu langsung menghilang ke pepohonan atau TP keluar sebelum musuh sempat menangkapmu.'
+          }
+        ]
+      },
+      pos5: {
+        shortLabel: 'Pos 5',
+        title: 'Pos 5: Hard Support (Safe Lane)',
+        summary: 'Peran Pos 5 jauh melampaui sekadar “baby sitting”. Sesuai ajaran PainDota dan BalloonDota, perbedaan Support 2K dan 5K terlihat dari cara memakai HP/Mana sebagai mata uang lane, presisi half-pull, kontrol Lotus/Shrine, dan menyelamatkan core.',
+        videos: [
+          {
+            title: 'Step by Step Guide to Learn Position 5 Support',
+            coach: 'PainDota',
+            focus: 'Panduan Lengkap Pos 5 dari Laning ke Late Game',
+            url: 'https://www.youtube.com/watch?v=RXQ67XvDrb0'
+          },
+          {
+            title: 'The Difference Between 2K & 5K Supports in Lane',
+            coach: 'BalloonDota',
+            focus: 'Trading HP/Mana, Half-Pull, dan Posisi Ancaman',
+            url: 'https://www.youtube.com/watch?v=5WhAsrupwUI'
+          },
+          {
+            title: 'Why You SUCK at Support (And How to Fix It)',
+            coach: 'BalloonDota',
+            focus: 'Berhenti Autopilot dan Kontrol Area',
+            url: 'https://www.youtube.com/watch?v=J1tJo1mLwz0'
+          },
+          {
+            title: 'How to Play Support & WIN More Games',
+            coach: 'BalloonDota',
+            focus: 'Mid-Game Warding, Tower, dan Teamfight',
+            url: 'https://www.youtube.com/watch?v=98Tjh4398Kw'
+          }
+        ],
+        items: [
+          {
+            id: 'pos5-mikro-1',
+            type: 'mikro',
+            layer: 1,
+            level: 'Dasar',
+            title: 'Starting Items Berbasis Matchup dan Regen Sharing',
+            desc: 'Beli ekstra Tango, Healing Salve, Blood Grenade, dan Sentry di awal game. Gunakan HP dan Mana sebagai alat tukar agar Carry tetap sehat di lane.',
+            drill: 'Jangan menimbun Tango atau Mango; langsung paksa trade dengan Pos 4 lawan sejak wave pertama bertemu.'
+          },
+          {
+            id: 'pos5-mikro-2',
+            type: 'mikro',
+            layer: 2,
+            level: 'Dasar',
+            title: 'Aggro-Free Trading dan Posisi Ancaman Sejajar Carry',
+            desc: 'Berdiri sejajar dengan posisi Carry (bukan bersembunyi pasif di belakang tower/pohon) dan lempar serangan di luar radius aggro creep atau menari di pinggir fog.',
+            drill: 'Setiap kali Pos 4 lawan melangkah ke depan mencoba memukul Carry-mu, langsung pukul balik bersama Carry agar menang jumlah damage.'
+          },
+          {
+            id: 'pos5-mikro-3',
+            type: 'mikro',
+            layer: 3,
+            level: 'Dasar',
+            title: 'Presisi Half-Pull (:15/:45) Tanpa Griefing Lane',
+            desc: 'Jangan asal melakukan single-pull saat lane sudah dekat tower sendiri. Tarik 2 creep terakhir saja (half-pull) saat lane terdorong jauh agar wave kembali aman.',
+            drill: 'Pukul Small Camp di detik :15 atau :45 lalu berjalan ke lane memotong hanya 2 creep paling belakang.'
+          },
+          {
+            id: 'pos5-mikro-4',
+            type: 'mikro',
+            layer: 4,
+            level: 'Menengah',
+            title: 'Unblock Small Camp Sendiri dan Blokir Hard Camp Musuh',
+            desc: 'Bawa Sentry Ward untuk segera membuka Small Camp milikmu yang diblokir Pos 4 sebelum menit 01:00, serta blokir Hard Camp musuh agar mereka tidak bisa side-pull.',
+            drill: 'Periksa Small Camp di detik :30 sampai :45 awal game; jika terblokir Sentry atau musuh, bersihkan segera sebelum menit 01:00.'
+          },
+          {
+            id: 'pos5-mikro-5',
+            type: 'mikro',
+            layer: 5,
+            level: 'Menengah',
+            title: 'Eksploitasi Spike Level 2 dan Blood Grenade',
+            desc: 'Sadar saat tim mencapai Level 2 lebih dulu dari Offlaner/Pos 4 lawan dan langsung paksakan kill atau pengusiran memakai kombinasi spell + Blood Grenade.',
+            drill: 'Jangan tahan skill dan Blood Grenade ketika wave kedua hampir habis memberi kalian Level 2 lebih dulu.'
+          },
+          {
+            id: 'pos5-mikro-6',
+            type: 'mikro',
+            layer: 6,
+            level: 'Lanjutan',
+            title: 'Reaksi TP Defensif dan Clutch Save Positioning',
+            desc: 'Selalu simpan Scroll TP yang siap dipakai di tas untuk menolong Mid atau Offlane ketika musuh menyelam di bawah tower mereka.',
+            drill: 'Biasakan mengecek bar HP Mid Laner setiap kali lane Safe Lane sedang aman atau setelah melakukan pull.'
+          },
+          {
+            id: 'pos5-mikro-7',
+            type: 'mikro',
+            layer: 7,
+            level: 'Lanjutan',
+            title: 'Positioning Backline dan Timing Item Save',
+            desc: 'Berdiri di jarak aman di belakang Core dan gunakan Glimmer Cape, Force Staff, Solar Crest, atau Pavise tepat saat Core terkena stun/burst lawan.',
+            drill: 'Jangan pernah berjalan paling depan di area gelap; biarkan Offlaner membuka ruang terlebih dahulu.'
+          },
+          {
+            id: 'pos5-mikro-8',
+            type: 'mikro',
+            layer: 8,
+            level: 'Tersulit',
+            title: 'Safe Dewarding Tanpa Memberi Free Pick-Off',
+            desc: 'Gunakan skill yang membuka vision high-ground (atau terbangkan kurir sejenak) sebelum naik menanam Sentry di bukit agar tidak disergap musuh.',
+            drill: 'Pasang Sentry dari low-ground terlebih dahulu bila memungkinkan, lalu hancurkan ward musuh hanya saat posisi musuh terlihat.'
+          },
+          {
+            id: 'pos5-makro-1',
+            type: 'makro',
+            layer: 1,
+            level: 'Dasar',
+            title: 'Warding Pre-Game dan Rencana Matchup Lane',
+            desc: 'Taruh Observer awal untuk melindungi Mid atau melihat jalur masuk Pos 4 di lane, dan sesuaikan posisi bermain apakah kalian kuat membunuh atau bertahan.',
+            drill: 'Jika lane sangat sulit 2v2, fokus bertahan memberi XP Carry lewat pull dan stack daripada memaksakan duel mati konyol.'
+          },
+          {
+            id: 'pos5-makro-2',
+            type: 'makro',
+            layer: 2,
+            level: 'Dasar',
+            title: 'Kontes Healing Lotus Pool (03:00/06:00) dan Kontrol Equilibrium',
+            desc: 'Dorong atau tahan posisi creep menjelang menit kelipatan 3 agar kamu dan Carry bisa mengamankan Healing Lotus (radius 350 unit) untuk sustain gratis.',
+            drill: 'Berdiri di kolam Lotus pada detik 02:58 atau koordinasikan dengan Carry untuk memetik bersama sebelum musuh mendekat.'
+          },
+          {
+            id: 'pos5-makro-3',
+            type: 'makro',
+            layer: 3,
+            level: 'Menengah',
+            title: 'Timing Meninggalkan Carry Solo XP dan Rotasi Twin Gate',
+            desc: 'Begitu Carry mampu bertahan aman atau lane sudah di bawah tower sendiri, mundur sejenak dari jarak XP untuk stack, ambil Rune Mid 05:50, atau gank lewat Twin Gate.',
+            drill: 'Gunakan Twin Gate saat Carry musuh tidak melihatmu untuk membantu Offlaner di lane seberang lalu TP balik jika Safe Lane diserang.'
+          },
+          {
+            id: 'pos5-makro-4',
+            type: 'makro',
+            layer: 4,
+            level: 'Menengah',
+            title: 'Mengamankan Shrine of Wisdom Tim (07:00 dan 14:00)',
+            desc: 'Berada di area Shrine of Wisdom tim sendiri pada menit 06:55 dan 13:55 agar XP besar tidak dicuri Pos 4 lawan dan terbagi ke rekan ber-XP terendah.',
+            drill: 'Berdiri di dalam radius 300 unit Shrine hingga penuh; ingat pengisian berhenti jika ada hero musuh di dalam area.'
+          },
+          {
+            id: 'pos5-makro-5',
+            type: 'makro',
+            layer: 5,
+            level: 'Menengah',
+            title: 'Warding Zona Aman Carry Saat Safe Lane Jadi Dead Lane',
+            desc: 'Begitu menit 10 sampai 15 tiba dan Carry pindah ke Triangle/Offlane, pasang Observer Ward di pintu masuk sungai dan jungle agar Carry tidak terculik.',
+            drill: 'Jangan terus memasang ward di Safe Lane yang sudah hancur jika tidak ada core tim yang farm di sana.'
+          },
+          {
+            id: 'pos5-makro-6',
+            type: 'makro',
+            layer: 6,
+            level: 'Lanjutan',
+            title: 'Mendukung Core Aktif dan Vision Sebelum Roshan/Tormentor',
+            desc: 'Siapkan Observer dan Sentry 45 sampai 60 detik sebelum tim mengajak mengambil Roshan, Tormentor, atau mengepung Tower Tier-2.',
+            drill: 'Selalu bawa minimal 1 Smoke dan 2 Sentry saat bergerak bersama Pos 2 dan Pos 3 di mid-game.'
+          },
+          {
+            id: 'pos5-makro-7',
+            type: 'makro',
+            layer: 7,
+            level: 'Lanjutan',
+            title: 'Itemisasi Save Reaktif dan Memecahkan Smoke Musuh',
+            desc: 'Beli item penyelamat sesuai jenis ancaman musuh (Force untuk Clockwerk/Riki, Glimmer untuk Necro/magic burst, Lotus untuk silence/Orchid) dan jaga garis depan vision.',
+            drill: 'Pada fase menunggu objektif, berdiri di sisi aman dekat vision agar kamu yang memecahkan Smoke musuh jika perlu atau tetap selamat di belakang Core.'
+          },
+          {
+            id: 'pos5-makro-8',
+            type: 'makro',
+            layer: 8,
+            level: 'Tersulit',
+            title: 'Pertahanan High Ground, Cakupan Sentry Roshan, dan Buyback',
+            desc: 'Tempatkan Sentry di luar pintu pit Roshan dan di depan base saat bertahan High Ground, serta sisakan gold Buyback agar bisa langsung cast spell kedua kali di base.',
+            drill: 'Mulai menit 35+, utamakan status Buyback siap pakai dibanding memaksakan upgrade boots atau item mewah.'
+          }
+        ]
+      }
+    };
+
+    const ROLE_KEYS = ['pos1', 'pos2', 'pos3', 'pos4', 'pos5'];
+    let selectedMasteryRole = null;
     let currentMechanicFilter = 'all';
-    let checkedMechanics = {};
+    let roleCheckedMap = { pos1: {}, pos2: {}, pos3: {}, pos4: {}, pos5: {} };
     let openDrills = {};
     let resetArmed = false;
 
-    try {
-      checkedMechanics = JSON.parse(localStorage.getItem('dota2_mastery_v2') || '{}');
-    } catch (e) {
-      checkedMechanics = {};
+    function loadMasteryStorage() {
+      try {
+        const rawV3 = localStorage.getItem('dota2_mastery_roles_v3');
+        if (rawV3) {
+          const parsed = JSON.parse(rawV3);
+          ROLE_KEYS.forEach(rk => {
+            if (parsed && parsed[rk]) roleCheckedMap[rk] = parsed[rk];
+          });
+        } else {
+          const legacyV2 = localStorage.getItem('dota2_mastery_v2');
+          if (legacyV2) {
+            const parsedV2 = JSON.parse(legacyV2);
+            Object.keys(parsedV2).forEach(oldId => {
+              if (parsedV2[oldId]) {
+                roleCheckedMap.pos1[`pos1-${oldId}`] = true;
+              }
+            });
+            saveMasteryStorage();
+          }
+        }
+        const savedRole = localStorage.getItem('dota2_selected_role_v1');
+        if (savedRole && ROLE_KEYS.includes(savedRole)) {
+          selectedMasteryRole = savedRole;
+        }
+      } catch (e) {}
+    }
+
+    function saveMasteryStorage() {
+      try {
+        localStorage.setItem('dota2_mastery_roles_v3', JSON.stringify(roleCheckedMap));
+        if (selectedMasteryRole) {
+          localStorage.setItem('dota2_selected_role_v1', selectedMasteryRole);
+        }
+      } catch (e) {}
+    }
+
+    function openMasteryForRole(roleKey) {
+      selectedMasteryRole = roleKey;
+      saveMasteryStorage();
+      switchTab('mastery');
+      renderMasteryView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectMasteryRole(roleKey) {
+      if (!ROLE_KEYS.includes(roleKey)) return;
+      selectedMasteryRole = roleKey;
+      resetArmed = false;
+      const resetBtn = document.getElementById('btn-reset-checklist');
+      if (resetBtn) resetBtn.textContent = 'Reset Role Ini';
+      saveMasteryStorage();
+      syncHash(document.getElementById('section-mastery').hidden ? readInitialState().tab : 'mastery');
+      renderMasteryView();
     }
 
     function setMechanicFilter(filter) {
@@ -1667,23 +2575,24 @@
       ['all', 'mikro', 'makro'].forEach(f => {
         document.getElementById(`mech-filter-${f}`).setAttribute('aria-pressed', f === filter ? 'true' : 'false');
       });
-      renderMechanicsCards();
+      renderMasteryView();
     }
 
     function toggleMechanicCheck(id) {
-      checkedMechanics[id] = !checkedMechanics[id];
-      try {
-        localStorage.setItem('dota2_mastery_v2', JSON.stringify(checkedMechanics));
-      } catch (e) {}
-      renderMechanicsCards();
+      if (!selectedMasteryRole) return;
+      const map = roleCheckedMap[selectedMasteryRole];
+      map[id] = !map[id];
+      saveMasteryStorage();
+      renderMasteryView();
     }
 
     function toggleDrill(id) {
       openDrills[id] = !openDrills[id];
-      renderMechanicsCards();
+      renderMasteryView();
     }
 
     function handleResetMasteryClick() {
+      if (!selectedMasteryRole) return;
       const btn = document.getElementById('btn-reset-checklist');
       if (!resetArmed) {
         resetArmed = true;
@@ -1691,33 +2600,88 @@
         setTimeout(() => {
           if (resetArmed) {
             resetArmed = false;
-            btn.textContent = 'Reset Progres';
+            btn.textContent = 'Reset Role Ini';
           }
         }, 4000);
         return;
       }
       resetArmed = false;
-      btn.textContent = 'Reset Progres';
-      checkedMechanics = {};
-      try {
-        localStorage.removeItem('dota2_mastery_v2');
-      } catch (e) {}
-      renderMechanicsCards();
+      btn.textContent = 'Reset Role Ini';
+      roleCheckedMap[selectedMasteryRole] = {};
+      saveMasteryStorage();
+      renderMasteryView();
     }
 
-    function updateProgressBars() {
-      const mikroItems = mechanicsData.filter(m => m.type === 'mikro');
-      const makroItems = mechanicsData.filter(m => m.type === 'makro');
-      const mikroChecked = mikroItems.filter(m => checkedMechanics[m.id]).length;
-      const makroChecked = makroItems.filter(m => checkedMechanics[m.id]).length;
+    function renderVideoList(containerId, videos) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = videos.map(v => `
+        <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="video-row-link">
+          <span class="video-row-title">${v.title}</span>
+          <span class="video-row-meta">
+            <span class="chip chip--cool">${v.coach}</span>
+            <span class="chip chip--wrap">${v.focus}</span>
+          </span>
+        </a>
+      `).join('');
+    }
+
+    function updateRoleSummaryChips() {
+      let overallDone = 0;
+      ROLE_KEYS.forEach(rk => {
+        const items = roleMechanicsData[rk].items;
+        const doneCount = items.filter(it => roleCheckedMap[rk][it.id]).length;
+        overallDone += doneCount;
+        const progEl = document.getElementById(`role-prog-${rk}`);
+        if (progEl) progEl.textContent = `${doneCount}/16`;
+        const btnEl = document.getElementById(`mastery-role-${rk}`);
+        if (btnEl) btnEl.setAttribute('aria-pressed', selectedMasteryRole === rk ? 'true' : 'false');
+        const cellEl = document.getElementById(`mastery-cell-${rk}`);
+        if (cellEl) cellEl.classList.toggle('is-selected', selectedMasteryRole === rk);
+      });
+
+      document.getElementById('mastery-overall-chip').textContent = `Total 5 Role: ${overallDone}/80`;
+      if (selectedMasteryRole) {
+        const r = roleMechanicsData[selectedMasteryRole];
+        const doneCount = r.items.filter(it => roleCheckedMap[selectedMasteryRole][it.id]).length;
+        document.getElementById('header-progress-count').textContent = `${r.shortLabel}: ${doneCount}/16`;
+      } else {
+        document.getElementById('header-progress-count').textContent = `Total: ${overallDone}/80`;
+      }
+    }
+
+    function renderMasteryView() {
+      updateRoleSummaryChips();
+      renderVideoList('general-videos-prompt', generalVideos);
+
+      const promptPanel = document.getElementById('mastery-prompt-panel');
+      const workspace = document.getElementById('mastery-workspace');
+
+      if (!selectedMasteryRole) {
+        promptPanel.hidden = false;
+        workspace.hidden = true;
+        return;
+      }
+
+      promptPanel.hidden = true;
+      workspace.hidden = false;
+
+      const roleObj = roleMechanicsData[selectedMasteryRole];
+      const map = roleCheckedMap[selectedMasteryRole];
+      const mikroItems = roleObj.items.filter(m => m.type === 'mikro');
+      const makroItems = roleObj.items.filter(m => m.type === 'makro');
+      const mikroChecked = mikroItems.filter(m => map[m.id]).length;
+      const makroChecked = makroItems.filter(m => map[m.id]).length;
       const totalChecked = mikroChecked + makroChecked;
 
-      const totalRatio = totalChecked / mechanicsData.length;
+      document.getElementById('active-role-title').textContent = roleObj.title;
+      document.getElementById('active-role-summary').textContent = roleObj.summary;
+
+      const totalRatio = totalChecked / roleObj.items.length;
       const mikroRatio = mikroChecked / mikroItems.length;
       const makroRatio = makroChecked / makroItems.length;
 
-      document.getElementById('header-progress-count').textContent = `${totalChecked}/${mechanicsData.length}`;
-      document.getElementById('prog-total-text').textContent = `${totalChecked}/${mechanicsData.length} (${Math.round(totalRatio * 100)}%)`;
+      document.getElementById('prog-total-text').textContent = `${totalChecked}/${roleObj.items.length} (${Math.round(totalRatio * 100)}%)`;
       document.getElementById('prog-total-bar').style.transform = `scaleX(${totalRatio})`;
 
       document.getElementById('prog-mikro-text').textContent = `${mikroChecked}/${mikroItems.length} (${Math.round(mikroRatio * 100)}%)`;
@@ -1725,14 +2689,10 @@
 
       document.getElementById('prog-makro-text').textContent = `${makroChecked}/${makroItems.length} (${Math.round(makroRatio * 100)}%)`;
       document.getElementById('prog-makro-bar').style.transform = `scaleX(${makroRatio})`;
-    }
 
-    function renderMechanicsCards() {
-      updateProgressBars();
       const grid = document.getElementById('mechanics-cards-grid');
-
       const renderColumn = (type, title, chipClass) => {
-        const items = mechanicsData.filter(m => m.type === type);
+        const items = roleObj.items.filter(m => m.type === type);
         return `
           <div class="panel">
             <div class="panel-header">
@@ -1741,7 +2701,7 @@
             </div>
             <div class="mastery-list">
               ${items.map(item => {
-                const isDone = !!checkedMechanics[item.id];
+                const isDone = !!map[item.id];
                 const isDrillOpen = !!openDrills[item.id];
                 return `
                   <div class="mastery-item ${isDone ? 'is-done' : ''}">
@@ -1772,25 +2732,35 @@
       if (currentMechanicFilter === 'all') {
         grid.className = 'panels panels--equal-2';
         grid.innerHTML =
-          renderColumn('mikro', 'Mekanik Mikro (Teknis Hero dan Lane)', 'chip--cool') +
-          renderColumn('makro', 'Mekanik Makro (Peta, Tempo, dan Strategi)', 'chip--ok');
+          renderColumn('mikro', `Mekanik Mikro (${roleObj.shortLabel})`, 'chip--cool') +
+          renderColumn('makro', `Mekanik Makro (${roleObj.shortLabel})`, 'chip--ok');
       } else if (currentMechanicFilter === 'mikro') {
         grid.className = 'panels';
-        grid.innerHTML = renderColumn('mikro', 'Mekanik Mikro (Teknis Hero dan Lane)', 'chip--cool');
+        grid.innerHTML = renderColumn('mikro', `Mekanik Mikro (${roleObj.shortLabel})`, 'chip--cool');
       } else {
         grid.className = 'panels';
-        grid.innerHTML = renderColumn('makro', 'Mekanik Makro (Peta, Tempo, dan Strategi)', 'chip--ok');
+        grid.innerHTML = renderColumn('makro', `Mekanik Makro (${roleObj.shortLabel})`, 'chip--ok');
       }
+
+      document.getElementById('role-video-chip').textContent = `${roleObj.videos.length} Video ${roleObj.shortLabel}`;
+      renderVideoList('role-videos-list', roleObj.videos);
+      renderVideoList('general-videos-list', generalVideos);
     }
 
     // Initialize Application
     window.addEventListener('DOMContentLoaded', () => {
-      switchTab(readInitialTab());
+      loadMasteryStorage();
+      const init = readInitialState();
+      if (init.role) {
+        selectedMasteryRole = init.role;
+        saveMasteryStorage();
+      }
+      switchTab(init.tab);
       renderMapVisuals();
       selectRole(1);
       updateTimerUI();
       renderQuiz();
-      renderMechanicsCards();
+      renderMasteryView();
     });
   </script>
 </body>
