@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Glosarium Dota 2: Istilah Peta, Mekanik Laning, Objektif, dan Makro</title>
-  <meta name="description" content="Kamus istilah Dota 2 berbahasa Indonesia yang mudah dicari: Creep Aggro, Dead Lane, Wave-to-Camp, Shrine of Wisdom, Healing Lotus, Half-Pull, hingga Buyback Management.">
+  <meta name="description" content="Kamus istilah Dota 2 berbahasa Indonesia yang mudah dicari: Creep Aggro, Hit-and-Run Wave Shoving, Wave-to-Camp, Shrine of Wisdom, Healing Lotus, Half-Pull, hingga Buyback Management.">
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./tokens.css?v=20261209b">
-  <link rel="stylesheet" href="./base.css?v=20261209b">
-  <link rel="stylesheet" href="./guide.css?v=20261209b">
+  <link rel="stylesheet" href="./tokens.css?v=20261209c">
+  <link rel="stylesheet" href="./base.css?v=20261209c">
+  <link rel="stylesheet" href="./guide.css?v=20261209c">
 </head>
 <body class="app-shell">
 
@@ -35,7 +35,7 @@
 
       <nav class="page-links" aria-label="Navigasi halaman">
         <a href="./index.html" class="page-link">Beranda</a>
-        <a href="./dota_2_interactive_guide.html" class="page-link">Panduan Interaktif</a>
+        <a href="./dota_2_interactive_guide.html?v=20261209c" class="page-link">Panduan Interaktif</a>
         <a href="./glossary.html" class="page-link" aria-current="page">Glosarium</a>
       </nav>
 
@@ -54,7 +54,7 @@
           <h1>Glosarium Istilah Penting Dota 2</h1>
           <p class="section-desc">Penjelasan singkat seluruh istilah mekanik, patch terbaru, dan konsep makro yang digunakan di panduan taktis interaktif.</p>
         </div>
-        <a href="./dota_2_interactive_guide.html" class="btn btn--primary">Buka Panduan Interaktif</a>
+        <a href="./dota_2_interactive_guide.html?v=20261209c" class="btn btn--primary">Buka Panduan Interaktif</a>
       </section>
 
       <!-- Search & Category Filter Bar -->
@@ -63,7 +63,7 @@
           <div class="search-row">
             <div class="search-input-wrap">
               <label for="glossary-search" class="visually-hidden">Cari istilah Dota 2</label>
-              <input type="search" id="glossary-search" class="search-input" placeholder="Cari istilah, contoh: Dead Lane, Aggro, Shrine, Pull, BKB…" oninput="onGlossarySearch(this.value)">
+              <input type="search" id="glossary-search" class="search-input" placeholder="Cari istilah, contoh: Aggro, Shrine, Twin Gate, Pull, BKB…" oninput="onGlossarySearch(this.value)">
             </div>
             <div class="btn-row" role="group" aria-label="Filter kategori istilah">
               <button type="button" id="cat-all" class="btn btn--accent-active" aria-pressed="true" onclick="setGlossaryCat('all')">Semua</button>
@@ -89,7 +89,7 @@
       <span>Dota 2 Tactical Guide: Glosarium istilah untuk memahami mekanik modern Dota 2.</span>
       <div class="footer-links">
         <a href="./index.html" class="footer-link">Beranda</a>
-        <a href="./dota_2_interactive_guide.html" class="footer-link">Panduan Interaktif</a>
+        <a href="./dota_2_interactive_guide.html?v=20261209c" class="footer-link">Panduan Interaktif</a>
       </div>
     </div>
   </footer>
@@ -174,7 +174,7 @@
         cat: 'objektif',
         catLabel: 'Objektif dan Patch',
         tab: 'timer',
-        def: 'Struktur netral pengganti Wisdom Rune sejak Patch 7.38, aktif tiap 7 menit (07:00, 14:00, …). Memberi XP besar kepada hero pengambil dan rekan ber-XP terendah.',
+        def: 'Struktur netral aktif tiap 7 menit (07:00, 14:00, …). Memberi XP tim dengan skala 200 + 200 per klaim berikutnya di Patch 7.42 kepada pengambil dan rekan ber-XP terendah.',
         tip: 'Berdiri di radius 300 unit untuk mengisi shrine; pengisian terhenti jika ada musuh di dalam area. Pos 4 sering menyelinap ke shrine lawan di 06:50.'
       },
       {
@@ -183,8 +183,8 @@
         cat: 'peta',
         catLabel: 'Peta dan Lane',
         tab: 'timer',
-        def: 'Portal di pojok kiri atas dan kanan bawah peta (dekat Lotus Pool) yang aktif sejak menit 00:00 untuk berpindah langsung antar Safe lane dan Offlane.',
-        tip: 'Support dapat memakai Twin Gate di menit 04:00 sampai 07:00 untuk melakukan gank mendadak ke lane seberang sambil tetap menghemat Teleport Scroll.'
+        def: 'Portal lintas side lane yang di Patch 7.42 telah dipindahkan ke tepi luar peta bagian atas dan bawah (menggantikan bekas area camp banjir tepi luar), aktif sejak 00:00.',
+        tip: 'Gunakan untuk gank mendadak antar side lane sambil menghemat Teleport Scroll, atau sebagai jalur rotasi aman bagi Core setelah mendorong wave luar.'
       },
       {
         term: 'Water Streams (Arus Sungai)',
@@ -201,8 +201,8 @@
         cat: 'objektif',
         catLabel: 'Objektif dan Patch',
         tab: 'timer',
-        def: 'Bos netral tunggal di sudut peta berlawanan dengan lokasi Roshan aktif. Muncul mulai 15:00 (Patch 7.42) atau 20:00 (7.39 sampai 7.41), respawn 10 menit.',
-        tip: 'Menjatuhkan Aghanim’s Shard untuk hero dengan net worth terendah di tim. Lakukan bersama 3 sampai 5 hero saat wave sudah didorong.'
+        def: 'Bos netral tunggal di sudut berlawanan Roshan dengan respawn 10 menit. Di Patch 7.42 muncul mulai 15:00 (4.000 barrier), selalu menjatuhkan Greater Horn of Battle dan memberi Aghanim’s Shard mulai kill ke-2.',
+        tip: 'Lakukan eksekusi tepat di 15:00 bersama 3 sampai 5 hero setelah wave didorong untuk mendapat item pemanggil Super/Mega Creep.'
       },
       {
         term: 'Madstone dan Neutral Tier',
@@ -214,13 +214,13 @@
         tip: 'Buka menu Neutral Item di HUD secara berkala saat menit 05:00/07:00, 15:00, 25:00, dan 35:00 agar tim tidak tertinggal power spike gratis.'
       },
       {
-        term: 'Dead Lane',
+        term: 'Hit-and-Run Wave Shoving (Patch 7.42)',
         icon: 'ward_sentry',
         cat: 'makro',
         catLabel: 'Makro dan Strategi',
-        tab: 'playbook',
-        def: 'Kondisi Safe lane tim sendiri setelah menit 10 sampai 15 ketika Tower Tier-1 terancam atau hancur sehingga sangat berisiko untuk Carry farm sendirian.',
-        tip: 'Begitu Safe lane menjadi Dead Lane, Carry harus pindah ke Ancient Triangle dan sisi Offlane tim sendiri.'
+        tab: 'fase',
+        def: 'Pola makro modern pengganti pemikiran lama yang menghindari satu sisi selamanya: mendorong wave side lane dengan cepat hanya saat info minimap aman lalu mundur ke Home Jungle atau Twin Gate.',
+        tip: 'Karena nilai gold creep lane di Patch 7.42 jauh lebih besar dari camp netral, petik wave luar dengan aman lalu langsung pindah sebelum musuh merespons.'
       },
       {
         term: 'Wave-to-Camp',
@@ -341,7 +341,7 @@
             <p class="well-body">${item.tip}</p>
           </div>
           <div>
-            <a href="./dota_2_interactive_guide.html#tab=${item.tab}" class="footer-link">Lihat simulasi di panduan interaktif</a>
+            <a href="./dota_2_interactive_guide.html?v=20261209c#tab=${item.tab}" class="footer-link">Lihat simulasi di panduan interaktif</a>
           </div>
         </article>
       `).join('');

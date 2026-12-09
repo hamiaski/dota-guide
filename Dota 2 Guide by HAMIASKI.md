@@ -36,9 +36,9 @@ Setiap tim terdiri dari 5 pemain dengan pembagian **3 Core** (prioritas *farming
 
 | Position | Role | Lane Utama | Tugas Inti & Kebiasaan High-MMR |
 | --- | --- | --- | --- |
-| **Pos 1** | **Hard Carry** | Safe Lane | Prioritas resource tertinggi. Jaga equilibrium di early game (50+ LH menit 10), tinggalkan *Dead Lane* setelah menit 10–15 untuk farm di Triangle/Offlane (*Wave-to-Camp*), lalu eksekusi perang setelah item *spike* (seperti BKB) siap. |
+| **Pos 1** | **Hard Carry** | Safe Lane | Prioritas resource tertinggi. Jaga equilibrium di early game (50+ LH menit 10), terapkan pola *Hit-and-Run Wave Shoving* bersama *Home Jungle* dan *Twin Gate* tepi luar peta (*Wave-to-Camp*), lalu eksekusi perang setelah item *spike* (seperti BKB) siap. |
 | **Pos 2** | **Mid Laner** | Mid Lane | Mengendalikan tempo permainan (*tempo setter*). Kontrol *Water Rune* (02:00, 04:00) dan *Power Rune* (06:00+). **Jangan menunggu Tower Mid hancur** untuk rotasi; bergeraklah saat mencapai Level 6, mendapatkan Power Rune kuat, atau memakai TP untuk membalas *dive* musuh di side lane. |
-| **Pos 3** | **Offlaner** | Offlane | Mengganggu farm Carry musuh, menghancurkan Tower Tier-1 Safe lane lawan seawal mungkin untuk menciptakan *Dead Lane* bagi mereka, serta membeli item inisiasi/aura (Blink Dagger, Vanguard, Pipe, Crimson) bukan bermain seperti Hard Carry kedua. |
+| **Pos 3** | **Offlaner** | Offlane | Mengganggu farm Carry musuh, menghancurkan Tower Tier-1 Safe lane lawan seawal mungkin untuk mengambil kendali *Home Jungle* mereka, serta membeli item inisiasi/aura (Blink Dagger, Vanguard, Pipe, Crimson) bukan bermain seperti Hard Carry kedua. |
 | **Pos 4** | **Soft Support** | Offlane | Memblokir *small camp* musuh, menjaga *hard camp* sendiri terbuka untuk *pull*, mengawal *Power Rune* 06:00 untuk Mid, mencuri *Shrine of Wisdom* musuh di 07:00, dan menginisiasi rotasi *Smoke of Deceit*. |
 | **Pos 5** | **Hard Support** | Safe Lane | Jauh melampaui sekadar *babysitting* Carry: mengatur *half-pull* di detik `:15`/`:45`, mengkontes *Healing Lotus* (03:00, 06:00), melakukan rotasi lintas peta lewat *Twin Gate*, menjaga *vision* area aman Carry, dan mengamankan *Shrine of Wisdom* tim di 07:00. |
 
@@ -49,16 +49,16 @@ Jika kamu bermain Offlaner (Pos 3) dan ada *jungle camp* di dekat Mid Laner (Pos
 
 ## Game Mechanics
 
-### Objektif & Timer Peta (Patch 7.38–7.42)
+### Objektif & Timer Peta (Patch 7.42 / 7.42a)
 
 * **Bounty Rune:** Muncul di menit **00:00** (4 rune: 2 di sungai + 2 di jungle) lalu setiap **4 menit** (`04:00`, `08:00`, dst.) di area jungle masing-masing tim dan tidak hilang bila belum diambil.
 * **[Mid] Water Rune:** Muncul di kedua sisi sungai Mid pada menit **02:00** dan **04:00** (efektif untuk mengisi Bottle).
 * **[Mid] Power Rune:** Mulai menit **06:00**, muncul 1 rune acak di salah satu sisi sungai setiap **2 menit** (*Amplify Damage, Arcane, Haste, Illusion, Invisibility, Regeneration, Shield*).
 * **[Side Lane] Healing Lotus Pool:** Muncul setiap **3 menit** (maksimal 6 stack per kolam). Berdiri dalam radius 350 unit untuk memetik; pengambilan terhenti jika ada hero musuh di dalam radius kolam. Berkembang menjadi *Great* dan *Greater Lotus* di *late game*.
-* **Flagbearer & Catapult (Siege) Wave:** *Flagbearer Creep* mulai muncul di menit **02:00** setiap 60 detik (memberi bonus aura regen dan gold area). *Catapult Wave* muncul tiap **5 menit** (`05:00`, `10:00`, dst.) untuk timing *push* tower.
-* **[Side Lane / Offlane Jungle] Shrine of Wisdom:** Menggantikan Wisdom Rune sejak Patch 7.38. Aktif tiap **7 menit** (`07:00`, `14:00`, dst.). Hero harus berdiri di radius 300 unit hingga selesai terisi (jeda jika ada musuh), lalu memberikan XP besar kepada pengambil dan rekan satu tim dengan XP terendah.
-* **Roshan Pit:** Ada sejak 00:00 di **Bottom River Pit**, lalu mulai menit **15:00** berpindah antara Top dan Bottom pit sungai setiap 5 menit mengikuti siklus Siang/Malam. *Respawn* antara **8 sampai 11 menit** setelah mati (menjatuhkan *Aegis of the Immortal*, lalu *Cheese*, *Refresher Shard*, atau *Aghanim's Blessing* pada kill berikutnya).
-* **Tormentor & Neutral Items:** Terdapat 1 Tormentor aktif di sudut peta yang berlawanan dengan lokasi Roshan aktif, muncul mulai menit **15:00** (Patch 7.42) atau **20:00** (Patch 7.39–7.41) dengan *respawn* 10 menit dan menjatuhkan *Aghanim's Shard* bagi hero ber-net worth terendah. *Neutral Items* menggunakan sistem *Madstone* & Tier bertahap.
+* **Flagbearer & Catapult (Siege) Wave:** *Flagbearer Creep* mulai muncul di menit **02:00** setiap 60 detik (memberi bonus aura regen dan gold area). Di Patch 7.42, *Flagbearer* muncul setiap *wave* sejak menit **30:00** dan Ranged creep tambahan muncul sejak menit **35:00**; jumlah melee tidak bertambah lagi di 30:00.
+* **[Side Lane / Offlane Jungle] Shrine of Wisdom:** Aktif tiap **7 menit** (`07:00`, `14:00`, dst.) dengan skaling XP `200 + 200` per klaim berikutnya (Patch 7.42). Hero harus berdiri di radius 300 unit hingga selesai terisi (jeda jika ada musuh), lalu memberikan XP besar kepada pengambil dan rekan satu tim dengan XP terendah.
+* **Roshan Pit:** Ada sejak 00:00 di **Bottom River Pit**, lalu mulai menit **15:00** berpindah antara Top dan Bottom pit sungai setiap 5 menit mengikuti siklus Siang/Malam. Di Patch 7.42, timer *respawn* berkurang 1 menit setiap kali Roshan mati hingga minimal **5 menit** (*Aegis of the Immortal*, *Cheese*, *Refresher Shard*, atau *Aghanim's Blessing*).
+* **Tormentor & Neutral Items:** Terdapat 1 Tormentor aktif di sudut berlawanan dengan lokasi Roshan aktif, muncul mulai menit **15:00** (*barrier* 4.000, *respawn* 10 menit). Selalu menjatuhkan ***Greater Horn of Battle*** (memanggil *Super/Mega Creep*) dan mulai kill ke-2 menjatuhkan *Aghanim's Shard* bagi tim. *Neutral Items* menggunakan sistem *Madstone* & Tier bertahap.
 
 ### Efisiensi Peta, Creep Equilibrium & Timing
 
@@ -74,7 +74,7 @@ Jika kamu bermain Offlaner (Pos 3) dan ada *jungle camp* di dekat Mid Laner (Pos
 
 ### 1. Alur Keputusan 4 Fase Pertandingan
 1. **Fase Laning (00:00–10:00):** Fokus memenangkan ekonomi *regen* (habiskan Tango/Salve musuh tanpa mati konyol) dan kendalikan *equilibrium* memakai *Creep Aggro* (klik kanan hero lawan dalam radius 500 unit).
-2. **Fase Transisi & Dead Lane (10:00–18:00):** Ketika Tower Tier-1 Safe lane terancam atau jatuh, lane tersebut menjadi **Dead Lane**. Carry wajib pindah ke *Ancient Triangle* dan sisi Offlane tim sendiri (atau lewat *Twin Gate*), sementara hero yang sulit dibunuh hanya mendorong *Dead Lane* sebentar lalu mundur.
+2. **Fase Transisi & Hit-and-Run Wave (10:00–18:00):** Di Patch 7.42, *Twin Gate* dipindahkan ke tepi luar peta dan nilai gold *creep lane* jauh melebihi *neutral camp*. Carry tidak lagi terpaku menghindari satu lane selamanya, melainkan menggunakan pola *Hit-and-Run Wave*: bersihkan wave side lane saat info minimap jelas, putar ke *Home Jungle* & *Ancient Triangle*, serta manfaatkan *Twin Gate* untuk rotasi aman atau eksekusi **Tormentor** di menit **15:00** (*Greater Horn of Battle*).
 3. **Fase Mid-Game & Area Control (18:00–30:00):** Hindari *gank* acak tanpa objektif. Selalu dorong creepwave terlebih dahulu (*Shove Wave First*) sebelum menggunakan *Smoke of Deceit*, memasang ward objektif (45–60 detik sebelum Roshan/T2), dan memaksa perang hanya saat item *power spike* (BKB/Blink/Manta) selesai.
 4. **Fase Late Game & High Ground (30:00+):** Jangan naik ke *High Ground* musuh tanpa *Aegis* dan keunggulan angka (*pick-off*). Terapkan *Map Starvation* (kuasai 3 lane dan seluruh jungle lawan) dan selalu sisakan gold untuk **Buyback** sebelum teamfight penentuan.
 
@@ -104,13 +104,13 @@ Menguasai **Makro** adalah kunci konsistensi kemenangan karena Mikro terlatih al
 5. **Animation Canceling & Attack-Move:** Batalkan *backswing* serangan (*orb-walking*) saat mengejar atau mundur.
 6. **Tread Switching & Resource Efficiency:** Ubah *Power Treads* ke Intelligence sebelum casting spell farming, lalu ke Agility/Strength.
 7. **Defensive Spell Dodging (Manta, BKB, Satanic):** Gunakan Manta Style untuk menepis silence/root/proyektil dan tekan BKB sebelum chain-stun.
-8. **Target Prioritization & Illusion Micro:** Kirim ilusi untuk mendorong *Dead Lane* atau scouting sambil menjaga hero asli aman.
+8. **Target Prioritization & Illusion Micro:** Kirim ilusi untuk mendorong *side lane* berisiko atau scouting sambil menjaga hero asli aman.
 
 **Makro:**
 1. **Map Awareness & Threat Counting:** Hitung hero lawan di minimap; mundur ke *fog* jika 3+ musuh hilang.
 2. **Lane Sustainability & Timing Meninggalkan Lane:** Pindah ke jungle/Offlane jika lane tidak aman atau mati dua kali sebelum menit 10.
 3. **Ritme Wave-to-Camp (Anti Dead Time):** Utamakan *creepwave* lane daripada camp kecil (target 50+ LH menit 10, 180–250+ LH menit 20).
-4. **Dead Lane Avoidance & Safe Zone Relocation:** Tinggalkan Safe lane setelah menit 10–15 dan pindah ke Ancient Triangle serta sisi Offlane.
+4. **Hit-and-Run Wave & Rotasi Twin Gate (Patch 7.42):** Alih-alih meninggalkan satu lane secara permanen, bersihkan wave luar secara cepat di bawah informasi minimap lalu pindah ke Home Jungle, Triangle, atau Twin Gate tepi peta.
 5. **Disiplin Fighting vs Farming:** Hindari TP ke perang meragukan saat item kunci (Battle Fury/Manta/BKB) kurang dari 600 gold.
 6. **Reactive Carry Itemization:** Pilih item sesuai ancaman (BKB, Nullifier, Silver Edge, Linken's Sphere).
 7. **Aegis Timing & Disiplin High Ground:** Amankan Roshan dan dorong minimal 2 lane sebelum menyentuh Tower Tier-3 musuh.
@@ -150,7 +150,7 @@ Menguasai **Makro** adalah kunci konsistensi kemenangan karena Mikro terlatih al
 
 **Makro:**
 1. **Membaca Matchup & Spike Level 2/3/6:** Ketahui jendela kekuatan duo Offlane untuk langsung menekan HP Carry musuh.
-2. **Menghancurkan Tower Tier-1 Safe Lane Musuh:** Ciptakan *Dead Lane* bagi Carry lawan seawal mungkin bersama Catapult Wave.
+2. **Menghancurkan Tower Tier-1 Safe Lane Musuh:** Cabut pelindung awal Carry lawan seawal mungkin bersama Catapult Wave.
 3. **Menduduki Jungle Musuh & Area Control:** Kuasai persimpangan jungle lawan bersama Support setelah Tier-1 mereka jatuh.
 4. **Scaling Tanpa Menyedot Farm Aman Pos 1:** Ambil lane berbahaya atau jungle musuh, bukan berdiam di Ancient Triangle milik Carry.
 5. **Konversi Item Timing Pertama ke Smoke Play:** Panggil Pos 2 dan Support memakai Smoke begitu Blink/Vanguard selesai.
@@ -177,7 +177,7 @@ Menguasai **Makro** adalah kunci konsistensi kemenangan karena Mikro terlatih al
 5. **Menempel pada Core Terkuat di Mid-Game:** Dampingi Pos 2 atau Pos 3 yang paling siap bertarung di menit 12–18.
 6. **Deep Aggressive Warding & Dewarding:** Taruh Observer jauh dari bukit standar (*cliff*) agar tidak mudah di-deward.
 7. **Orkestrasi Smoke Setelah Wave Didorong:** Dorong 2 lane dulu sebelum mengaktifkan Smoke of Deceit.
-8. **Membersihkan Dead Lane Aman, Vision Invisible & Buyback:** Dorong balik Dead Lane dari fog memakai spell, bawa Dust/Sentry, dan simpan Buyback.
+8. **Membersihkan Wave Berisiko Aman, Vision Invisible & Buyback:** Dorong balik wave jauh dari fog memakai spell, bawa Dust/Sentry, dan simpan Buyback.
 
 ### Pos 5 — Hard Support (Safe Lane)
 **Mikro:**
@@ -195,7 +195,7 @@ Menguasai **Makro** adalah kunci konsistensi kemenangan karena Mikro terlatih al
 2. **Kontes Healing Lotus Pool (`03:00/06:00`) & Equilibrium:** Siapkan wave menjelang menit kelipatan 3 agar aman memetik Lotus (radius 350 unit).
 3. **Timing Memberi Solo XP Carry & Rotasi Twin Gate:** Mundur dari jarak XP saat Carry sudah aman untuk *stack*, mengawal Rune `05:50`, atau gank lewat Twin Gate.
 4. **Mengamankan Shrine of Wisdom Tim (`07:00` & `14:00`):** Jaga radius 300 unit Shrine agar XP terbagi ke rekan ber-XP terendah tanpa dicuri Pos 4 lawan.
-5. **Warding Zona Aman Carry Saat Safe Lane Jadi Dead Lane:** Pindahkan Observer ke pintu masuk Triangle dan sungai begitu Carry relokasi di menit 10–15.
+5. **Warding Zona Aman Carry Saat Tower Tier-1 Runtuh:** Pindahkan Observer ke pintu masuk Triangle, Home Jungle, dan sungai saat Carry menjalankan pola Hit-and-Run di menit 10–15.
 6. **Vision 45–60 Detik Sebelum Roshan/Tormentor:** Siapkan Observer, Sentry, dan Smoke sebelum tim menginisiasi objektif besar.
 7. **Itemisasi Save Reaktif & Memecahkan Smoke Musuh:** Pilih Force/Glimmer/Lotus sesuai ancaman lawan dan jaga garis depan vision dengan aman.
 8. **Pertahanan High Ground, Sentry Roshan & Buyback:** Tutup pintu pit Roshan dengan Sentry, pertahankan base dengan Buyback siap pakai untuk cast spell kedua.

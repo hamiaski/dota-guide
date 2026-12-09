@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./tokens.css?v=20261209b">
-  <link rel="stylesheet" href="./base.css?v=20261209b">
-  <link rel="stylesheet" href="./guide.css?v=20261209b">
+  <link rel="stylesheet" href="./tokens.css?v=20261209c">
+  <link rel="stylesheet" href="./base.css?v=20261209c">
+  <link rel="stylesheet" href="./guide.css?v=20261209c">
 </head>
 <body class="app-shell">
 
@@ -74,7 +74,7 @@
         <p class="section-desc">Panduan terstruktur mulai dari peta non-mirror, simulasi timer objektif, panduan tindakan per fase permainan dan kondisi, pelacak mikro makro Pos 1 sampai Pos 5, hingga playbook dan tips praktis.</p>
       </div>
       <div class="btn-row">
-        <span class="chip chip--cool">Patch 7.38 sampai 7.42</span>
+        <span class="chip chip--cool">Patch 7.42 / 7.42a</span>
         <span class="chip">Bahasa Indonesia</span>
       </div>
     </header>
@@ -132,7 +132,7 @@
           <div class="btn-row" role="group" aria-label="Mode tampilan peta">
             <button type="button" id="mode-lanes" class="btn btn--accent-active" aria-pressed="true" onclick="setMapOverlay('lanes')">Lane dan Matchup</button>
             <button type="button" id="mode-objectives" class="btn btn--accent-active" aria-pressed="false" onclick="setMapOverlay('objectives')">Objektif dan Rune</button>
-            <button type="button" id="mode-deadlane" class="btn btn--accent-active" aria-pressed="false" onclick="setMapOverlay('deadlane')">Dead Lane</button>
+            <button type="button" id="mode-control" class="btn btn--accent-active" aria-pressed="false" onclick="setMapOverlay('control')">Kontrol Zona dan Twin Gate</button>
             <button type="button" id="mode-farming" class="btn btn--accent-active" aria-pressed="false" onclick="setMapOverlay('farming')">Pola Farming Wave-to-Camp</button>
           </div>
 
@@ -451,25 +451,25 @@
                   <td data-label="Objektif"><span class="role-item-left"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/blink.png" alt="" width="32" height="24" class="item-thumb--sm" loading="lazy"><strong>Catapult dan Flagbearer</strong></span></td>
                   <td data-label="Jadwal" class="measured">Flagbearer 02:00+ (60d) / Siege tiap 05:00</td>
                   <td data-label="Area">Seluruh 3 Lane</td>
-                  <td data-label="Detail">Flagbearer creep memberi bonus aura regen dan gold ke sekitar saat dibunuh. Catapult (Siege Creep) tiap 5 menit efektif untuk menggempur Tower Tier-1 musuh.</td>
+                  <td data-label="Detail">Memastikan lane aman sambil memantau Power Rune atau Rotasi. Mulai menit 30:00 Flagbearer muncul tiap wave, dan di 35:00 jumlah Ranged creep bertambah lebih awal.</td>
                 </tr>
                 <tr>
                   <td data-label="Objektif"><span class="role-item-left"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/bottle_arcane.png" alt="" width="32" height="24" class="item-thumb--sm" loading="lazy"><strong>Shrine of Wisdom</strong></span></td>
                   <td data-label="Jadwal" class="measured">Tiap 07:00 (07:00, 14:00, …)</td>
                   <td data-label="Area">Area Offlane Jungle / Stream</td>
-                  <td data-label="Detail">Menggantikan Wisdom Rune sejak Patch 7.38. Berdiri di radius 300 unit hingga selesai terisi untuk mendapatkan XP besar bagi diri sendiri dan rekan dengan XP terendah. Timer berhenti jika ada musuh di radius.</td>
+                  <td data-label="Detail">Berdiri di radius 300 unit hingga selesai terisi untuk mendapatkan XP tim (200 + 200 per klaim di Patch 7.42). Pengisian terhenti jika ada musuh di dalam radius.</td>
                 </tr>
                 <tr>
                   <td data-label="Objektif"><span class="role-item-left"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/aegis.png" alt="" width="32" height="24" class="item-thumb--sm" loading="lazy"><strong>Roshan Pit (Sungai)</strong></span></td>
-                  <td data-label="Jadwal" class="measured">Ada sejak 00:00, Respawn 8 sampai 11m</td>
+                  <td data-label="Jadwal" class="measured">Ada sejak 00:00, Respawn menyusut hingga 5m</td>
                   <td data-label="Area">Top / Bot Sungai (berpindah tiap 5m dari 15:00)</td>
-                  <td data-label="Detail">Dimulai di Bottom Pit. Mulai menit 15:00 berpindah antara Top dan Bottom pit mengikuti siklus Siang/Malam. Menjatuhkan Aegis of the Immortal, lalu Cheese, Refresher Shard, atau Aghanim’s Blessing di kill berikutnya.</td>
+                  <td data-label="Detail">Dimulai di Bottom Pit, berpindah mengikuti Siang/Malam mulai 15:00. Di Patch 7.42 waktu respawn berkurang 1 menit tiap kali terbunuh hingga minimal 5 menit, dan HUD menampilkan sisa waktu Aegis.</td>
                 </tr>
                 <tr>
                   <td data-label="Objektif"><span class="role-item-left"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/aghanims_shard.png" alt="" width="32" height="24" class="item-thumb--sm" loading="lazy"><strong>Tormentor dan Neutral</strong></span></td>
-                  <td data-label="Jadwal" class="measured">Tormentor 15:00 atau 20:00 (respawn 10m)</td>
+                  <td data-label="Jadwal" class="measured">Tormentor 15:00 (respawn 10m)</td>
                   <td data-label="Area">Sudut peta berlawanan Roshan</td>
-                  <td data-label="Detail">Patch 7.42 memajukan spawn Tormentor ke 15:00 (20:00 di Patch 7.39 sampai 7.41), memberi Aghanim’s Shard ke hero net worth terendah. Neutral items menggunakan sistem Madstone dan Tier (Tier 1 awal game hingga Tier 4/5).</td>
+                  <td data-label="Detail">Patch 7.42 memajukan spawn ke 15:00 (4.000 barrier, 125g+ per pemain): selalu menjatuhkan Greater Horn of Battle (memanggil Super/Mega Creep), dan mulai kill ke-2 memberi Aghanim’s Shard ke tim.</td>
                 </tr>
               </tbody>
             </table>
@@ -493,8 +493,8 @@
 
         <div class="panel">
           <h3 class="panel-title">Twin Gates, Streams, dan Outpost</h3>
-          <p class="well-body"><strong>Twin Gates:</strong> Portal di pojok kiri atas dan kanan bawah (dekat Lotus Pool) aktif sejak 00:00 untuk rotasi instan antar side lane.</p>
-          <p class="well-body"><strong>Water Streams dan Outpost:</strong> Arus sungai di side lane memberi bonus kecepatan gerak jika searah aliran. Outpost musuh di main jungle dapat direbut setelah salah satu Tower Tier-2 mereka hancur untuk membuka vision dan titik Teleport.</p>
+          <p class="well-body"><strong>Twin Gates (Patch 7.42):</strong> Portal kini dipindahkan ke tepi luar peta bagian atas dan bawah (area camp banjir luar), aktif sejak 00:00 untuk rotasi silang antar side lane.</p>
+          <p class="well-body"><strong>Home Jungles dan Outpost:</strong> Camp jungle semakin terstruktur sebagai area ekonomi masing-masing sisi. Outpost musuh kini tetap dapat direbut meski hero sedang dalam status Silence.</p>
         </div>
       </div>
     </section>
@@ -506,10 +506,10 @@
 
       <div class="section-head">
         <div class="section-head-copy">
-          <h2>Panduan Fase Permainan Berdasarkan Kondisi (Pos 1 sampai Pos 5)</h2>
-          <p class="section-desc">Berbeda dari checklist skill di tab Mikro dan Makro, bagian ini memetakan apa yang harus dilakukan (+) dan dihindari (-) di Laning, Mid Game, maupun Late Game ketika posisi timmu sedang unggul ataupun tertinggal.</p>
+          <h2>Tabel Panduan Fase Permainan per Role (Pos 1 sampai Pos 5)</h2>
+          <p class="section-desc">Setiap role memiliki tabel panduan terstruktur untuk Laning Phase, Mid Game, dan Late Game (dipisahkan garis tebal), mencakup kondisi General (Umum), Menang / Unggul, serta Kalah / Tertinggal pada meta Patch 7.42.</p>
         </div>
-        <span class="chip chip--accent">5 Role × 6 Kondisi Fase</span>
+        <span class="chip chip--accent">3 Fase × 3 Kondisi per Role</span>
       </div>
 
       <!-- 5-Role Selector Grid (Game Phase Tab) -->
@@ -522,10 +522,10 @@
             </span>
             <span class="role-pick-top">
               <span class="role-pick-name">Hard Carry</span>
-              <span class="panel-meta measured">6 Kondisi</span>
+              <span class="panel-meta measured">3 Fase (9 Baris)</span>
             </span>
           </button>
-          <p class="role-pick-sub">Keputusan agresi lane, pindah Dead Lane, timing BKB, dan tutup High Ground.</p>
+          <p class="role-pick-sub">Agresi lane, pola Hit-and-Run Wave, timing BKB, dan tutup High Ground.</p>
         </div>
         <div id="phase-cell-pos2" class="role-pick-cell">
           <button type="button" id="phase-role-pos2" class="role-pick-btn" aria-pressed="false" onclick="selectPhaseRole('pos2')">
@@ -535,7 +535,7 @@
             </span>
             <span class="role-pick-top">
               <span class="role-pick-name">Mid Laner</span>
-              <span class="panel-meta measured">6 Kondisi</span>
+              <span class="panel-meta measured">3 Fase (9 Baris)</span>
             </span>
           </button>
           <p class="role-pick-sub">Kontrol Rune, pemulihan dari lane kalah, rotasi tempo, dan eksekusi late game.</p>
@@ -548,7 +548,7 @@
             </span>
             <span class="role-pick-top">
               <span class="role-pick-name">Offlaner</span>
-              <span class="panel-meta measured">6 Kondisi</span>
+              <span class="panel-meta measured">3 Fase (9 Baris)</span>
             </span>
           </button>
           <p class="role-pick-sub">Tekan Carry vs cut wave, kuasai jungle musuh, item aura, dan frontlining.</p>
@@ -561,7 +561,7 @@
             </span>
             <span class="role-pick-top">
               <span class="role-pick-name">Soft Support</span>
-              <span class="panel-meta measured">6 Kondisi</span>
+              <span class="panel-meta measured">3 Fase (9 Baris)</span>
             </span>
           </button>
           <p class="role-pick-sub">Blokir camp, rotasi Power Rune dan Shrine, Smoke terencana, dan split lane aman.</p>
@@ -574,7 +574,7 @@
             </span>
             <span class="role-pick-top">
               <span class="role-pick-name">Hard Support</span>
-              <span class="panel-meta measured">6 Kondisi</span>
+              <span class="panel-meta measured">3 Fase (9 Baris)</span>
             </span>
           </button>
           <p class="role-pick-sub">Trading agresif vs stack menyelamat, Lotus, vision Triangle, dan item save.</p>
@@ -587,7 +587,7 @@
           <h3 id="phase-active-role-title" style="font-size: var(--text-xl);">Pos 1: Hard Carry (Safe Lane)</h3>
           <p id="phase-active-role-summary" class="section-desc"></p>
         </div>
-        <div class="btn-row" role="group" aria-label="Filter fase dan kondisi">
+        <div class="btn-row" role="group" aria-label="Filter fase">
           <button type="button" id="phase-stage-all" class="btn btn--accent-active" aria-pressed="true" onclick="setPhaseStageFilter('all')">Semua Fase</button>
           <button type="button" id="phase-stage-laning" class="btn btn--accent-active" aria-pressed="false" onclick="setPhaseStageFilter('laning')">Laning (00 sampai 10m)</button>
           <button type="button" id="phase-stage-mid" class="btn btn--accent-active" aria-pressed="false" onclick="setPhaseStageFilter('mid')">Mid Game (10 sampai 25m)</button>
@@ -595,13 +595,14 @@
         </div>
       </div>
 
-      <div class="btn-row" role="group" aria-label="Filter kondisi unggul atau tertinggal">
+      <div class="btn-row" role="group" aria-label="Filter kondisi General, Menang, atau Kalah">
         <button type="button" id="phase-status-all" class="btn" aria-pressed="true" onclick="setPhaseStatusFilter('all')">Semua Kondisi</button>
+        <button type="button" id="phase-status-general" class="btn btn--cool" aria-pressed="false" onclick="setPhaseStatusFilter('general')">General (Umum)</button>
         <button type="button" id="phase-status-ahead" class="btn btn--ok" aria-pressed="false" onclick="setPhaseStatusFilter('ahead')">Menang / Unggul</button>
         <button type="button" id="phase-status-behind" class="btn btn--bad" aria-pressed="false" onclick="setPhaseStatusFilter('behind')">Kalah / Tertinggal</button>
       </div>
 
-      <div id="phase-cards-grid" class="panels panels--equal-2" aria-live="polite">
+      <div id="phase-tables-container" class="phase-blocks-stack" aria-live="polite">
         <!-- Populated by JS -->
       </div>
     </section>
@@ -633,7 +634,7 @@
             </span>
           </button>
           <div class="role-card-meter"><div id="role-meter-pos1" class="meter-fill meter-fill--accent"></div></div>
-          <p class="role-pick-sub">Safe Lane: farming, Dead Lane, dan teamfight carry.</p>
+          <p class="role-pick-sub">Safe Lane: farming, Hit-and-Run Wave, dan teamfight carry.</p>
         </div>
         <div id="mastery-cell-pos2" class="role-pick-cell">
           <button type="button" id="mastery-role-pos2" class="role-pick-btn" aria-pressed="false" onclick="selectMasteryRole('pos2')">
@@ -808,12 +809,12 @@
             <div class="trail-step">
               <div class="trail-step-head">
                 <span class="trail-window">10:00 sampai 18:00</span>
-                <span class="trail-role">Fase 2: Transisi dan Dead Lane</span>
+                <span class="trail-role">Fase 2: Transisi dan Rotasi Peta (7.42)</span>
               </div>
-              <div class="trail-title">Tinggalkan Safe Lane Saat Menjadi Dead Lane</div>
+              <div class="trail-title">Hit-and-Run Wave, Tormentor 15:00, dan Twin Gate</div>
               <ul class="trail-list">
-                <li>Begitu Offlaner musuh mencapai power spike (misal level 6 atau Blink/Vanguard) dan Tower Tier-1 Safe lane terancam, lane itu berubah menjadi <strong>Dead Lane</strong>.</li>
-                <li>Carry pindah ke area aman (Ancient Triangle + Offlane atau melalui Twin Gate) dan membangun ritme <strong>Wave ke Camp</strong> agar tidak ada waktu berjalan kosong (dead time).</li>
+                <li>Di Patch 7.42 nilai creep lane tetap jauh lebih tinggi dibanding neutral camp, sementara Twin Gate pindah ke tepi luar peta. Carry tidak perlu meninggalkan satu sisi secara total, cukup terapkan <strong>Hit-and-Run Wave</strong>: bersihkan wave dengan aman di bawah info minimap lalu putar ke camp terdekat atau Triangle.</li>
+                <li>Siapkan eksekusi <strong>Tormentor</strong> di menit 15:00 untuk menjatuhkan <em>Greater Horn of Battle</em> dan jaga ritme <strong>Wave ke Camp</strong> tanpa waktu jalan kosong.</li>
               </ul>
             </div>
 
@@ -1102,7 +1103,7 @@
                 </tr>
                 <tr>
                   <td data-label="Bagian"><strong>Setiap Kematian</strong></td>
-                  <td data-label="Audit">Apakah aku melihat minimap 5 detik sebelum mati, atau farm sendirian di Dead Lane saat musuh hilang?</td>
+                  <td data-label="Audit">Apakah aku melihat minimap 5 detik sebelum mati, atau memaksa push wave luar tanpa informasi posisi 3+ musuh?</td>
                   <td data-label="Perbaikan">Langsung mundur atau TP ke sisi aman ketika 3+ hero lawan menghilang dari peta.</td>
                 </tr>
                 <tr>
@@ -1152,9 +1153,20 @@
         nextHash = `#tab=mastery&role=${selectedMasteryRole}`;
       }
       if (window.location.hash !== nextHash) {
-        history.replaceState(null, '', nextHash);
+        history.replaceState(null, '', `${window.location.search}${nextHash}`);
       }
     }
+
+    window.addEventListener('hashchange', () => {
+      const next = readInitialState();
+      if (next.role) {
+        if (next.tab === 'fase') selectedPhaseRole = next.role;
+        else if (next.tab === 'mastery') selectedMasteryRole = next.role;
+      }
+      switchTab(next.tab);
+      renderPhaseView();
+      renderMasteryView();
+    });
 
     function switchTab(tabName) {
       if (!TAB_KEYS.includes(tabName)) tabName = 'peta';
@@ -1262,9 +1274,9 @@
 
     function setMapOverlay(mode) {
       currentMapOverlay = mode;
-      ['lanes', 'objectives', 'deadlane', 'farming'].forEach(m => {
+      ['lanes', 'objectives', 'control', 'farming'].forEach(m => {
         const btn = document.getElementById(`mode-${m}`);
-        btn.setAttribute('aria-pressed', m === mode ? 'true' : 'false');
+        if (btn) btn.setAttribute('aria-pressed', m === mode ? 'true' : 'false');
       });
       document.getElementById('lane-filter-row').hidden = mode !== 'lanes';
       if (mode !== 'objectives') selectedMapPin = null;
@@ -1421,7 +1433,7 @@
         } else if (currentLaneFilter === 'safelane') {
           infoPanel.innerHTML = `
             <span class="well-title">Fokus Safe Lane (${isRad ? 'Bawah' : 'Atas'})</span>
-            <p class="well-body">Diisi oleh Hard Carry (Pos 1) dan Hard Support (Pos 5). Tower Tier-1 lebih dekat ke titik temu creep sehingga lebih aman untuk farming awal, namun setelah menit 10 sampai 15 lane ini sering berubah menjadi Dead Lane.</p>
+            <p class="well-body">Diisi oleh Hard Carry (Pos 1) dan Hard Support (Pos 5). Tower Tier-1 lebih dekat ke titik temu creep sehingga lebih aman untuk farming awal. Di Patch 7.42, setelah Tier-1 hancur kamu tetap bisa memetik wave secara cepat (Hit-and-Run) bersama rute home jungle dan Twin Gate tepi peta.</p>
           `;
         } else if (currentLaneFilter === 'midlane') {
           infoPanel.innerHTML = `
@@ -1477,43 +1489,49 @@
           `;
         }
 
-      } else if (currentMapOverlay === 'deadlane') {
+      } else if (currentMapOverlay === 'control') {
         if (isRad) {
           svgContent = `
-            <!-- Radiant Dead Lane (Bot & Main Jungle) -->
-            <path d="M 145 331 L 306 331 Q 340 331, 340 296 L 340 205" fill="none" stroke="var(--color-bad)" stroke-width="14" stroke-opacity="0.35" stroke-linecap="round"></path>
-            <circle cx="235" cy="290" r="46" fill="var(--color-bad-soft)" fill-opacity="0.65" stroke="var(--color-bad)" stroke-dasharray="4 4"></circle>
-            <text x="235" y="286" text-anchor="middle" fill="var(--color-bad)" font-size="9" font-weight="500">DEAD LANE</text>
-            <text x="235" y="298" text-anchor="middle" fill="var(--color-ink)" font-size="7.5">Pos 1 rawan di-gank</text>
+            <!-- Outer Side-Lane Hit-and-Run Wave + Twin Gate Edge -->
+            <path d="M 145 331 L 306 331 Q 340 331, 340 296 L 340 205" fill="none" stroke="var(--color-warn)" stroke-width="12" stroke-opacity="0.35" stroke-linecap="round"></path>
+            <circle cx="242" cy="306" r="42" fill="var(--color-warn-soft)" fill-opacity="0.7" stroke="var(--color-warn)" stroke-dasharray="4 4"></circle>
+            <text x="242" y="302" text-anchor="middle" fill="var(--color-warn)" font-size="8" font-weight="500">HIT-AND-RUN WAVE</text>
+            <text x="242" y="313" text-anchor="middle" fill="var(--color-ink)" font-size="7">Shove cepat di bawah info</text>
 
-            <!-- Radiant Safe Farming Area (Triangle + Top Offlane) -->
+            <!-- Ancient Triangle & Top Rotations -->
             <ellipse cx="112" cy="212" rx="52" ry="42" fill="var(--color-ok-soft)" fill-opacity="0.7" stroke="var(--color-ok)" stroke-width="1.5"></ellipse>
-            <text x="112" y="209" text-anchor="middle" fill="var(--color-ok)" font-size="8.5" font-weight="500">ZONA AMAN POS 1</text>
-            <text x="112" y="221" text-anchor="middle" fill="var(--color-ink)" font-size="7.5">Triangle dan Top Lane</text>
+            <text x="112" y="209" text-anchor="middle" fill="var(--color-ok)" font-size="8.5" font-weight="500">TRIANGLE & TOP</text>
+            <text x="112" y="221" text-anchor="middle" fill="var(--color-ink)" font-size="7.5">Rotasi via Twin Gate</text>
+
+            <!-- Outer Rim Twin Gate Connection -->
+            <path d="M 38 78 Q 20 200, 362 322" fill="none" stroke="var(--color-cool)" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.75"></path>
           `;
         } else {
           svgContent = `
-            <!-- Dire Dead Lane (Top & Main Jungle) -->
-            <path d="M 59 195 L 59 102 Q 59 68, 94 68 L 250 68" fill="none" stroke="var(--color-bad)" stroke-width="14" stroke-opacity="0.35" stroke-linecap="round"></path>
-            <circle cx="165" cy="110" r="46" fill="var(--color-bad-soft)" fill-opacity="0.65" stroke="var(--color-bad)" stroke-dasharray="4 4"></circle>
-            <text x="165" y="106" text-anchor="middle" fill="var(--color-bad)" font-size="9" font-weight="500">DEAD LANE</text>
-            <text x="165" y="118" text-anchor="middle" fill="var(--color-ink)" font-size="7.5">Pos 1 rawan di-gank</text>
+            <!-- Dire Outer Hit-and-Run Wave + Twin Gate Edge -->
+            <path d="M 59 195 L 59 102 Q 59 68, 94 68 L 250 68" fill="none" stroke="var(--color-warn)" stroke-width="12" stroke-opacity="0.35" stroke-linecap="round"></path>
+            <circle cx="158" cy="94" r="42" fill="var(--color-warn-soft)" fill-opacity="0.7" stroke="var(--color-warn)" stroke-dasharray="4 4"></circle>
+            <text x="158" y="90" text-anchor="middle" fill="var(--color-warn)" font-size="8" font-weight="500">HIT-AND-RUN WAVE</text>
+            <text x="158" y="101" text-anchor="middle" fill="var(--color-ink)" font-size="7">Shove cepat di bawah info</text>
 
-            <!-- Dire Safe Farming Area (Triangle + Bot Offlane) -->
+            <!-- Dire Triangle & Bot Rotations -->
             <ellipse cx="288" cy="188" rx="52" ry="42" fill="var(--color-ok-soft)" fill-opacity="0.7" stroke="var(--color-ok)" stroke-width="1.5"></ellipse>
-            <text x="288" y="185" text-anchor="middle" fill="var(--color-ok)" font-size="8.5" font-weight="500">ZONA AMAN POS 1</text>
-            <text x="288" y="197" text-anchor="middle" fill="var(--color-ink)" font-size="7.5">Triangle dan Bot Lane</text>
+            <text x="288" y="185" text-anchor="middle" fill="var(--color-ok)" font-size="8.5" font-weight="500">TRIANGLE & BOT</text>
+            <text x="288" y="197" text-anchor="middle" fill="var(--color-ink)" font-size="7.5">Rotasi via Twin Gate</text>
+
+            <path d="M 362 322 Q 380 200, 38 78" fill="none" stroke="var(--color-cool)" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.75"></path>
           `;
         }
 
         legendRow.innerHTML = `
-          <span class="legend-item"><span class="legend-swatch legend-swatch--bad"></span>Dead Lane (Tinggalkan setelah menit 10 sampai 15)</span>
-          <span class="legend-item"><span class="legend-swatch legend-swatch--ok"></span>Zona Aman Carry (Triangle dan Offlane)</span>
+          <span class="legend-item"><span class="legend-swatch legend-swatch--warn"></span>Wave Luar (Pola Hit-and-Run di bawah info minimap)</span>
+          <span class="legend-item"><span class="legend-swatch legend-swatch--ok"></span>Poros Triangle, Home Jungle, dan Lane Aman</span>
+          <span class="legend-item"><span class="legend-swatch legend-swatch--cool"></span>Jalur Rotasi Twin Gate Tepi Peta (7.42)</span>
         `;
 
         infoPanel.innerHTML = `
-          <span class="well-title">Konsep Dead Lane</span>
-          <p class="well-body">Setelah menit 10 sampai 15, Tower Tier-1 Safe lane umumnya terancam atau hancur karena Offlaner musuh terus menekan. Jika Carry memaksa farm sendirian di Dead Lane tanpa informasi posisi musuh, ia hampir pasti terculik. Solusinya: relokasi Carry ke Ancient Triangle dan sisi Offlane tim sendiri (atau melalui Twin Gate), sementara Support atau hero yang sulit dibunuh mendorong balik Dead Lane sebentar lalu mundur.</p>
+          <span class="well-title">Kontrol Zona Peta dan Rotasi Twin Gate (Patch 7.42)</span>
+          <p class="well-body">Pada peta luas Patch 7.42 dengan Twin Gate di tepi luar peta dan penyesuaian ekonomi neutral camp, meninggalkan satu side lane selamanya sudah kurang tepat. Terapkan pola Hit-and-Run: bersihkan wave side lane saat posisi inisiator musuh terlihat di peta, ambil home jungle di dekatnya, lalu berpindah ke Triangle atau menyeberang memakai Twin Gate.</p>
         `;
 
       } else if (currentMapOverlay === 'farming') {
@@ -1577,10 +1595,10 @@
         summary: 'Pemegang prioritas resource tertinggi. Tugas utamanya mengubah gold menjadi keunggulan item late-game untuk menghancurkan tower dan memenangkan teamfight krusial.',
         phases: [
           'Laning (00:00 sampai 10:00): Jaga equilibrium dengan Creep Aggro, fokus Ranged dan Flagbearer creep, jangan memaksa fight jika belum punya item dasar.',
-          'Mid-game (10:00 sampai 22:00): Tinggalkan Safe lane begitu menjadi Dead Lane; farm memutar antara Triangle dan Offlane dengan ritme Wave ke Camp.',
-          'Late-game (22:00+): Paksakan perang hanya setelah BKB/Manta/item kunci selesai dan tim siap mengeksekusi objektif besar seperti Roshan.'
+          'Mid-game (10:00 sampai 22:00): Gunakan pola Hit-and-Run Wave dan putar ke Home Jungle serta Triangle (Wave ke Camp), lalu manfaatkan Twin Gate untuk rotasi aman.',
+          'Late-game (22:00+): Paksakan perang hanya setelah BKB/Manta/item kunci selesai dan tim siap mengeksekusi objektif besar seperti Roshan serta Tormentor.'
         ],
-        badHabit: 'Terus farming di Dead Lane sendirian saat 3+ musuh hilang, atau memaksa TP ke perang jauh saat BKB masih kurang 500 gold.',
+        badHabit: 'Farming AFK jauh dari tim di sisi gelap saat 3+ musuh hilang dari minimap, atau memaksa TP ke perang jauh saat BKB masih kurang 500 gold.',
         goodHabit: 'Langsung relokasi ke sisi peta yang aman bersama ward Support, dorong wave secepat mungkin, lalu hanya ikut teamfight ketika item spike sudah siap.'
       },
       2: {
@@ -1777,9 +1795,9 @@
       // Phase Label
       const phaseEl = document.getElementById('phase-label');
       if (mins < 10) phaseEl.textContent = 'Fase 1: Laning Phase (Fokus equilibrium, Lotus, dan Rune awal)';
-      else if (mins < 18) phaseEl.textContent = 'Fase 2: Transisi dan Dead Lane (Carry pindah ke Triangle/Offlane)';
-      else if (mins < 30) phaseEl.textContent = 'Fase 3: Mid-Game Macro (Kontrol area, Roshan, dan Tormentor)';
-      else phaseEl.textContent = 'Fase 4: Late Game (Disiplin Aegis, High Ground, dan Buyback)';
+      else if (mins < 18) phaseEl.textContent = 'Fase 2: Mid Game, Tormentor 15:00, dan Kontrol Zona Peta';
+      else if (mins < 30) phaseEl.textContent = 'Fase 3: Tempo Peta, Roshan Respawn Cepat, dan High Ground';
+      else phaseEl.textContent = 'Fase 4: Late Game (Flagbearer Tiap Wave, Aegis, dan Buyback)';
 
       // Day / Night Cycle (Every 5 minutes)
       const cycleBlock = Math.floor(mins / 5);
@@ -1934,9 +1952,9 @@
       } else if (mins < 6) {
         tipEl.innerHTML = `<span class="well-title">Fokus Menit 02:00 sampai 06:00</span><p class="well-body">Perhatikan kontes Healing Lotus 03:00 di side lane dan Water Rune 02:00/04:00 di Mid. Support bersiap rotasi ke sungai menjelang 05:50 untuk Power Rune pertama.</p>`;
       } else if (mins < 15) {
-        tipEl.innerHTML = `<span class="well-title">Fokus Menit 06:00 sampai 15:00</span><p class="well-body">Amankan Shrine of Wisdom di 07:00 dan 14:00. Waspadai pergeseran Safe lane menjadi Dead Lane begitu Tower Tier-1 terancam; Carry bersiap pindah ke Triangle/Offlane.</p>`;
+        tipEl.innerHTML = `<span class="well-title">Fokus Menit 06:00 sampai 15:00</span><p class="well-body">Amankan Shrine of Wisdom di 07:00 dan 14:00, lalu bersiap mengambil Tormentor tepat di 15:00. Terapkan pola Hit-and-Run Wave serta rotasi Twin Gate di tepi luar peta sesuai informasi minimap.</p>`;
       } else {
-        tipEl.innerHTML = `<span class="well-title">Fokus Menit 15:00 ke Atas</span><p class="well-body">Roshan mulai berpindah pit mengikuti siklus Siang/Malam. Dorong wave sebelum melakukan Smoke, amankan Tormentor untuk Aghanim’s Shard, dan jangan paksa High Ground tanpa Aegis.</p>`;
+        tipEl.innerHTML = `<span class="well-title">Fokus Menit 15:00 ke Atas</span><p class="well-body">Roshan mulai berpindah pit dan timer respawn-nya makin cepat tiap kali terbunuh hingga 5 menit. Gunakan Greater Horn of Battle dari Tormentor sebelum menekan High Ground dengan Aegis.</p>`;
       }
     }
 
@@ -2001,7 +2019,7 @@
         name: 'Illusion Rune',
         icon: 'bottle_illusion',
         stats: 'Durasi 75 detik | 2 Ilusi (35% Melee / 30% Ranged Dmg) | 40% Item Potency',
-        tip: 'Kirim 1 ilusi untuk melakukan stack camp di detik :53, atau dorong Dead Lane aman tanpa mengekspos hero asli.'
+        tip: 'Kirim 1 ilusi untuk melakukan stack camp di detik :53, atau dorong wave side lane berisiko secara aman tanpa mengekspos hero asli.'
       },
       invis: {
         name: 'Invisibility Rune',
@@ -2131,15 +2149,15 @@
       {
         id: 'q1',
         icon: 'bfury',
-        tag: 'Pos 1 (Menit 11:30)',
-        prompt: 'Tower Tier-1 Safe Lane timmu baru hancur dan 3 hero musuh hilang dari minimap. Apa keputusan terbaik sebagai Hard Carry?',
+        tag: 'Pos 1 (Menit 12:30)',
+        prompt: 'Tower Tier-1 Safe Lane timmu hancur dan 4 hero musuh menghilang dari minimap. Sebagai Hard Carry di Patch 7.42, apa langkah paling tepat?',
         options: [
-          'Tetap farm di Safe Lane dekat reruntuhan tower karena masih banyak creep.',
-          'Mundur dari Dead Lane, berpindah ke Ancient Triangle atau Offlane timmu yang lebih aman.'
+          'Tetap diam memukul wave di bawah tepi peta gelap berlama-lama tanpa melihat posisi inisiator lawan.',
+          'Mundur sementara ke area Triangle atau pakai Twin Gate tepi luar peta menuju lane berlawanan, lalu ambil wave secara Hit-and-Run hanya setelah musuh terlihat.'
         ],
         correct: 1,
-        badNote: 'Bertahan di Dead Lane tanpa vision membuatmu menjadi target gank paling mudah.',
-        goodNote: 'Carry wajib segera meninggalkan Dead Lane dan menerapkan pola Wave ke Camp di sisi yang aman.'
+        badNote: 'Bertahan terlalu lama di area tanpa vision saat 4 musuh hilang membuatmu menjadi target gank paling mudah.',
+        goodNote: 'Pada peta luas Patch 7.42, prioritaskan wave lane yang aman secara Hit-and-Run dan manfaatkan Home Jungle serta Twin Gate berdasarkan info minimap.'
       },
       {
         id: 'q2',
@@ -2268,142 +2286,144 @@
     }
 
     // =========================================================================
-    // 5B. GAME PHASE ACTION GUIDE PER ROLE & CONDITION (TAB 3)
+    // 5B. GAME PHASE STRUCTURED TABLE GUIDE PER ROLE & CONDITION (TAB 3)
     // =========================================================================
     let selectedPhaseRole = 'pos1';
     let currentPhaseStageFilter = 'all';
     let currentPhaseStatusFilter = 'all';
 
+    const PHASE_BLOCKS = [
+      { key: 'laning', title: 'Fase 1: Laning Phase', windowLabel: '00:00 sampai 10:00' },
+      { key: 'mid', title: 'Fase 2: Mid Game dan Objektif Peta', windowLabel: '10:00 sampai 25:00' },
+      { key: 'late', title: 'Fase 3: Late Game dan High Ground', windowLabel: '25:00 ke atas' }
+    ];
+
     const gamePhaseData = {
       pos1: {
         shortLabel: 'Pos 1',
         title: 'Pos 1: Hard Carry (Safe Lane)',
-        summary: 'Sebagai sumber damage utama late game, tugas Pos 1 berubah drastis antara menang lane (menekan tower dan farm luas) dengan kalah lane (menghindari Dead Lane dan mengejar ketertinggalan lewat Wave-to-Camp).',
-        scenarios: [
+        summary: 'Sebagai sumber damage utama late game, tugas Pos 1 terbagi jelas antara aturan umum tiap fase serta penyesuaian saat menang matchup maupun kalah tempo pada Patch 7.42.',
+        rows: [
           {
-            id: 'pos1-laning-ahead',
-            phase: 'laning',
-            phaseLabel: 'Laning Phase (00:00 sampai 10:00)',
-            status: 'ahead',
-            statusLabel: 'Menang Hero Power',
-            icon: 'tango',
-            title: 'Unggul Matchup 2v2 dan Power Spike Awal',
-            situation: 'Kamu dan Pos 5 punya kombinasi stun/slow atau damage fisik lebih tinggi dari Offlaner dan Pos 4 lawan sejak level 1 sampai 3.',
-            focus: 'Target 55+ Last Hit menit 10 | Freeze depan Tower T1',
+            phase: 'laning', status: 'general', statusLabel: 'General (Umum)', icon: 'tango',
+            title: 'Fondasi Last Hit dan Equilibrium Safe Lane',
+            focus: '50+ LH menit 10 | Prioritas Ranged & Flagbearer',
             doList: [
-              'Minta Pos 5 mengontrol Lotus dan half-pull sambil kamu menahan equilibrium tepat di depan Tower Tier-1 sendiri agar Offlaner lawan jauh dari zona aman.',
-              'Berdiri agresif di dekat Ranged creep lawan begitu kalian unggul level 2/3, paksa mereka memakan Tango sambil tetap mengutamakan Ranged dan Flagbearer creep.',
-              'Konversi keunggulan level 6 menjadi kill atau pengusiran Carry/Offlaner mereka dari lane, lalu ambil camp Small/Hard di jeda antar wave.'
+              'Terapkan urutan prioritas di lane: Ranged/Flagbearer creep dulu, lalu Last Hit Melee aman, Deny creep sendiri, dan baru pukul musuh saat tidak ada creep sekarat.',
+              'Tarik Creep Aggro (klik kanan musuh dalam radius 500 unit) agar melee creep musuh tertarik mendekat ke arah tower sendiri.',
+              'Pantau waktu 03:00 dan 06:00 untuk membantu Pos 5 mengamankan Healing Lotus Pool.'
             ],
             dontList: [
-              'Jangan mendorong wave sembarangan ke bawah Tower musuh kecuali ingin memetik Healing Lotus atau menghancurkan tower dengan Catapult.',
-              'Jangan memukul hero lawan jika masih ada 2 sampai 3 creep sekarat yang harus di-last hit atau di-deny.',
-              'Jangan mengejar kill terlalu dalam ke belakang Tower Tier-1 musuh tanpa vision jalur rotasi Mid.'
+              'Jangan memukul creep berulang kali tanpa alasan sehingga gelombang creep terdorong terlalu jauh ke depan tower lawan.',
+              'Jangan menghabiskan mana hanya untuk harass kecil hingga gagal mengamankan Flagbearer creep.'
             ]
           },
           {
-            id: 'pos1-laning-behind',
-            phase: 'laning',
-            phaseLabel: 'Laning Phase (00:00 sampai 10:00)',
-            status: 'behind',
-            statusLabel: 'Kalah Hero Power',
-            icon: 'power_treads',
-            title: 'Matchup Berat dan Tertekan Duo Offlane Lawan',
-            situation: 'Offlaner lawan punya armor, regen, atau burst jauh lebih kuat sehingga mendekati creep terlalu lama berisiko mati seketika.',
-            focus: 'Tarik Creep Aggro tiap 10 detik | Siap pindah Jungle menit 6 sampai 8',
+            phase: 'laning', status: 'ahead', statusLabel: 'Menang Hero Power', icon: 'power_treads',
+            title: 'Unggul Matchup 2v2 dan Tekan Offlaner',
+            focus: 'Freeze depan Tower T1 | Kuras Tango musuh',
             doList: [
-              'Gunakan Creep Aggro setiap gelombang creep datang untuk menarik creep melee lawan ke arah Ranged creep milikmu yang lebih aman.',
-              'Beli ekstra regen (Tango/Salve) serta komponen stat murah (Wraith Band/Bracer/Magic Wand) untuk bertahan sampai mampu membersihkan camp hutan.',
-              'Begitu mati dua kali atau Offlaner musuh mencapai level 6 sementara kamu tidak punya cara bertahan, segera pindah ke Ancient Triangle atau pakai Twin Gate ke Offlane.'
+              'Minta Pos 5 menjaga keseimbangan lane dengan half-pull (:15/:45) sambil kamu menahan posisi creep tepat di jangkauan aman Tower Tier-1.',
+              'Berdiri agresif di sisi Ranged creep lawan saat kalian unggul level 2/3 untuk menguras regen lawan dan memutus XP mereka.',
+              'Konversi spike level 6 menjadi kill lalu selesaikan farm camp Small/Hard di jeda antar wave.'
             ],
             dontList: [
-              'Jangan bertahan mati konyol hanya demi mendapatkan 1 Melee creep yang dijaga dua hero lawan.',
-              'Jangan menyalahkan Support jika memang kalah komposisi hero; komunikasikan kebutuhan ekstra pull dan ward jalur gank.',
-              'Jangan membeli komponen Battle Fury mahal tanpa membeli Boots dan stat bertahan bila lane terus mendapat tekanan.'
+              'Jangan diving menembus Tower Tier-1 musuh tanpa melakukan Tower Aggro Reset dan tanpa melihat posisi Mid musuh.',
+              'Jangan berhenti melakukan Deny ketika Offlaner lawan berupaya mencuri XP.'
             ]
           },
           {
-            id: 'pos1-mid-ahead',
-            phase: 'mid',
-            phaseLabel: 'Mid Game (10:00 sampai 25:00)',
-            status: 'ahead',
-            statusLabel: 'Menang Lane',
-            icon: 'bfury',
-            title: 'Ekspansi Peta Setelah Item Farming Pertama Jadi',
-            situation: 'Kamu unggul net worth di top leaderboard, Battle Fury/Maelstrom/Radiance/Manta cepat selesai, dan Tower Tier-1 musuh mulai runtuh.',
-            focus: 'Pola Wave-to-Camp | Kontrol Jungle Lawan Bersama Tim',
+            phase: 'laning', status: 'behind', statusLabel: 'Kalah Hero Power', icon: 'bfury',
+            title: 'Bertahan di Matchup Berat dan Siap Pindah Jungle',
+            focus: 'Creep Aggro tiap wave | Pindah Home Jungle menit 6 sampai 8',
             doList: [
-              'Terapkan ritme Wave-to-Camp dengan mendahulukan gelombang creep lane yang aman lalu berputar membersihkan camp Ancient Triangle dan camp besar di dekatnya.',
-              'Bekerja sama dengan Mid dan Offlaner untuk mengambil alih area jungle utama lawan setelah Tower Tier-1 mereka tumbang.',
-              'Selalu cek apakah kamu siap ikut perang untuk objektif Tower Tier-2 atau Roshan pertama begitu selesai meracik BKB atau Manta Style.'
+              'Gunakan Creep Aggro setiap wave tiba agar kamu tetap bisa last hit di dekat Tower tanpa terkena combo dua hero lawan.',
+              'Beli ekstra Tango/Salve dan stat murah (Wraith Band/Bracer/Magic Wand) untuk memperlancar transisi ke camp Home Jungle.',
+              'Begitu mati dua kali atau Offlaner lawan terlalu kuat di level 6, pindah ke Ancient Triangle atau pakai Twin Gate tepi peta untuk mencari lane lebih aman.'
             ],
             dontList: [
-              'Jangan berdiam pasif hanya di hutan sendiri saat tim sudah unggul dan mampu menekan area lawan.',
-              'Jangan memperlihatkan posisi farm di Dead Lane sendirian tanpa ada rekan di dekatmu atau TP yang siap pakai.',
-              'Jangan melewatkan gelombang creep lane demi memukul 1 camp jungle kecil yang nilai gold dan XP-nya lebih rendah.'
+              'Jangan bertahan mati berulang kali demi 1 atau 2 Melee creep yang dijaga penuh Offlaner dan Pos 4 lawan.',
+              'Jangan menunda Boots dan regen awal hanya untuk langsung mengejar resep item farming mahal.'
             ]
           },
           {
-            id: 'pos1-mid-behind',
-            phase: 'mid',
-            phaseLabel: 'Mid Game (10:00 sampai 25:00)',
-            status: 'behind',
-            statusLabel: 'Kalah Lane',
-            icon: 'manta',
-            title: 'Pemulihan Net Worth dan Split-Push Aman dari Ketertinggalan',
-            situation: 'Tower Tier-1 Safe Lane cepat hancur, tim tertinggal kill dan map control, serta item inti pertamamu terlambat beberapa menit.',
-            focus: 'Hindari perang meragukan | Dorong side lane terjauh lalu sembunyi',
+            phase: 'mid', status: 'general', statusLabel: 'General (Umum)', icon: 'manta',
+            title: 'Pola Wave-to-Camp dan Hit-and-Run Wave (Patch 7.42)',
+            focus: 'Wave Lane > Camp Neutral | Tormentor 15:00 | Twin Gate',
             doList: [
-              'Pindah sepenuhnya ke sisi terjauh dari pergerakan musuh (berlawanan dengan posisi ward atau smoke mereka) untuk membersihkan wave lalu langsung mundur ke pepohonan.',
-              'Gunakan Manta illusion atau skill area untuk mendorong wave berbahaya tanpa mengekspos posisi hero aslimu di minimap.',
-              'Tahan TP menuju teamfight 4v5 yang jauh dan berisiko tinggi apabila kamu masih kurang 400 sampai 700 gold menuju Black King Bar atau item kunci.'
+              'Di Patch 7.42 neutral camp memberi nilai lebih kecil dibanding creep lane: utamakan pola Wave-to-Camp dan bersihkan wave side lane secara Hit-and-Run saat inisiator musuh terlihat di minimap.',
+              'Manfaatkan Home Jungle di sekitar lane serta Twin Gate tepi luar peta untuk berpindah sisi dengan cepat.',
+              'Ikut bergabung bersama tim di menit 15:00 untuk menaklukkan Tormentor (mendapat Greater Horn of Battle) hanya jika wave aman sudah didorong.'
             ],
             dontList: [
-              'Jangan memaksakan TP membela Tower Tier-1 yang nyaris hancur ketika 4 hero musuh mengepung tanpa inisiasi kuat di timmu.',
-              'Jangan farming di jalur gelap tanpa informasi posisi inisiator lawan di minimap.',
-              'Jangan membeli item damage egois jika musuh penuh disable; prioritaskan BKB atau Linken agar tidak langsung mati di perang berikutnya.'
+              'Jangan farming pasif hanya di jungle sendiri sambil membiarkan seluruh wave lane masuk merusak tower tanpa dibersihkan.',
+              'Jangan ikut perang acak 4v5 yang jauh apabila item kunci (Battle Fury/Manta/BKB) hanya kurang 500 gold lagi.'
             ]
           },
           {
-            id: 'pos1-late-ahead',
-            phase: 'late',
-            phaseLabel: 'Late Game (25:00+)',
-            status: 'ahead',
-            statusLabel: 'Unggul / Menutup Game',
-            icon: 'aegis',
-            title: 'Mengunci Peta dengan Aegis dan Disiplin High Ground',
-            situation: 'Tim unggul 10k+ net worth, seluruh Tower Tier-2 lawan telah rata, dan kini tiba waktunya menembus High Ground.',
-            focus: 'Roshan + Tormentor | Map Starvation | Paksa High Ground dengan Aegis',
+            phase: 'mid', status: 'ahead', statusLabel: 'Menang Lane', icon: 'bfury',
+            title: 'Ekspansi Map dan Kuasai Jungle Lawan',
+            focus: 'Target 180 sampai 250+ LH menit 20 | BKB Timing -> Roshan',
             doList: [
-              'Dorong seluruh 3 lane bersamaan (Map Starvation) untuk mengurung lawan di dalam base sambil tim mengambil seluruh camp jungle peta.',
-              'Ambil Roshan agar kamu memegang Aegis dan rebut Tormentor bersama tim sebelum melangkah naik ke Tower Tier-3.',
-              'Pilih item reaktif penutup game seperti Nullifier untuk menembus Glimmer/Ghost/Eul’s Support lawan atau Swift Blink/Satanic, sambil tetap menyisakan gold Buyback.'
+              'Setelah Battle Fury/Maelstrom/Manta selesai cepat, tekan side lane lawan secara terstruktur bersama Pos 3 dan Support untuk mengambil alih area jungle mereka.',
+              'Begitu BKB selesai, segera pimpin tim mengambil Roshan pertama dan merobohkan sisa Tower Tier-2 musuh.'
             ],
             dontList: [
-              'Jangan mendobrak Tower Tier-3 tanpa Aegis atau keunggulan jumlah hero yang jelas karena risiko throw sangat tinggi.',
-              'Jangan memaksa menghancurkan barak ketika durasi BKB sedang habis dan semua ultimate besar musuh masih siap dipakai.',
-              'Jangan menghabiskan seluruh gold untuk Moon Shard/upgrade kecil hingga status Buyback menjadi tidak tersedia.'
+              'Jangan memperlambat tempo dengan bersembunyi sendirian jauh di hutan belakang saat timmu mampu mendominasi peta.',
+              'Jangan membuang durasi BKB untuk situasi tanpa tujuan tower atau pick-off core penting.'
             ]
           },
           {
-            id: 'pos1-late-behind',
-            phase: 'late',
-            phaseLabel: 'Late Game (25:00+)',
-            status: 'behind',
-            statusLabel: 'Tertinggal / Comeback',
-            icon: 'black_king_bar',
-            title: 'Pertahanan High Ground, Split-Cut Wave, dan Eksekusi Counter',
-            situation: 'Musuh memegang kendali peta serta Aegis dan bersiap mengepung Tower Tier-3 serta barak timmu.',
-            focus: 'Simpan Buyback Wajib | Fokus Incar Backline atau Target Salah Posisi',
+            phase: 'mid', status: 'behind', statusLabel: 'Kalah Lane', icon: 'smoke_of_deceit',
+            title: 'Split-Push Terkalkulasi dan Kejar Item Kunci',
+            focus: 'Dorong sisi berlawanan ward musuh | Jaga nyawa di fog',
             doList: [
-              'Selalu simpan gold Buyback sebelum melakukan pertahanan base karena satu kali mati tanpa Buyback di menit 40+ berarti kekalahan instan.',
-              'Bersabar di belakang Offlaner/Support dan tunggu musuh membuang BKB atau membuka celah di dekat Tower Tier-3 sebelum kamu mengaktifkan BKB untuk membalikkan perang.',
-              'Fokuskan item ke jawaban paling krusial terhadap core musuh (Silver Edge untuk pasif keras, MKB untuk evasion, atau Nullifier untuk save mereka).'
+              'Selalu farm di sisi peta yang berlawanan dengan posisi berkumpul 4 sampai 5 hero lawan untuk memaksa mereka membuang TP Scroll.',
+              'Kirim ilusi Manta atau gunakan spell jarak jauh membersihkan wave berisiko sambil hero asli langsung masuk kembali ke pepohonan.',
+              'Prioritaskan item defensif penyelamat seperti Black King Bar atau Linken’s Sphere sebelum memaksa hadir di teamfight penuh.'
             ],
             dontList: [
-              'Jangan berjalan keluar dari area base seorang diri mengejar hero umpan ketika Roshan sedang dikuasai musuh.',
-              'Jangan menekan BKB terlalu awal sebelum ancaman stun utama musuh berada di jarak seranganmu.',
-              'Jangan langsung menyerah: menangkan satu kali pertahanan High Ground dengan Buyback sudah cukup menyamakan selisih gold puluhan ribu.'
+              'Jangan melakukan TP membela Tower Tier-1 yang hampir hancur ketika seluruh tim lawan berdiri di sana.',
+              'Jangan berjalan di jalur terbuka tanpa ward di dekat pintu masuk Home Jungle timmu.'
+            ]
+          },
+          {
+            phase: 'late', status: 'general', statusLabel: 'General (Umum)', icon: 'aegis',
+            title: 'Kontrol Roshan Respawn Cepat dan Disiplin Buyback',
+            focus: 'Roshan respawn hingga 5m | Flagbearer 30:00+ | Buyback 35:00+',
+            doList: [
+              'Di Patch 7.42 timer respawn Roshan menyusut tiap kali mati hingga minimal 5 menit, dan wave menit 30:00+ selalu membawa Flagbearer serta Ranged tambahan di 35:00+: dorong seluruh lane sebelum perang besar.',
+              'Mulai menit 35 ke atas, selalu sisakan tabungan gold Buyback di HUD sebelum memutuskan membeli komponen item keenam.'
+            ],
+            dontList: [
+              'Jangan berjalan berjauhan tanpa Buyback ketika timer Roshan sudah masuk jendela respawn.',
+              'Jangan membuang seluruh item save maupun BKB di depan base tanpa tujuan objektif jelas.'
+            ]
+          },
+          {
+            phase: 'late', status: 'ahead', statusLabel: 'Unggul / Menutup Game', icon: 'nullifier',
+            title: 'Map Starvation, Greater Horn of Battle, dan Siege Aman',
+            focus: 'Aegis + Horn of Battle | Nullifier lawan Save Support',
+            doList: [
+              'Ambil Aegis di Roshan pit plus Greater Horn of Battle dari Tormentor untuk memaksa gelombang Super/Mega Creep mendobrak High Ground dengan aman.',
+              'Pilih item penutup seperti Nullifier (untuk menghapus Glimmer/Ghost/Eul’s Support musuh), Silver Edge, atau Swift Blink sambil mengurung lawan di base.'
+            ],
+            dontList: [
+              'Jangan naik ke Tower Tier-3 tanpa Aegis, tanpa keunggulan jumlah hero, dan ketika BKB masih cooldown.',
+              'Jangan mengejar kill ke dekat Fountain musuh hingga mereset momentum serangan ke barak.'
+            ]
+          },
+          {
+            phase: 'late', status: 'behind', statusLabel: 'Tertinggal / Comeback', icon: 'black_king_bar',
+            title: 'Pertahanan High Ground Berlapis dan Eksekusi Counter',
+            focus: 'Buyback Wajib | Tunggu BKB musuh habis -> Balikkan fight',
+            doList: [
+              'Biarkan Offlaner dan Support menyerap inisiasi pertama di gerbang base; tunggu BKB Core lawan menipis sebelum kamu mengaktifkan BKB untuk membalikkan perang.',
+              'Gunakan Buyback secara terkoordinasi ketika tim punya peluang menghapus Core musuh yang nekat menembus Tier-3.'
+            ],
+            dontList: [
+              'Jangan berjalan ke luar tembok High Ground mencari target sendirian ketika musuh menguasai seluruh area sungai dan Roshan.',
+              'Jangan menekan BKB terlalu awal sebelum stun kunci musuh dilepaskan.'
             ]
           }
         ]
@@ -2411,132 +2431,123 @@
       pos2: {
         shortLabel: 'Pos 2',
         title: 'Pos 2: Mid Laner (Mid Lane)',
-        summary: 'Mid Laner menentukan arah tempo permainan sejak menit ke-4 hingga menit ke-20. Keputusan kapan menekan mid, merotasi dengan Power Rune, atau bertahan farming saat tertinggal sangat menentukan nasib kedua side lane.',
-        scenarios: [
+        summary: 'Mid Laner mengendalikan ritme tempo permainan dari 1v1 Mid, kontrol Water/Power Rune, hingga rotasi antar side lane dan eksekusi target kunci di teamfight.',
+        rows: [
           {
-            id: 'pos2-laning-ahead',
-            phase: 'laning',
-            phaseLabel: 'Laning Phase (00:00 sampai 10:00)',
-            status: 'ahead',
-            statusLabel: 'Menang Hero Power',
-            icon: 'bottle',
-            title: 'Mendominasi Mid 1v1, Rune Control, dan Tekanan Level 6',
-            situation: 'Hero Mid milikmu unggul jangkauan serang, burst damage, atau wave-clear sehingga lawan kesulitan mendekati sungai.',
-            focus: 'High-ground advantage | Shove detik :45 | Kontrol kedua Water Rune',
+            phase: 'laning', status: 'general', statusLabel: 'General (Umum)', icon: 'bottle',
+            title: 'Creep Block 00:00, Shove :45, dan Water Rune',
+            focus: 'Tanjakan High-Ground | Shove 01:45 & 03:45 | Kontrol Bottle',
             doList: [
-              'Blokir wave pertama di sisi high-ground sendiri agar lawan terkena 25% peluang miss, lalu hukum setiap langkah mereka dengan trade hit dan skill.',
-              'Dorong creepwave masuk ke tower lawan di detik :45 sebelum menit genap agar kamu leluasa mengambil Water Rune dan menghalangi lawan mengisi Bottle.',
-              'Begitu mencapai Level 6 atau mengantongi Power Rune menit 06:00 (Haste/Amplify/Arcane), segera shove Mid dan rotasi untuk mengunci side lane.'
+              'Blokir creepwave pertama di tepi tanjakan high-ground sendiri agar Mid lawan terkena penalti 25% peluang miss.',
+              'Habiskan creepwave Mid di detik :40 sampai :45 sebelum menit genap untuk merebut Water Rune (02:00/04:00) dan Power Rune (06:00+) sambil mengirim pesan minta pengawalan Support.'
             ],
             dontList: [
-              'Jangan terus berdiam di Mid setelah mendapat Power Rune kuat hanya untuk mengikis sedikit HP Tower Tier-1 sambil membiarkan side lane kalah.',
-              'Jangan membuang seluruh mana tanpa rencana mengontrol Water/Power Rune berikutnya.',
-              'Jangan meremehkan ancaman rotasi Pos 4 lawan di sekitar menit 04:00 atau 06:00 ketika kamu bermain agresif di low ground.'
+              'Jangan membiarkan Ranged creep pertama dan kedua di-deny lawan; selalu amankan dengan skill nuking jika perlu.',
+              'Jangan lupa mengecek kurir musuh di belakang tower dan menjaga kurirmu sendiri agar tidak di-snipe saat low HP.'
             ]
           },
           {
-            id: 'pos2-laning-behind',
-            phase: 'laning',
-            phaseLabel: 'Laning Phase (00:00 sampai 10:00)',
-            status: 'behind',
-            statusLabel: 'Kalah Hero Power',
-            icon: 'bottle_arcane',
-            title: 'Bertahan di Matchup 1v1 Sulit dan Mengamankan XP',
-            situation: 'Lawan memiliki lane bully keras (seperti Viper, Huskar, Lina, atau Sniper) yang mengancam nyawa jika kamu berdiri terlalu lama di sungai.',
-            focus: 'Creep Aggro mundur | Shove cepat lalu mundur ke Camp terdekat',
+            phase: 'laning', status: 'ahead', statusLabel: 'Menang Hero Power', icon: 'bottle_haste',
+            title: 'Tekan 1v1 Sungai dan Rotasi Power Rune 06:00',
+            focus: 'Hukum setiap langkah lawan | Rotasi Level 6 / Power Rune',
             doList: [
-              'Gunakan Creep Aggro secepat mungkin begitu wave bertemu agar creep melee lawan tertarik naik ke sisi high-ground milikmu sendiri.',
-              'Fokus memakai skill nuking untuk mengamankan Ranged creep dan segera mundur membersihkan camp small/medium dekat Mid sambil menunggu wave berikutnya.',
-              'Minta bantuan Support menanam ward pelindung bukit Mid serta mengawal salah satu Water Rune 02:00/04:00 agar Bottle tetap terisi.'
+              'Pukul dan gunakan spell tepat saat Mid lawan baru menghabiskan cooldown skill mereka pada creepwave.',
+              'Begitu mencapai level 6 atau mengantongi Power Rune menit 06:00 (Haste/Amplify/Arcane), segera shove Mid dan rotasi ke side lane paling menguntungkan.'
             ],
             dontList: [
-              'Jangan memaksakan duel 1v1 tatap muka di tengah sungai hanya karena ego lane; tujuan utama di matchup kalah adalah menyamai level dan item inti pertama.',
-              'Jangan meninggalkan Mid mencari gank acak ke side lane sebelum punya rune atau level cukup karena kamu justru akan kehilangan 2 wave dan Tower Mid.',
-              'Jangan biarkan kurir membawa barang ke tengah lane yang terlihat musuh saat HP kurir rawan di-snipe.'
+              'Jangan terus bertahan di Mid menatap tower kosong ketika mengantongi Haste atau Invisibility Rune yang bisa menghasilkan double kill di side lane.',
+              'Jangan terlalu maju di high-ground musuh tanpa memantau posisi rotasi Pos 4/Pos 5 lawan di menit 04:00 dan 06:00.'
             ]
           },
           {
-            id: 'pos2-mid-ahead',
-            phase: 'mid',
-            phaseLabel: 'Mid Game (10:00 sampai 25:00)',
-            status: 'ahead',
-            statusLabel: 'Menang Lane',
-            icon: 'bottle_haste',
-            title: 'Menyetir Tempo Tim Bersama Offlaner dan Support',
-            situation: 'Kamu unggul level tertinggi di peta, item mobilitas/nuke pertama (Witch Blade/Orchid/Blink/Kaya-Yasha) sudah selesai, dan musuh harus menghormati ancamannya.',
-            focus: 'Gank berbasis Rune & Smoke | Ambil semua Tower Tier-1',
+            phase: 'laning', status: 'behind', statusLabel: 'Kalah Hero Power', icon: 'bottle_arcane',
+            title: 'Creep Aggro Mundur dan Loop Camp Tengah',
+            focus: 'Nuke Ranged creep | Stack & Clear Camp dekat Mid',
             doList: [
-              'Ajak Offlaner dan kedua Support bermain bersama dengan Smoke untuk merobohkan semua Tower Tier-1 dan menduduki area jungle musuh.',
-              'Pertahankan kecepatan farm di antara setiap rotasi dengan selalu membersihkan 1 lane wave dan camp triangle sebelum menghilang lagi dengan Smoke.',
-              'Pastikan seluruh Power Rune setiap 2 menit dikuasai timmu (atau diambil/dihancurkan) agar Mid lawan gagal membalikkan tempo.'
+              'Tarik Creep Aggro ke belakang tanjakan tower begitu creep bertemu supaya kamu meminimalisir damage trade dari lane bully lawan.',
+              'Bersihkan wave secepat mungkin memakai spell lalu bergeser menumpuk/membersihkan camp terdekat agar level tetap mengejar.'
             ],
             dontList: [
-              'Jangan bermain terlalu pasif hanya bertani di jungle sendiri dan membiarkan Carry musuh mengejar ketertinggalan farm dengan bebas.',
-              'Jangan menyelam terlalu dalam seorang diri tanpa vision ke dalam area gelap hanya demi mengejar kill Support bernilai rendah.',
-              'Jangan lupa menyiapkan BKB sebagai item kedua atau ketiga agar momentum keunggulan tidak terhenti oleh satu chain-stun.'
+              'Jangan memaksakan duel tatap muka di tengah sungai melawan hero dominan lane; fokus samai level dan item mobilitas pertama.',
+              'Jangan meninggalkan Mid tanpa mendorong wave hanya untuk mencoba gank acak ke side lane karena Tower Mid akan cepat rata.'
             ]
           },
           {
-            id: 'pos2-mid-behind',
-            phase: 'mid',
-            phaseLabel: 'Mid Game (10:00 sampai 25:00)',
-            status: 'behind',
-            statusLabel: 'Kalah Lane',
-            icon: 'force_staff',
-            title: 'Split-Map, Bersihkan Wave Berbahaya, dan Cari Pick-Off Aman',
-            situation: 'Tower Tier-1 Mid sudah hancur lebih dulu dan musuh aktif berkelompok menekan area map timmu.',
-            focus: 'Depush wave cepat | Hindari war 5v5 langsung sebelum spike kedua',
+            phase: 'mid', status: 'general', statusLabel: 'General (Umum)', icon: 'blink',
+            title: 'Tempo Bersama Offlaner/Support dan Side Shove',
+            focus: 'Power Rune tiap 2m | Bantu Shrine 14:00 & Tormentor 15:00',
             doList: [
-              'Ambil tanggung jawab mendorong balik side lane yang kosong atau berbahaya memakai mobilitas/spell agar musuh terpaksa berotasi membuang TP.',
-              'Cari kill hanya secara berkelompok berjumlah lebih banyak (Smoke 3v1 atau 4v2) terhadap core lawan yang terpisah jauh dari timnya.',
-              'Prioritaskan item penyelamat/ekonomi seperti Eul’s Scepter, Force Staff, BKB, atau Aghanim’s Scepter agar tetap berdampak di teamfight bertahan.'
+              'Jaga keseimbangan antara mendorong wave lane yang menghasilkan XP/gold besar dengan rotasi Smoke terencana bersama Pos 3, Pos 4, dan Pos 5.',
+              'Pastikan setiap Power Rune genap dikuasai tim (atau dihancurkan) dan bantu amankan Shrine 14:00 serta Tormentor 15:00.'
             ],
             dontList: [
-              'Jangan berjalan berhadapan langsung melawan 4 sampai 5 hero musuh yang unggul net worth tanpa keunggulan high-ground atau Aegis.',
-              'Jangan berebut farm aman di Ancient Triangle milik Hard Carry timmu ketika kamu masih memiliki mobilitas untuk mendorong lane lain.',
-              'Jangan memaksakan pembelian item damage mahal tanpa survival jika musuh sudah memegang Orchid atau Blink initiator.'
+              'Jangan berkeliling terlalu lama tanpa membersihkan wave dan camp di antara rotasi hingga tertinggal net worth dari Core lawan.',
+              'Jangan menyedot seluruh camp Triangle milik Pos 1 saat sebenarnya side lane masih aman kamu dorong cepat.'
             ]
           },
           {
-            id: 'pos2-late-ahead',
-            phase: 'late',
-            phaseLabel: 'Late Game (25:00+)',
-            status: 'ahead',
-            statusLabel: 'Unggul / Menutup Game',
-            icon: 'nullifier',
-            title: 'Menekan Backline Support dan Menjaga Ritme Pick-Off',
-            situation: 'Tim unggul kontrol peta dan siap memaksakan serangan terakhir ke markas lawan.',
-            focus: 'Lock target kunci | Item late (Hex/Shiva/Wind Waker) | Jaga Buyback',
+            phase: 'mid', status: 'ahead', statusLabel: 'Menang Lane', icon: 'spirit_vessel',
+            title: 'Kontrol Penuh Jungle Lawan dan Tekan Tower Tier-1/2',
+            focus: 'Orchid/Blink/Witch Blade Spike -> Paksa objektif peta',
             doList: [
-              'Incar Support penyelamat atau hero backline musuh di detik-detik awal teamfight agar Carry timmu leluasa menghabisi target depan.',
-              'Pertahankan posisi dorongan di minimal 2 lane secara konstan sehingga lawan tidak berani keluar memeriksa pit Roshan atau Shrine of Wisdom.',
-              'Gunakan Scythe of Vyse, Shiva’s Guard, atau Nullifier sesuai kebutuhan terbesar tim untuk memutus combo bertahan musuh.'
+              'Manfaatkan keunggulan level tertinggi di peta untuk langsung menghancurkan seluruh Tower Tier-1 lawan bersama tim.',
+              'Segera siapkan BKB sebagai item kedua atau ketiga supaya keunggulan tempo tidak langsung patah oleh satu stun balasan.'
             ],
             dontList: [
-              'Jangan membuang seluruh mobilitas dan cooldown ke hero tanky depan yang masih memegang Blademail atau Lotus Orb.',
-              'Jangan melompat ke dalam High Ground sendirian mendahului posisi Offlaner maupun pemegang Aegis timmu.',
-              'Jangan lalai memantau timer Buyback sendiri sebelum melakukan serangan penentuan.'
+              'Jangan diving sendirian jauh di belakang Tier-2 lawan mengejar Support tanpa informasi keberadaan Carry dan Offlaner mereka.',
+              'Jangan terlalu santai farming hingga memberi Carry musuh ruang gratis mengejar item selama 10 menit.'
             ]
           },
           {
-            id: 'pos2-late-behind',
-            phase: 'late',
-            phaseLabel: 'Late Game (25:00+)',
-            status: 'behind',
-            statusLabel: 'Tertinggal / Comeback',
-            icon: 'sphere',
-            title: 'Cut Creepwave Saat Disiege dan Eksekusi Counter-Initiation',
-            situation: 'Tim lawan mencoba menutup permainan dengan Aegis dan menekan jalur mid atau side lane markasmu.',
-            focus: 'Matikan Backdoor/Creep gelombang siege | Simpan cooldown untuk BKB lawan habis',
+            phase: 'mid', status: 'behind', statusLabel: 'Kalah Lane', icon: 'force_staff',
+            title: 'Split-Map, Depush Cepat, dan Pick-Off Terukur',
+            focus: 'Beli Eul’s/Force/BKB bertahan | Cari 3v1 terisolasi',
             doList: [
-              'Jika memungkinkan tanpa mati, potong atau habiskan creepwave di luar base menggunakan spell jarak jauh/mobilitas supaya tower High Ground tetap memiliki Backdoor Protection.',
-              'Posisikan diri tersembunyi di belakang garis depan base dan baru masuk mengeksekusi backline lawan setelah BKB Core musuh hampir berakhir.',
-              'Selalu pertahankan gold Buyback dan manfaatkan Teleport atau item Wind Waker/Linken’s Sphere untuk bertahan hidup sepanjang pertarungan panjang.'
+              'Gunakan mobilitas atau wave-clear untuk membuang tekanan creep dari jarak aman dan memaksa musuh kembali menjaga lane mereka.',
+              'Lakukan pick-off hanya secara unggul jumlah (3v1 atau 4v2 lewat Smoke) terhadap target musuh yang terlalu maju sendirian.'
             ],
             dontList: [
-              'Jangan menjadi hero pertama yang terkena Hex atau Blink stun di depan pintu masuk barak.',
-              'Jangan menggunakan Buyback secara panik saat semua rekanmu sudah mati 60 detik kecuali untuk menunda hancurnya Ancient.',
-              'Jangan berdiri bertumpuk rapat dengan Pos 1 timmu agar tidak terkena combo area musuh secara bersamaan.'
+              'Jangan memaksakan fight 5v5 langsung di area terbuka melawan tim yang sudah memegang Aegis atau unggul jauh.',
+              'Jangan membeli item full glass-cannon jika tim lawan sudah membawa Blink dan Orchid.'
+            ]
+          },
+          {
+            phase: 'late', status: 'general', statusLabel: 'General (Umum)', icon: 'sphere',
+            title: 'Penguncian Backline dan Itemisasi Reaktif Late Game',
+            focus: 'Hex / Shiva / Wind Waker | Buyback Siap',
+            doList: [
+              'Bangun item penjawab komposisi musuh di late game (Scythe of Vyse, Shiva’s Guard, Linken’s Sphere, atau Wind Waker) dan incar backline paling berbahaya terlebih dahulu.',
+              'Selalu jaga ketersediaan Buyback serta pantau sisi dorongan wave 30:00+.'
+            ],
+            dontList: [
+              'Jangan membuang seluruh skill ke hero garis depan lawan yang baru mengaktifkan BKB atau Lotus Orb.',
+              'Jangan berdiri bertumpuk rapat dengan Pos 1 tim agar tidak tertangkap satu skill area secara bersamaan.'
+            ]
+          },
+          {
+            phase: 'late', status: 'ahead', statusLabel: 'Unggul / Menutup Game', icon: 'nullifier',
+            title: 'Tutup Ruang Backline Support dan Kawal Siege',
+            focus: 'Patahkan save musuh | Tekan 2 sampai 3 lane sekaligus',
+            doList: [
+              'Berdiri di sudut samping (flank) saat Carry mengetuk Tower Tier-3 sehingga kamu bisa langsung mengunci Oracle/Dazzle/Shadow Demon musuh begitu muncul.',
+              'Jaga tekanan lane berlawanan tetap terdorong sebelum menginisiasi Roshan dan High Ground.'
+            ],
+            dontList: [
+              'Jangan melompat sendirian ke dalam barak lawan sebelum Offlaner atau pembawa Aegis melangkah ke tanjakan.',
+              'Jangan lupa membawa deteksi Dust/Sentry saat mengincar backline musuh.'
+            ]
+          },
+          {
+            phase: 'late', status: 'behind', statusLabel: 'Tertinggal / Comeback', icon: 'blink',
+            title: 'Potong Creepwave Siege dan Eksekusi Counter-Burst',
+            focus: 'Cut wave aktifkan Backdoor | Masuk setelah BKB Core lawan menipis',
+            doList: [
+              'Jika mobilitas memungkinkan tanpa mati, potong gelombang creep di luar base supaya tower High Ground mempertahankan Backdoor Protection.',
+              'Bersembunyi di belakang barak lalu eksekusi Support maupun Carry musuh setelah durasi BKB mereka mulai habis.'
+            ],
+            dontList: [
+              'Jangan berdiri paling depan membuka posisi di tangga base hingga menjadi target Hex pertama musuh.',
+              'Jangan membuang Buyback jika seluruh Core lain masih mati lama dan Ancient tidak terancam seketika.'
             ]
           }
         ]
@@ -2544,132 +2555,123 @@
       pos3: {
         shortLabel: 'Pos 3',
         title: 'Pos 3: Offlaner (Offlane)',
-        summary: 'Tugas utama Offlaner bukan menjadi Carry kedua, melainkan meruntuhkan ruang gerak Carry lawan di lane, mengunci area jungle mereka setelah Tower Tier-1 hancur, dan menjadi penentu ruang teamfight.',
-        scenarios: [
+        summary: 'Offlaner berperan merusak kenyamanan Carry musuh sejak laning, meruntuhkan Tower Tier-1 mereka, dan memimpin area control serta inisiasi/frontlining di teamfight tim.',
+        rows: [
           {
-            id: 'pos3-laning-ahead',
-            phase: 'laning',
-            phaseLabel: 'Laning Phase (00:00 sampai 10:00)',
-            status: 'ahead',
-            statusLabel: 'Menang Hero Power',
-            icon: 'crimson_guard',
-            title: 'Menekan Carry Lawan Keluar dari Lane Sejak Awal',
-            situation: 'Hero Offlane kamu memiliki keunggulan fisik, aura, atau combo burst bersama Pos 4 sejak level 2 dan 3.',
-            focus: 'Deny Ranged/Flagbearer | Hancurkan Tower T1 di Catapult 05:00 / 10:00',
+            phase: 'laning', status: 'general', statusLabel: 'General (Umum)', icon: 'tango',
+            title: 'Aggro Pull Offlane Panjang dan A-Click Tower Reset',
+            focus: 'Deny Ranged/Flagbearer | Hard Camp Pull :17/:47',
             doList: [
-              'Kombinasikan Aggro Pull dengan deny agresif pada setiap Ranged dan Flagbearer creep agar Carry musuh kehilangan XP krusial.',
-              'Dorong gelombang creep bersama Pos 4 memakai Catapult Wave menit 05:00 atau 10:00 untuk mengikis dan menjatuhkan Tower Tier-1 Safe Lane musuh secepat mungkin.',
-              'Pertahankan regen terus mengalir lewat kurir agar Carry musuh tidak pernah merasa aman mendekati area creep tanpa Support mereka.'
+              'Manfaatkan Creep Aggro agar gelombang creep bergerak mundur ke sisi aman Offlane dan prioritaskan men-deny Ranged/Flagbearer Carry musuh.',
+              'Lakukan A-click ke creep sekutu setiap kali menekan Tower Tier-1 lawan untuk melepas serangan Tower (Tower Aggro Reset).'
             ],
             dontList: [
-              'Jangan membiarkan lane terdorong ringan lalu pergi masuk jungle saat kamu masih sangat kuat mengusir Carry musuh dari lane.',
-              'Jangan asal diving menembus Tower Tier-1 musuh tanpa melakukan A-click Tower Aggro Reset ke creep sekutu.',
-              'Jangan membeli item egois yang tidak membantu tekanan lane ketika tim butuh aura atau ketahanan fisik.'
+              'Jangan berdiri diam menunggu di belakang Tower ketika kamu punya HP dan armor tinggi untuk menukar pukulan dengan Support musuh.',
+              'Jangan lupa membawa regen ekstra lewat kurir supaya tekanan lane tidak terhenti.'
             ]
           },
           {
-            id: 'pos3-laning-behind',
-            phase: 'laning',
-            phaseLabel: 'Laning Phase (00:00 sampai 10:00)',
-            status: 'behind',
-            statusLabel: 'Kalah Hero Power',
-            icon: 'tango',
-            title: 'Creep Cutting dan Bertahan di Matchup Offlane Sulit',
-            situation: 'Duo Safe Lane lawan (misal Ursa/MK/Slark + Support ber-stun berat) dapat membunuhmu seketika jika berdiri di posisi lane normal.',
-            focus: 'Creep Cutting belakang Tower | Side-pull Hard Camp | Cari Level 6',
+            phase: 'laning', status: 'ahead', statusLabel: 'Menang Hero Power', icon: 'crimson_guard',
+            title: 'Usir Carry Lawan dan Runtuhkan Tower Tier-1 Cepat',
+            focus: 'Catapult Wave 05:00 / 10:00 -> Paksa Carry keluar lane',
             doList: [
-              'Lakukan Creep Cutting di belakang Tower Tier-1 musuh lalu tarik creep mereka melingkari hutan menuju area aman antara Tier-1 dan Tier-2 sendiri.',
-              'Koordinasikan dengan Pos 4 untuk membuka Hard Camp Offlane sendiri dan melakukan pull di detik :17/:47 agar wave berbalik arah.',
-              'Fokus mencapai level 5 sampai 6 secepat mungkin tanpa memberi kill gratis ke Carry lawan, lalu kejar item inisiasi atau aura dari camp/lane aman.'
+              'Eksploitasi keunggulan Level 2/3/6 bersama Pos 4 untuk memaksa Carry musuh menghabiskan seluruh regen mereka dan menjauh dari creep.',
+              'Manfaatkan gelombang Catapult menit 05:00 dan 10:00 untuk segera menghancurkan Tower Tier-1 Safe Lane musuh.'
             ],
             dontList: [
-              'Jangan memaksa berdiri di garis creep depan Carry musuh hanya untuk mati berulang kali dan mempercepat timing item mereka.',
-              'Jangan melakukan Creep Cutting sebelum punya Boots atau ward penghindar penyergapan Support mereka.',
-              'Jangan membuang ultimate besar secara panik saat posisi sendiri terisolasi sendirian tanpa follow-up.'
+              'Jangan masuk ke jungle terlalu dini meninggalkan Carry lawan bebas last hit saat Tower Tier-1 mereka masih mudah dijatuhkan.',
+              'Jangan menyelam terlalu dalam ke balik Tier-1 tanpa melihat TP Support/Mid lawan.'
             ]
           },
           {
-            id: 'pos3-mid-ahead',
-            phase: 'mid',
-            phaseLabel: 'Mid Game (10:00 sampai 25:00)',
-            status: 'ahead',
-            statusLabel: 'Menang Lane',
-            icon: 'blink',
-            title: 'Area Control di Jungle Lawan dan Konversi Blink / Aura',
-            situation: 'Tower Tier-1 Safe Lane musuh sudah tumbang dan kamu baru saja menyelesaikan Blink Dagger, Vanguard/Crimson, atau Pipe of Insight.',
-            focus: 'Kuasai Jungle Musuh | Panggil Smoke tiap ultimate & Blink siap',
+            phase: 'laning', status: 'behind', statusLabel: 'Kalah Hero Power', icon: 'blink',
+            title: 'Creep Cutting dan Tarik Gelombang di Matchup Sulit',
+            focus: 'Cut wave belakang Tier-1 | Capai Level 6 & item pertama aman',
             doList: [
-              'Langsung duduki persimpangan jungle utama musuh bersama Pos 4/Pos 2 untuk mencuri seluruh camp mereka dan memaksa Carry lawan keluar dari Dead Lane.',
-              'Begitu Blink Dagger atau item aura pertama selesai, segera ping di chat dan ajak tim melakukan Smoke play sebelum musuh tahu itemmu sudah jadi.',
-              'Gunakan pendekatan Soft Commit untuk memancing BKB atau spell save lawan terlebih dahulu bila belum yakin bisa membunuh target utama dalam sekali lompatan.'
+              'Jika lane 2v2 mustahil disentuh, potong creepwave di belakang Tower Tier-1 musuh dan tarik ke ruang antara Tier-1 dan Tier-2 sendiri.',
+              'Minta Pos 4 membuka Hard Camp untuk side-pull detik :17/:47 dan berfokus mengamankan Level 6 serta item aura/inisiasi pertama.'
             ],
             dontList: [
-              'Jangan mengambil farm aman di Ancient Triangle atau Safe Lane timmu ketika Pos 1 timmu membutuhkan ruang tersebut.',
-              'Jangan terlihat berjalan di tengah creepwave saat sedang menyiapkan penyergapan Blink dari balik pepohonan (Fog of War).',
-              'Jangan memaksa pertarungan 5v5 besar ketika ultimate penentu timmu sedang dalam masa cooldown.'
+              'Jangan mati berkali-kali di depan gelombang creep hanya untuk memaksakan duel dengan Carry counter seperti Ursa/Monkey King.',
+              'Jangan memotong wave tanpa Boots dan observer pelindung agar tidak mudah dicegat Support lawan.'
             ]
           },
           {
-            id: 'pos3-mid-behind',
-            phase: 'mid',
-            phaseLabel: 'Mid Game (10:00 sampai 25:00)',
-            status: 'behind',
-            statusLabel: 'Kalah Lane',
-            icon: 'pipe',
-            title: 'Fokus Item Utility Tim dan Mengawal Lane Tertekan',
-            situation: 'Kamu keluar dari laning phase dengan net worth tertinggal dan Carry musuh sedang memimpin farm peta.',
-            focus: 'Beli item penyelamat tim (Pipe/Crimson/Lotus) | Ambil farm berisiko',
+            phase: 'mid', status: 'general', statusLabel: 'General (Umum)', icon: 'blink',
+            title: 'Konversi Spike Blink/Aura ke Gerakan Tim (Smoke)',
+            focus: 'Group saat Ultimate siap | Farm berisiko saat Cooldown',
             doList: [
-              'Ubah orientasi item menuju kebutuhan tim (Pipe of Insight lawan magic, Crimson Guard lawan damage fisik, atau Lotus Orb untuk men-dispel silence Core).',
-              'Ambil tugas berbahaya mendorong wave side lane yang jauh atau menjaga posisi garis depan area aman Carry timmu.',
-              'Lakukan pick-off oportunistik hanya terhadap 1 atau 2 target musuh yang terlalu jauh maju di sekitar vision Tower timmu.'
+              'Langsung ajak Pos 2 dan Support memakai Smoke of Deceit begitu Blink Dagger, Vanguard/Crimson, atau Pipe selesai sebelum musuh menyadarinya.',
+              'Posisikan diri dalam Fog of War (balik pohon) sebelum melakukan inisiasi, dan terapkan Soft Commit untuk memancing BKB/save musuh bila belum bisa all-in.'
             ],
             dontList: [
-              'Jangan mencoba mengejar ketertinggalan dengan membeli Hand of Midas atau Radiance di menit 18+ ketika tim membutuhkan inisiasi dan aura sekarang.',
-              'Jangan berdiam diri farm pasif di jungle aman sehingga Hard Carry timmu terpaksa farm di jalur berbahaya.',
-              'Jangan melompat sendirian ke 4 hero musuh sebelum rekan timmu berada dalam jarak tembak follow-up.'
+              'Jangan mengambil farm aman di Ancient Triangle milik Hard Carry tim sementara ada lane berbahaya yang perlu didorong.',
+              'Jangan memaksa perang besar 5v5 ketika ultimate area utama (Ravage/Black Hole/Arena) masih cooldown.'
             ]
           },
           {
-            id: 'pos3-late-ahead',
-            phase: 'late',
-            phaseLabel: 'Late Game (25:00+)',
-            status: 'ahead',
-            statusLabel: 'Unggul / Menutup Game',
-            icon: 'lotus_orb',
-            title: 'Frontlining Roshan, Siege High Ground, dan Peeling Core',
-            situation: 'Tim siap mengamankan Aegis kedua/ketiga dan naik ke High Ground untuk mengakhiri permainan.',
-            focus: 'Posisi garis depan saat siege | Simpan Lotus/Crimson/Pipe | Jaga Buyback',
+            phase: 'mid', status: 'ahead', statusLabel: 'Menang Lane', icon: 'pipe',
+            title: 'Duduki Home Jungle Lawan dan Perketat Area Control',
+            focus: 'Kuasai persimpangan jungle musuh | Tekan Tier-2 bersama Support',
             doList: [
-              'Berdiri paling depan membuka ruang (zoning) di pintu masuk pit Roshan atau di depan Tower Tier-3 sambil Carry memukul bangunan dari jarak aman.',
-              'Aktifkan Pipe of Insight, Crimson Guard, atau Lotus Orb pada detik-detik awal inisiasi musuh agar Carry tetap aman mendobrak barak.',
-              'Pilih secara sadar apakah dalam kondisi perang tersebut kamu lebih baik melompat mengunci backline musuh atau berbalik me-peeling assassin lawan yang mengincar Carry.'
+              'Setelah Tower Tier-1 Safe Lane lawan hancur, pasang Observer bersama Support dan duduki area Home Jungle lawan untuk membatasi sumber gold mereka.',
+              'Paksa rotasi tim ke Tormentor 15:00 dan Tower Tier-2 lain guna memperlebar keunggulan net worth peta.'
             ],
             dontList: [
-              'Jangan mengizinkan Support atau Hard Carry berjalan paling depan saat naik menuju tanjakan High Ground musuh yang gelap.',
-              'Jangan membuang seluruh disable sebelum BKB Core lawan terlihat aktif atau terpancing.',
-              'Jangan masuk ke siege High Ground penentuan apabila gold Buyback timmu belum mencukupi.'
+              'Jangan berjalan sendirian jauh ke dalam High Ground lawan tanpa membawa rekan di dekatmu.',
+              'Jangan mengulur permainan dengan membeli item damage greedy jika tim butuh aura untuk mengunci kemenangan.'
             ]
           },
           {
-            id: 'pos3-late-behind',
-            phase: 'late',
-            phaseLabel: 'Late Game (25:00+)',
-            status: 'behind',
-            statusLabel: 'Tertinggal / Comeback',
-            icon: 'crimson_guard',
-            title: 'Counter-Initiation di Tanjakan Base dan Kunci BKB Lawan',
-            situation: 'Musuh bersiap memukul Tower Tier-3 timmu sementara mereka unggul net worth.',
-            focus: 'Sembunyi dari ward musuh | Counter-initiate tepat di garis belakang | Buyback siap',
+            phase: 'mid', status: 'behind', statusLabel: 'Kalah Lane', icon: 'lotus_orb',
+            title: 'Prioritas Item Utility Tim dan Jaga Ruang Carry',
+            focus: 'Pipe / Crimson / Lotus / Halberd -> Lindungi area Triangle',
             doList: [
-              'Tunggu di dalam Fog of War (samping pepohonan base atau belakang Tower) supaya musuh gagal melihat sudut lompatan Blink Dagger-mu.',
-              'Kunci Core musuh atau Support save mereka tepat ketika mereka berkomitmen melewati tanjakan High Ground dengan durasi BKB yang menipis.',
-              'Gunakan Lotus Orb, Halberd, atau aura tim tepat saat Carry mereka mencoba meluncurkan serangan burst penuh.'
+              'Pilih item penyelamat tim paling dibutuhkan (Pipe lawan magic, Crimson lawan fisik, atau Lotus untuk men-dispel silence) alih-alih item egois.',
+              'Ambil alih tugas mendorong wave yang berbahaya dan bantu menjaga garis depan agar Pos 1 dan Pos 2 mendapat ruang mengejar ketertinggalan.'
             ],
             dontList: [
-              'Jangan menunjukkan posisi diri di luar tembok base sebelum tim siap menyambut serangan musuh.',
-              'Jangan membuang ultimate besar hanya ke satu ilusi atau hero umpan ber-Aegis jika masih ada target utama lain.',
-              'Jangan pernah mengosongkan tabungan Buyback di menit-menit kritis akhir pertandingan.'
+              'Jangan membeli Hand of Midas atau Radiance di menit 18+ ketika base terancam dan tim butuh tank/inisiasi.',
+              'Jangan melompat ke 4 musuh tanpa rekan berada dalam jangkauan follow-up.'
+            ]
+          },
+          {
+            phase: 'late', status: 'general', statusLabel: 'General (Umum)', icon: 'lotus_orb',
+            title: 'Frontlining, Aktivasi Aura Awal, dan Pilihan Lock vs Peel',
+            focus: 'Aktifkan Pipe/Crimson saat fight mulai | Tentukan Lock vs Peel',
+            doList: [
+              'Nyalakan Crimson Guard, Pipe of Insight, Blade Mail, atau Lotus Orb pada detik awal bentrokan saat burst damage musuh baru dilepaskan.',
+              'Tentukan sebelum perang apakah tugasmu mengunci backline musuh atau berbalik me-peeling assassin yang melompati Carry timmu, sambil memastikan Buyback siap.'
+            ],
+            dontList: [
+              'Jangan menahan aura aktif hingga darah tim hampir habis baru ditekan.',
+              'Jangan masuk ke High Ground penentuan dengan tabungan Buyback kosong.'
+            ]
+          },
+          {
+            phase: 'late', status: 'ahead', statusLabel: 'Unggul / Menutup Game', icon: 'crimson_guard',
+            title: 'Zoning Pintu Roshan dan Menyerap Inisiasi High Ground',
+            focus: 'Berdiri di depan Carry saat Aegis & Tower Tier-3',
+            doList: [
+              'Berdiri paling depan membuka ruang aman (zoning) di luar Roshan pit atau tanjakan Tier-3 saat Carry memukul objektif bangunan.',
+              'Gunakan kombinasi disable dan Halberd/Lotus untuk menghentikan upaya hero lawan menargetkan pembawa Aegis.'
+            ],
+            dontList: [
+              'Jangan membiarkan Pos 5 atau Pos 1 menjadi orang pertama yang membuka vision tanjakan gelap.',
+              'Jangan membuang seluruh cooldown ke target umpan sebelum BKB core lawan terlihat.'
+            ]
+          },
+          {
+            phase: 'late', status: 'behind', statusLabel: 'Tertinggal / Comeback', icon: 'pipe',
+            title: 'Counter-Initiation di Tanjakan Base dan Pengorbanan Terkalkulasi',
+            focus: 'Sembunyi dari ward base -> Tangkap Core musuh tanpa BKB',
+            doList: [
+              'Tunggu tersembunyi di celah pepohonan sisi base supaya Blink Dagger tetap siap menangkap Core lawan tepat saat mereka menaiki High Ground.',
+              'Gunakan Lotus Orb ke Carry/Mid serta aura tim penuh tepat di tengah gelombang serangan penentu musuh.'
+            ],
+            dontList: [
+              'Jangan memperlihatkan posisi di luar gerbang base sebelum tim siap bertarung.',
+              'Jangan membuang ultimate besar hanya ke satu ilusi saat hero utama lawan bersembunyi di belakang.'
             ]
           }
         ]
@@ -2677,132 +2679,123 @@
       pos4: {
         shortLabel: 'Pos 4',
         title: 'Pos 4: Soft Support (Offlane dan Roaming)',
-        summary: 'Soft Support yang efektif mengontrol tempo sejak detik ke-0 lewat kontrol Small Camp, rotasi terikat objektif (Lotus 03:00, Power Rune 06:00, Shrine 07:00), dan eksekusi Smoke terencana bersama Core terkuat.',
-        scenarios: [
+        summary: 'Soft Support menggerakkan tempo awal melalui kontrol Small Camp lawan, trading efisien dari fog, rotasi tepat waktu ke Lotus/Power Rune/Shrine, serta inisiasi Smoke terencana.',
+        rows: [
           {
-            id: 'pos4-laning-ahead',
-            phase: 'laning',
-            phaseLabel: 'Laning Phase (00:00 sampai 10:00)',
-            status: 'ahead',
-            statusLabel: 'Menang Hero Power',
-            icon: 'blood_grenade',
-            title: 'Blokir Small Camp dan Kuras Regen Carry Lawan',
-            situation: 'Hero Pos 4 milikmu unggul jangkauan serang, speed, atau burst damage dari Pos 5 lawan sehingga kalian berhak menguasai celah lane.',
-            focus: 'Sentry/Body-block Small Camp :59 | Trading dari Fog | Rune 06:00',
+            phase: 'laning', status: 'general', statusLabel: 'General (Umum)', icon: 'blood_grenade',
+            title: 'Starting Stat + Blood Grenade, Blokir Camp, dan Jadwal Rotasi',
+            focus: 'No naked Boots 00:00 | Lotus 03:00 | Rune 05:50 | Shrine 07:00',
             doList: [
-              'Blokir Small Camp musuh sebelum menit 01:00 memakai Sentry tersembunyi atau body-block di detik :56 sampai :00 agar Pos 5 lawan gagal melakukan pull.',
-              'Lakukan trading 1v1 dari fog pepohonan di luar radius aggro 500 unit dan pakai Blood Grenade saat kalian mencapai level 2 lebih dulu.',
-              'Kirim pesan singkat ke Offlaner di 05:40 agar berhati-hati, lalu rotasi ke Mid untuk mengawal Power Rune 06:00 dan lanjut mengincar Shrine of Wisdom musuh di 07:00.'
+              'Bawa stat awal, Blood Grenade, Tango, dan Sentry (hindari Boots telanjang menit 00:00), lalu blokir Small Camp lawan sebelum 01:00 memakai Sentry tersembunyi atau badan (:56 sampai :00).',
+              'Rotasi terencana: amankan Lotus 03:00, beri peringatan ke Offlaner di 05:40 untuk mengawal Power Rune 06:00 bagi Pos 2, lalu lanjut mengincar Shrine of Wisdom lawan di 07:00.'
             ],
             dontList: [
-              'Jangan membeli Boots of Speed telanjang di menit 00:00 yang membuatmu kalah stat dan kehabisan regen saat trading.',
-              'Jangan meninggalkan Offlaner sendirian di detik-detik gank berisiko tanpa memberi peringatan lewat ping atau chat.',
-              'Jangan diam saja menumpang XP di sebelah Offlaner ketika wave sedang berada jauh dan ada Lotus/Rune yang bisa diperebutkan.'
+              'Jangan berdiri pasif di sebelah Offlaner memakan XP tanpa menarik camp, menghalangi pull lawan, atau melakukan trade hit.',
+              'Jangan melakukan gank acak ke lane lain tanpa target Rune/Lotus/Twin Gate yang jelas sehingga kehilangan level.'
             ]
           },
           {
-            id: 'pos4-laning-behind',
-            phase: 'laning',
-            phaseLabel: 'Laning Phase (00:00 sampai 10:00)',
-            status: 'behind',
-            statusLabel: 'Kalah Hero Power',
-            icon: 'ward_sentry',
-            title: 'Side-Pull Hard Camp dan Cari Impact Lewat Twin Gate',
-            situation: 'Carry dan Pos 5 musuh jauh lebih kuat beradu pukulan 2v2 sehingga trading langsung justru membuang HP dan membuatmu mati.',
-            focus: 'Buka & tarik Hard Camp :17/:47 | Bantu tarik creep Offlaner | Twin Gate',
+            phase: 'laning', status: 'ahead', statusLabel: 'Menang Hero Power', icon: 'tango',
+            title: 'Trading dari Fog dan Cegat Kurir Regen Lawan',
+            focus: 'Pukul dari celah pohon (>500 aggro) | Incar level 2 all-in',
             doList: [
-              'Pastikan Hard Camp Offlane sendiri tidak terblokir Sentry musuh, lalu tarik ke lane pada detik :17 atau :47 agar gelombang creep masuk ke dekat tower sendiri.',
-              'Bantu Offlaner memotong atau menarik wave dari belakang tower jika lane benar-benar tidak dapat disentuh.',
-              'Manfaatkan Twin Gate untuk melakukan gank cepat membantu Safe Lane timmu atau mengawal Mid mendapatkan Water/Power Rune dan mengisi ulang Bottle.'
+              'Berdiri di celah pepohonan samping lane untuk memukul Pos 5 atau Carry musuh di luar radius aggro 500 unit dan gunakan Blood Grenade saat kalian unggul level 2.',
+              'Pantau arah datang kurir musuh di belakang Tier-1 saat mereka kehabisan Tango/Salve untuk memotong suplai regen mereka.'
             ],
             dontList: [
-              'Jangan memaksakan trade 1v1 di tempat terbuka melawan hero Support dan Carry yang jelas menang damage.',
-              'Jangan berputar berjalan kaki tanpa tujuan di peta (roaming kosong) yang membuatmu tertinggal level 3 saat hero lain sudah level 6.',
-              'Jangan menyedot XP Offlaner secara pasif di bawah tower tanpa melakukan pull, stack, atau gangguan camp musuh.'
+              'Jangan berjalan lurus melewati gelombang creep saat memukul musuh hingga seluruh creep berbalik menyerangmu.',
+              'Jangan lupa menyiapkan Sentry cadangan jika Pos 5 lawan men-deward blokiran Small Camp pertamamu.'
             ]
           },
           {
-            id: 'pos4-mid-ahead',
-            phase: 'mid',
-            phaseLabel: 'Mid Game (10:00 sampai 25:00)',
-            status: 'ahead',
-            statusLabel: 'Menang Lane',
-            icon: 'smoke_of_deceit',
-            title: 'Menempel Core Terkuat dan Mengunci Map dengan Smoke',
-            situation: 'Tim unggul tempo; Pos 2 dan Pos 3 sudah memiliki item inisiasi atau mobilitas dan siap mengambil kendali area musuh.',
-            focus: 'Smoke setelah 2 lane didorong | Deep Aggressive Ward | Jaga Rune/Shrine',
+            phase: 'laning', status: 'behind', statusLabel: 'Kalah Hero Power', icon: 'ward_sentry',
+            title: 'Side-Pull Hard Camp (:17/:47) dan Gank Twin Gate',
+            focus: 'Buka Hard Camp sendiri | Twin Gate tepi luar ke Safe Lane',
             doList: [
-              'Identifikasi Core timmu yang paling siap bertarung di menit 12 sampai 18 (Pos 2 atau Pos 3) lalu selalu bergerak di dekatnya membawa Smoke of Deceit.',
-              'Dorong gelombang creep lane terlebih dahulu sebelum mengaktifkan Smoke agar musuh terlihat saat membersihkan lane yang didorong.',
-              'Tanam Observer Ward agresif di persimpangan hutan musuh di luar bukit standar (cliff) agar tidak mudah di-deward Sentry.'
+              'Pastikan Hard Camp Offlane sendiri terbuka dari blokiran Sentry, lalu tarik di detik :17/:47 agar gelombang creep masuk kembali ke tower sendiri.',
+              'Jika 2v2 mustahil dimenangkan, manfaatkan Twin Gate tepi luar peta untuk menciptakan keunggulan jumlah di Safe Lane tim atau mengawal Mid mengamankan Rune.'
             ],
             dontList: [
-              'Jangan mengaktifkan Smoke di tempat yang masih berada dalam pandangan creepwave atau jalur ward musuh yang jelas.',
-              'Jangan melakukan gank acak ke area gelap tanpa target objektif (Tower, Roshan, atau Shrine of Wisdom).',
-              'Jangan melewatkan pembelian item tim penting seperti Spirit Vessel, Force Staff, Eul’s, atau Blink demi mengejar item damage mahal.'
+              'Jangan memaksakan duel tatap muka melawan duo Safe Lane yang unggul burst damage hanya untuk memberi kill gratis.',
+              'Jangan meninggalkan Offlaner menghadapi 2 hero lawan terus-menerus tanpa memberi ruang XP maupun ward.'
             ]
           },
           {
-            id: 'pos4-mid-behind',
-            phase: 'mid',
-            phaseLabel: 'Mid Game (10:00 sampai 25:00)',
-            status: 'behind',
-            statusLabel: 'Kalah Lane',
-            icon: 'force_staff',
-            title: 'Depush Dead Lane Aman dan Pecahkan Smoke Musuh',
-            situation: 'Lawan mengontrol sungai dan area hutan sehingga timmu sulit berjalan keluar tanpa disergap.',
-            focus: 'Clear wave dari Fog | Vision defensif Triangle | Item Save murah',
+            phase: 'mid', status: 'general', statusLabel: 'General (Umum)', icon: 'smoke_of_deceit',
+            title: 'Menempel Core Aktif, Deep Warding, dan Chain-Stun',
+            focus: 'Smoke setelah 2 lane didorong | Jangan tumpuk stun',
             doList: [
-              'Ambil tugas mendorong balik Dead Lane memakai spell jarak jauh dari balik pepohonan agar Core timmu punya waktu farm dan peta tetap terang.',
-              'Prioritaskan item mobilitas dan penyelamat berbiaya efisien seperti Force Staff, Glimmer Cape, atau Eul’s Scepter.',
-              'Pasang Observer di pintu masuk Ancient Triangle dan pegang posisi strategis untuk memecahkan Smoke musuh sebelum menyentuh Carry.'
+              'Identifikasi Core tim paling siap bertarung di menit 12 sampai 18 (Pos 2/Pos 3), lalu pimpin gerakan Smoke of Deceit tepat setelah wave lane didorong.',
+              'Tanam Observer Ward di luar bukit cliff standar agar tidak langsung di-deward, dan susun disable berurutan (tidak bertumpuk detik sama) dengan rekan.'
             ],
             dontList: [
-              'Jangan berjalan sendirian ke bukit gelap di area hutan lawan untuk memasang ward ketika semua musuh hilang di minimap.',
-              'Jangan mati terlalu cepat pada detik pertama teamfight; tarik posisi ke pepohonan setelah melempar 1 set skill agar siap untuk rotasi skill kedua.',
-              'Jangan mengambil farm Triangle yang memang sedang dibersihkan oleh Carry atau Mid Laner timmu.'
+              'Jangan mengaktifkan Smoke of Deceit di titik yang masih terlihat creepwave atau cliff ward musuh.',
+              'Jangan membuang seluruh nyawa di detik pertama teamfight; tarik posisi ke pepohonan untuk melepas rotasi spell kedua.'
             ]
           },
           {
-            id: 'pos4-late-ahead',
-            phase: 'late',
-            phaseLabel: 'Late Game (25:00+)',
-            status: 'ahead',
-            statusLabel: 'Unggul / Menutup Game',
-            icon: 'spirit_vessel',
-            title: 'Multi-Rotasi Spell, Anti-Save Item, dan True Sight Lengkap',
-            situation: 'Teamfight late game menentukan hancurnya Tower Tier-3 atau berakhirnya permainan.',
-            focus: 'Sentry & Dust siap | Vessel/Lotus/Force akurat | Posisi di luar jarak blink lawan',
+            phase: 'mid', status: 'ahead', statusLabel: 'Menang Lane', icon: 'spirit_vessel',
+            title: 'Deep Jungle Invasion dan Kontrol Shrine/Tormentor',
+            focus: 'Kuasai Shrine 14:00 & Tormentor 15:00 | Vessel/Blink/Force',
             doList: [
-              'Selalu sediakan Dust of Appearance dan Sentry Ward untuk menghancurkan Glimmer Cape atau hero invisible di tengah siege High Ground.',
-              'Susun layer disable berurutan (tidak bertumpuk di detik sama) bersama Offlaner/Pos 5 dan manfaatkan Spirit Vessel, Lotus Orb, atau Wind Waker di waktu paling krusial.',
-              'Jaga jarak dari ledakan inisiasi pertama musuh agar kamu bertahan hidup melempar rotasi spell kedua dan ketiga saat perang berlanjut.'
+              'Kawali Offlaner mengambil alih Home Jungle musuh dan kurung mobilitas mereka dengan ward persimpangan jalur rotasi.',
+              'Siapkan Spirit Vessel, Blink Dagger, atau Force Staff sesuai kebutuhan tim dan pastikan objektif Shrine 14:00 serta Tormentor 15:00 tereksekusi mulus.'
             ],
             dontList: [
-              'Jangan berdiri terlalu dekat dengan pemegang Aegis saat mengetuk Tower Tier-3 karena area damage bisa membunuh Support seketika.',
-              'Jangan menumpuk stun ke target yang sama saat durasi stun rekan belum hampir selesai.',
-              'Jangan melupakan cadangan gold Buyback ketika game sudah memasuki menit 40 ke atas.'
+              'Jangan menyia-nyiakan keunggulan dengan membeli item damage mahal yang lambat seperti Dagon/Aghanim’s jika tim butuh utility/Vessel segera.',
+              'Jangan melakukan solo hunt tanpa pengawalan Core hingga memberi bounty streak ke Carry lawan.'
             ]
           },
           {
-            id: 'pos4-late-behind',
-            phase: 'late',
-            phaseLabel: 'Late Game (25:00+)',
-            status: 'behind',
-            statusLabel: 'Tertinggal / Comeback',
-            icon: 'dust',
-            title: 'Bertahan di Backline, Cancel Channeling, dan Kawal Vision Base',
-            situation: 'Lawan sudah memegang keunggulan net worth besar dan menekan pertahanan High Ground timmu.',
-            focus: 'Tahan gelombang creep luar | Save Core dengan Force/Glimmer | Buyback wajib',
+            phase: 'mid', status: 'behind', statusLabel: 'Kalah Lane', icon: 'force_staff',
+            title: 'Clear Wave Jarak Jauh Aman dan Vision Defensif',
+            focus: 'Depush dari Fog of War | Force/Glimmer/Eul’s murah',
             doList: [
-              'Fokus memutus combo atau menyelamatkan Carry/Mid dengan Force Staff, Eul’s Scepter, atau Glimmer Cape ketika musuh menyelam ke dalam base.',
-              'Taruh Sentry Ward di luar dan di depan tembok High Ground untuk mencegah musuh masuk secara diam-diam dengan Shadow Blade atau ward tanjakan.',
-              'Tetap berada dalam jangkauan bertahan untuk memaksimalkan beberapa kali putaran skill dan siapkan Buyback untuk pertarungan kedua di dalam base.'
+              'Bersihkan gelombang creep di lane berbahaya memakai spell jarak jauh dari balik pohon untuk menunda dorongan musuh tanpa mati tertangkap.',
+              'Fokuskan gold ke item bertahan/save hemat biaya seperti Force Staff, Glimmer Cape, atau Eul’s Scepter serta jaga vision pintu Triangle.'
             ],
             dontList: [
-              'Jangan keluar meninggalkan gerbang base seorang diri hanya untuk menanam Observer Ward tanpa perlindungan tim.',
-              'Jangan membuang seluruh item save kepada Support lain yang sekarat ketika Core utama tim baru akan diserang.',
-              'Jangan menghabiskan seluruh sisa gold sebelum perang bertahan selesai apabila Buyback sedang siap dipakai.'
+              'Jangan berjalan sendirian masuk ke hutan gelap lawan untuk menanam Observer saat semua hero musuh hilang di peta.',
+              'Jangan mengambil jatah camp Triangle yang sedang disapu bersih Carry timmu.'
+            ]
+          },
+          {
+            phase: 'late', status: 'general', statusLabel: 'General (Umum)', icon: 'dust',
+            title: 'True Sight Lengkap, Multi-Rotasi Spell, dan Buyback',
+            focus: 'Dust + Sentry Wajib | Posisi luar jarak Blink | Buyback siap',
+            doList: [
+              'Selalu sediakan Dust of Appearance dan Sentry Ward di tas untuk memutus Glimmer Cape atau hero invisible di tengah perang akhir.',
+              'Jaga jarak dari ledakan inisiasi pertama musuh agar mampu melakukan 2 sampai 3 kali rotasi skill serta item utility, dan sisakan gold Buyback.'
+            ],
+            dontList: [
+              'Jangan berdiri berdekatan dengan Core garis depan saat menggempur atau bertahan di Tower Tier-3.',
+              'Jangan pernah mengosongkan slot deteksi True Sight di menit 30 ke atas.'
+            ]
+          },
+          {
+            phase: 'late', status: 'ahead', statusLabel: 'Unggul / Menutup Game', icon: 'spirit_vessel',
+            title: 'Putus Save Musuh dan Kawal Siege Tier-3',
+            focus: 'Vessel/Eul/Hex lawan Save -> Sentry pintu Roshan/Base',
+            doList: [
+              'Targetkan Spirit Vessel, Eul’s, atau silence ke hero penyelamat dan healer lawan selama tim menghancurkan barak.',
+              'Tutup celah di luar gerbang base lawan dengan ward & Sentry agar tidak ada counter-initiation mendadak dari Smoke lawan.'
+            ],
+            dontList: [
+              'Jangan asal melempar stun bertumpuk saat musuh masih berada di bawah kekebalan BKB.',
+              'Jangan masuk ke jarak Fountain hanya untuk mengejar kill Support musuh.'
+            ]
+          },
+          {
+            phase: 'late', status: 'behind', statusLabel: 'Tertinggal / Comeback', icon: 'glimmer_cape',
+            title: 'Cancel Channeling, Save Core, dan Vision Tanjakan Base',
+            focus: 'Sentry luar tembok High Ground -> Fokus selamatkan Pos 1/Pos 2',
+            doList: [
+              'Tanam Sentry di tepi luar tembok High Ground untuk mendeteksi musuh dengan Shadow Blade maupun ward tanjakan mereka.',
+              'Prioritaskan seluruh item penyelamat (Force/Glimmer/Eul’s) serta disable pemutus combo ke arah Core utama tim dan siapkan Buyback untuk pertarungan ulang.'
+            ],
+            dontList: [
+              'Jangan keluar dari gerbang High Ground seorang diri tanpa pengawalan untuk menanam ward.',
+              'Jangan membuang item save ke Support lain jika Core utama baru mulai diselami musuh.'
             ]
           }
         ]
@@ -2810,132 +2803,123 @@
       pos5: {
         shortLabel: 'Pos 5',
         title: 'Pos 5: Hard Support (Safe Lane)',
-        summary: 'Peran Pos 5 jauh melampaui sekadar berdiri di belakang Carry. Pengelolaan HP dan Mana sebagai alat tukar di lane, presisi half-pull, penjagaan Lotus/Shrine, serta ketepatan item save adalah kunci kemenangan tim.',
-        scenarios: [
+        summary: 'Hard Support adalah penjaga tempo awal Carry melalui pertukaran HP/Mana di lane, kontrol Small Camp (Half-Pull presisi), jadwal Lotus dan Shrine, serta item save penentu hidup-mati Core di teamfight.',
+        rows: [
           {
-            id: 'pos5-laning-ahead',
-            phase: 'laning',
-            phaseLabel: 'Laning Phase (00:00 sampai 10:00)',
-            status: 'ahead',
-            statusLabel: 'Menang Hero Power',
-            icon: 'famango',
-            title: 'Trading Sejajar Carry, Kontrol Lotus, dan Blokir Hard Camp',
-            situation: 'Duo Safe Lane kamu menang trade hit dan kill threat atas Offlaner serta Pos 4 lawan.',
-            focus: 'Posisi aktif sejajar Carry | Half-pull :15/:45 | Blokir Hard Camp lawan',
+            phase: 'laning', status: 'general', statusLabel: 'General (Umum)', icon: 'famango',
+            title: 'Regen Sharing, Unblock Small Camp, dan Half-Pull (:15/:45)',
+            focus: 'Buka Small Camp <01:00 | Half-Pull 2 creep | Lotus 03:00',
             doList: [
-              'Berdiri sejajar dengan garis posisi Carry (bukan pasif di belakang pohon) untuk memaksa Pos 4 lawan menghabiskan regen sambil tetap menghindari aggro creep.',
-              'Blokir Hard Camp lawan dengan Sentry agar mereka gagal side-pull, sementara Small Camp sendiri tetap terbuka dan ditarik dengan Half-Pull (:15/:45) saat wave terlalu jauh.',
-              'Kawal pengambilan Healing Lotus di 03:00/06:00 dan berikan solo XP saat Carry sudah aman supaya kamu bisa stacking atau bantu mengawal Rune Mid 05:50.'
+              'Gunakan Sentry awal sebelum 01:00 untuk memastikan Small Camp sendiri tidak terblokir dan blokir Hard Camp musuh agar mereka gagal side-pull.',
+              'Lakukan Half-Pull di detik :15 atau :45 (tarik 2 creep paling belakang saja) saat wave terlalu jauh, serta bantu Carry mengamankan Healing Lotus di 03:00 dan 06:00.'
             ],
             dontList: [
-              'Jangan melakukan single-pull saat equilibrium lane sudah dekat tower sendiri karena akan menciptakan double wave yang menguntungkan Offlaner lawan.',
-              'Jangan menimbun Tango atau Mana penuh di tas; tukarkan HP/Mana tersebut terus-menerus untuk menekan HP lawan.',
-              'Jangan berdiri diam di jarak XP Carry ketika gelombang creep sudah di bawah tower sendiri tanpa ancaman dive.'
+              'Jangan melakukan single-pull penuh saat posisi creep sudah dekat tower sendiri karena akan menghasilkan double wave yang justru merugikan Carry.',
+              'Jangan menimbun Tango dan Mana penuh di tas; tukarkan untuk melindungi kesehatan Carry.'
             ]
           },
           {
-            id: 'pos5-laning-behind',
-            phase: 'laning',
-            phaseLabel: 'Laning Phase (00:00 sampai 10:00)',
-            status: 'behind',
-            statusLabel: 'Kalah Hero Power',
-            icon: 'ward_observer',
-            title: 'Lindungi Carry XP dengan Pull, Regen Sharing, dan Stack Triangle',
-            situation: 'Offlaner + Pos 4 musuh terlalu kuat untuk dihadapi berdua sehingga Carry rentan mati jika wave tidak dijaga.',
-            focus: 'Buka Small Camp <01:00 | Bagi Tango/Lotus ke Carry | Stack Triangle menit 5+',
+            phase: 'laning', status: 'ahead', statusLabel: 'Menang Hero Power', icon: 'tango',
+            title: 'Berdiri Sejajar Carry, Tekan Level 2, dan Kawal Mid/Gate',
+            focus: 'Posisi agresif sejajar Carry | Solo XP saat Carry aman -> Twin Gate',
             doList: [
-              'Pastikan Small Camp sendiri bebas dari blokiran Sentry musuh sebelum menit 01:00 lalu lakukan pull terukur agar creep bertemu di dekat perlindungan Tower Tier-1.',
-              'Pasang Observer untuk melihat jalur gank dan bagi Tango atau Salve kepada Carry agar ia tetap bisa bertahan mendapat XP sebelum pindah hutan.',
-              'Ketika lane benar-benar hancur menjelang menit 06:00 sampai 08:00, mulailah men-stack Ancient Triangle dan amankan Shrine of Wisdom 07:00 agar Carry bisa langsung mengejar ketertinggalan.'
+              'Berdiri aktif sejajar dengan Carry (bukan bersembunyi di belakang tower) untuk memukul Pos 4 dan Offlaner musuh, lalu eksploitasi spike Level 2 memakai kombinasi skill + Blood Grenade.',
+              'Saat Carry mampu berdiri sendiri dengan aman, keluar dari jangkauan XP untuk men-stack camp, mengawal Power Rune 05:50, atau gank ke seberang via Twin Gate.'
             ],
             dontList: [
-              'Jangan memaksakan duel 2v2 di tempat terbuka yang hanya memberi double kill cepat kepada Offlaner lawan.',
-              'Jangan meninggalkan Carry yang rentan terlalu lama tanpa meninggalkan ward pelindung atau siap sedia TP defensif.',
-              'Jangan membiarkan Small Camp terblokir Sentry musuh sepanjang 4 menit pertama tanpa pernah di-deward.'
+              'Jangan terus berdiam di samping Carry menyedot XP padahal lane sudah aman di bawah kendali tower sendiri.',
+              'Jangan membiarkan lawan mencuri Healing Lotus tanpa kontes ketika kalian lebih kuat 2v2.'
             ]
           },
           {
-            id: 'pos5-mid-ahead',
-            phase: 'mid',
-            phaseLabel: 'Mid Game (10:00 sampai 25:00)',
-            status: 'ahead',
-            statusLabel: 'Menang Lane',
-            icon: 'glimmer_cape',
-            title: 'Vision Objektif Roshan/T2 dan Kawal Pergerakan Tim',
-            situation: 'Carry pindah farm dengan aman sementara timmu mulai mendominasi tengah peta dan mengepung Tower Tier-2.',
-            focus: 'Ward 45 detik sebelum objektif | Glimmer/Solar/Force | Shrine 14:00',
+            phase: 'laning', status: 'behind', statusLabel: 'Kalah Hero Power', icon: 'ward_observer',
+            title: 'Amankan Carry XP dengan Pull dan Siapkan Stack Triangle',
+            focus: 'Observer jalur gank | Stack Triangle sejak menit 5 | Shrine 07:00',
             doList: [
-              'Tempatkan Observer Ward dan Sentry di sekitar jalur hutan menuju Tower Tier-2 atau pit Roshan 45 sampai 60 detik sebelum timmu bergerak ke sana.',
-              'Pastikan tim mengamankan Shrine of Wisdom menit 14:00 dan dorong wave dekat area aman bersama rekan ber-mana/clear cepat.',
-              'Bangun Glimmer Cape, Solar Crest, atau Force Staff secepatnya dan berdirilah di posisi backline untuk menjaga core dari counter-gank musuh.'
+              'Pasang Observer pelindung di jalur flank Offlane, bagi Tango/Salve ke Carry, dan fokus melakukan pull agar creep bertemu aman dekat jangkauan Tower Tier-1.',
+              'Begitu lane mulai jebol di menit 05:00 sampai 08:00, mundurlah ke Ancient Triangle untuk menumpuk camp (stacking :53 sampai :55) sambil mengamankan Shrine of Wisdom 07:00 bagi Carry.'
             ],
             dontList: [
-              'Jangan menaruh semua Observer Ward di bukit tinggi (cliff) standar yang paling dulu diperiksa Sentry lawan.',
-              'Jangan berjalan paling depan membuka peta yang gelap sebelum Offlaner dan vision spell dilepaskan.',
-              'Jangan lupa membawa Dust/Sentry untuk memastikan kill mudah terhadap musuh yang memakai Shadow Blade atau Glimmer.'
+              'Jangan memaksa duel 2v2 di area terbuka hingga memberikan kill ganda berulang kepada Offlaner lawan.',
+              'Jangan membiarkan Small Camp terblokir Sentry lawan selama 4 menit pertama tanpa membukanya.'
             ]
           },
           {
-            id: 'pos5-mid-behind',
-            phase: 'mid',
-            phaseLabel: 'Mid Game (10:00 sampai 25:00)',
-            status: 'behind',
-            statusLabel: 'Kalah Lane',
-            icon: 'ward_sentry',
-            title: 'Vision Aman Zona Carry dan Pecah Smoke di Garis Depan',
-            situation: 'Tower Tier-1 Safe Lane runtuh lebih awal dan musuh rajin melakukan Smoke gank masuk ke wilayah timmu.',
-            focus: 'Ward pintu Triangle | Deward aman pakai skill/kurir | Selalu simpan TP',
+            phase: 'mid', status: 'general', statusLabel: 'General (Umum)', icon: 'ward_sentry',
+            title: 'Vision Berbasis Objektif, Safe Dewarding, dan TP Defensif',
+            focus: 'Ward 45d sebelum objektif | Cek bukit pakai Kurir/Spell',
             doList: [
-              'Pindahkan seluruh prioritas ward ke pintu masuk Ancient Triangle, sungai dekat Mid, serta jalur tangga masuk jungle agar Carry tahu jika musuh masuk.',
-              'Buka vision dataran tinggi memakai skill atau kurir sejenak saat melakukan deward Sentry agar tidak memberikan pick-off gratis kepada musuh.',
-              'Simpan selalu Teleport Scroll dan berdiri di posisi yang siap memecahkan Smoke lawan (jika aman) atau menyelamatkan Carry keluar dari jebakan.'
+              'Selalu simpan Teleport Scroll siap pakai untuk membalikkan dive di Mid atau Offlane, dan amankan Shrine of Wisdom menit 14:00 bersama tim.',
+              'Buka vision dataran tinggi (cliff) memakai spell atau kurir sejenak sebelum menanam Sentry deward supaya kamu tidak memberi pick-off gratis.'
             ],
             dontList: [
-              'Jangan terus memasang ward jauh di tengah Safe Lane tim sendiri setelah menjadi Dead Lane yang sudah ditinggalkan Carry.',
-              'Jangan naik ke bukit gelap tanpa pengawalan atau vision spell hanya demi menghancurkan 1 ward musuh.',
-              'Jangan memboroskan gold pada item mewah seperti Aghanim’s/Aether Lens saat tim sebenarnya membutuhkan Glimmer/Force Staff segera.'
+              'Jangan menaruh seluruh Observer hanya di bukit cliff standar yang paling cepat ditemukan Sentry musuh.',
+              'Jangan berjalan paling depan di area gelap mendahului Offlaner.'
             ]
           },
           {
-            id: 'pos5-late-ahead',
-            phase: 'late',
-            phaseLabel: 'Late Game (25:00+)',
-            status: 'ahead',
-            statusLabel: 'Unggul / Menutup Game',
-            icon: 'solar_crest',
-            title: 'Proteksi Roshan Pit, Buff Carry, dan Anti-Turnaround',
-            situation: 'Tim unggul siap mengambil Aegis di pit Roshan lalu menggempur markas lawan.',
-            focus: 'Sentry pintu Roshan | Buff Solar/Glimmer/Lotus | Posisi terjauh dari AoE musuh',
+            phase: 'mid', status: 'ahead', statusLabel: 'Menang Lane', icon: 'solar_crest',
+            title: 'Vision Roshan/T2, Tormentor 15:00, dan Buff Item',
+            focus: 'Glimmer / Solar / Force | Kawal Core mendominasi Home Jungle',
             doList: [
-              'Tutup area luar dan pintu masuk pit Roshan dengan Sentry serta Observer pada jalur datang musuh agar tidak ada musuh menyelinap mencuri Aegis.',
-              'Berikan Solar Crest, Glimmer Cape, atau Pavise tepat ke arah Carry saat tim memukul Tower Tier-3 atau saat inisiasi musuh datang.',
-              'Posisikan diri jauh di belakang jarak AoE disable utama (seperti Ravage, Black Hole, atau Chronosphere) agar bisa langsung menolong rekan yang tertangkap.'
+              'Pasang Observer dan Sentry agresif di jalur masuk menuju Tower Tier-2 lawan atau pit Roshan 45 sampai 60 detik sebelum tim mengajak ke sana.',
+              'Selesaikan Glimmer Cape, Solar Crest, atau Force Staff secepatnya untuk melindungi Core saat mengeksekusi Tormentor 15:00 dan mengepung tower lawan.'
             ],
             dontList: [
-              'Jangan ikut berkerumun di dalam pit Roshan bersama Core saat musuh masih lengkap berlima dengan combo area.',
-              'Jangan berdiri di barisan depan bersama Offlaner ketika sedang mengepung Tower Tier-3 musuh.',
-              'Jangan lupa membawa Smoke of Deceit di slot tas dan menyisakan gold untuk Buyback di menit 35 ke atas.'
+              'Jangan lupa membawa Smoke of Deceit dan Dust saat tim mulai menekan hutan musuh.',
+              'Jangan menunda item save murah demi mengejar Aether Lens atau Aghanim’s Scepter ketika Core membutuhkan penyelamatan instan.'
             ]
           },
           {
-            id: 'pos5-late-behind',
-            phase: 'late',
-            phaseLabel: 'Late Game (25:00+)',
-            status: 'behind',
-            statusLabel: 'Tertinggal / Comeback',
-            icon: 'lotus_orb',
-            title: 'Pertahanan Markas Berlapis, Ghost/Aeon/Glimmer, dan Cast Kedua',
-            situation: 'Musuh membawa Aegis mengetuk pintu High Ground timmu di menit-menit akhir penentuan.',
-            focus: 'Bertahan di belakang barak | Save Core berulang | Siapkan Buyback',
+            phase: 'mid', status: 'behind', statusLabel: 'Kalah Lane', icon: 'glimmer_cape',
+            title: 'Lindungi Zona Farm Core dan Patahkan Smoke Musuh',
+            focus: 'Ward pintu Triangle & Sungai | Posisi siap save Carry',
             doList: [
-              'Berdiri tersembunyi di belakang garis Tower Tier-3/Ancient dan fokus mengeluarkan seluruh spell crowd control serta item penyelamat kepada Core utama.',
-              'Gunakan Ghost Scepter, Glimmer Cape, atau Aeon Disk agar kamu tidak mati instan oleh assassin backline lawan dan mampu melepas rotasi skill kedua.',
-              'Pertahankan cukup gold untuk melakukan Buyback di menit penentuan guna kembali menjaga Ancient bersama spell dengan cooldown segar.'
+              'Fokuskan Observer Ward di titik masuk Ancient Triangle, jalur sungai, serta gerbang Home Jungle tim agar Core sempat menghindar jika musuh bergerak memakai Smoke.',
+              'Pegang posisi strategis antara zona farm Core dan arah serangan musuh untuk memecahkan Smoke atau menarik Carry keluar memakai Force/Glimmer.'
             ],
             dontList: [
-              'Jangan berjalan ke depan tanjakan High Ground melempar serangan auto-attack yang tidak berarti lalu mati ter-pick-off sebelum teamfight dimulai.',
-              'Jangan menumpuk di posisi tepat sebelah Carry/Mid ketika musuh memiliki skill stun area seperti Magnus, Enigma, atau Earthshaker.',
-              'Jangan membuang Buyback jika timmu belum siap bertarung kembali atau base tidak dalam ancaman hancur seketika.'
+              'Jangan memboroskan Observer Ward di tempat yang sama setelah berkali-kali langsung di-deward Sentry musuh.',
+              'Jangan menampakkan diri sendirian jauh di luar jarak perlindungan tower saat 4 hero lawan hilang di minimap.'
+            ]
+          },
+          {
+            phase: 'late', status: 'general', statusLabel: 'General (Umum)', icon: 'lotus_orb',
+            title: 'Positioning Backline Ekstrem dan Itemisasi Save Reaktif',
+            focus: 'Di luar jarak AoE Ultimate musuh | Buyback untuk Cast Ulang',
+            doList: [
+              'Berdiri jauh di garis belakang di luar jangkauan disable area utama musuh (seperti Ravage/Black Hole/Chronosphere) agar kamu selalu hidup melempar item save.',
+              'Sesuaikan itemisasi penutup melawan musuh (Force Staff lawan Clockwerk/Riki, Glimmer lawan magic burst, Lotus untuk dispel silence) dan sisakan gold Buyback.'
+            ],
+            dontList: [
+              'Jangan berjalan ke depan hanya untuk melempar 1 atau 2 pukulan biasa yang membuatmu langsung mati terkena inisiasi musuh.',
+              'Jangan menumpuk di posisi tepat sebelah Carry dan Mid saat tim lawan punya hero combo area.'
+            ]
+          },
+          {
+            phase: 'late', status: 'ahead', statusLabel: 'Unggul / Menutup Game', icon: 'aegis',
+            title: 'Proteksi Pintu Roshan dan Buff Carry Saat Siege Barak',
+            focus: 'Sentry pintu Pit Roshan | Solar Crest + Glimmer di garis belakang',
+            doList: [
+              'Tutup area luar serta pintu pit Roshan dengan Sentry dan Observer pada jalur datang musuh selama Core menumbangkan Roshan.',
+              'Berikan Solar Crest, Pavise, atau Glimmer ke arah Carry tepat saat mengetuk Tier-3 atau saat inisiasi balasan musuh mendarat.'
+            ],
+            dontList: [
+              'Jangan ikut berdiri berdesakan di dalam pit Roshan bersama Core ketika musuh lengkap berlima dengan combo area.',
+              'Jangan lupa membawa Smoke atau Dust cadangan jika ada slot bebas.'
+            ]
+          },
+          {
+            phase: 'late', status: 'behind', statusLabel: 'Tertinggal / Comeback', icon: 'force_staff',
+            title: 'Pertahanan Base Berlapis, Ghost/Aeon, dan Cast Kedua',
+            focus: 'Berdiri di belakang Tier-3 | Ghost/Glimmer lawan Assassin -> Buyback',
+            doList: [
+              'Sembunyikan posisi di belakang barak atau pohon dalam base dan siapkan seluruh crowd control plus save item untuk Core utama saat musuh melangkah naik.',
+              'Pertimbangkan Ghost Scepter, Glimmer Cape, atau Aeon Disk agar tidak mati instan oleh assassin backline musuh serta siapkan gold Buyback untuk pertarungan ulang.'
+            ],
+            dontList: [
+              'Jangan turun ke low-ground di luar base tanpa vision hanya untuk mengecek creepwave.',
+              'Jangan menekan Buyback secara sia-sia ketika seluruh Core lain masih mati 50+ detik dan markas masih memiliki barak/glyph.'
             ]
           }
         ]
@@ -2960,7 +2944,7 @@
 
     function setPhaseStatusFilter(status) {
       currentPhaseStatusFilter = status;
-      ['all', 'ahead', 'behind'].forEach(st => {
+      ['all', 'general', 'ahead', 'behind'].forEach(st => {
         const btn = document.getElementById(`phase-status-${st}`);
         if (btn) btn.setAttribute('aria-pressed', st === status ? 'true' : 'false');
       });
@@ -2981,55 +2965,81 @@
       document.getElementById('phase-active-role-title').textContent = roleObj.title;
       document.getElementById('phase-active-role-summary').textContent = roleObj.summary;
 
-      const filtered = roleObj.scenarios.filter(s => {
-        const matchStage = currentPhaseStageFilter === 'all' || s.phase === currentPhaseStageFilter;
-        const matchStatus = currentPhaseStatusFilter === 'all' || s.status === currentPhaseStatusFilter;
-        return matchStage && matchStatus;
-      });
+      const visibleBlocks = PHASE_BLOCKS.filter(b => currentPhaseStageFilter === 'all' || b.key === currentPhaseStageFilter);
+      const container = document.getElementById('phase-tables-container');
 
-      const grid = document.getElementById('phase-cards-grid');
-      if (filtered.length === 0) {
-        grid.className = 'panels';
-        grid.innerHTML = `<div class="panel"><p class="well-body">Tidak ada skenario fase yang cocok dengan filter yang dipilih.</p></div>`;
+      const blocksHtml = visibleBlocks.map(block => {
+        const rows = roleObj.rows.filter(r => r.phase === block.key && (currentPhaseStatusFilter === 'all' || r.status === currentPhaseStatusFilter));
+        if (rows.length === 0) return '';
+        return `
+          <div class="panel phase-block">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">${block.title} (${roleObj.shortLabel})</h3>
+                <p class="panel-meta">Rentang waktu: ${block.windowLabel} | Kondisi: ${rows.map(r => r.statusLabel).join(', ')}</p>
+              </div>
+              <span class="chip chip--cool">${rows.length} Kondisi</span>
+            </div>
+            <div class="data-table-wrap">
+              <table class="phase-table">
+                <thead>
+                  <tr>
+                    <th class="phase-col-cond">Kondisi dan Fokus</th>
+                    <th class="phase-col-do">Wajib Dilakukan (+)</th>
+                    <th class="phase-col-dont">Wajib Dihindari (-)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rows.map(r => {
+                    const chipClass = r.status === 'general' ? 'chip--cool' : (r.status === 'ahead' ? 'chip--ok' : 'chip--bad');
+                    return `
+                      <tr>
+                        <td data-label="Kondisi dan Fokus">
+                          <div class="phase-cond-cell">
+                            <div class="role-item-left">
+                              <img src="${itemUrl(r.icon)}" alt="" width="32" height="24" class="item-thumb--sm" loading="lazy">
+                              <span class="chip ${chipClass}">${r.statusLabel}</span>
+                            </div>
+                            <strong style="font-size: var(--text-md); color: var(--color-ink);">${r.title}</strong>
+                            <span class="measured" style="color: var(--color-accent); font-size: var(--text-xs);">${r.focus}</span>
+                          </div>
+                        </td>
+                        <td data-label="Wajib Dilakukan (+)">
+                          <ul class="phase-bullet-list">
+                            ${r.doList.map(item => `
+                              <li class="phase-bullet phase-bullet--do">
+                                <span class="diff-sign" aria-hidden="true">+</span>
+                                <span>${item}</span>
+                              </li>
+                            `).join('')}
+                          </ul>
+                        </td>
+                        <td data-label="Wajib Dihindari (-)">
+                          <ul class="phase-bullet-list">
+                            ${r.dontList.map(item => `
+                              <li class="phase-bullet phase-bullet--dont">
+                                <span class="diff-sign" aria-hidden="true">-</span>
+                                <span>${item}</span>
+                              </li>
+                            `).join('')}
+                          </ul>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).filter(Boolean);
+
+      if (blocksHtml.length === 0) {
+        container.innerHTML = `<div class="panel"><p class="well-body">Tidak ada baris fase yang cocok dengan filter yang dipilih.</p></div>`;
         return;
       }
 
-      grid.className = 'panels panels--equal-2';
-      grid.innerHTML = filtered.map(sc => {
-        const chipClass = sc.status === 'ahead' ? 'chip--ok' : 'chip--bad';
-        return `
-          <article class="panel">
-            <div class="panel-header">
-              <div class="role-item-left">
-                <img src="${itemUrl(sc.icon)}" alt="" width="32" height="24" class="item-thumb--sm" loading="lazy">
-                <div>
-                  <div class="panel-meta">${sc.phaseLabel}</div>
-                  <h3 class="panel-title">${sc.title}</h3>
-                </div>
-              </div>
-              <span class="chip ${chipClass}">${sc.statusLabel}</span>
-            </div>
-            <p class="well-body">${sc.situation}</p>
-            <div class="well well--cool">
-              <span class="well-title">Fokus Kunci: ${sc.focus}</span>
-            </div>
-            <div class="diff-table">
-              ${sc.doList.map(item => `
-                <div class="diff-row diff-row--plus">
-                  <span class="diff-sign" aria-hidden="true">+</span>
-                  <span><strong>Lakukan:</strong> ${item}</span>
-                </div>
-              `).join('')}
-              ${sc.dontList.map(item => `
-                <div class="diff-row diff-row--minus">
-                  <span class="diff-sign" aria-hidden="true">-</span>
-                  <span><strong>Hindari:</strong> ${item}</span>
-                </div>
-              `).join('')}
-            </div>
-          </article>
-        `;
-      }).join('');
+      container.innerHTML = blocksHtml.join('<hr class="phase-divider" aria-hidden="true">');
     }
 
     // =========================================================================
@@ -3039,7 +3049,7 @@
       pos1: {
         shortLabel: 'Pos 1',
         title: 'Pos 1: Hard Carry (Safe Lane)',
-        summary: 'Fokus utama Carry adalah memaksimalkan efisiensi gold di awal game, meninggalkan Dead Lane pada waktunya, lalu mengonversi item spike menjadi kemenangan teamfight dan bangunan.',
+        summary: 'Fokus utama Carry di Patch 7.42 adalah memaksimalkan efisiensi gold di awal game, menerapkan Hit-and-Run Wave bersama Home Jungle serta Twin Gate, lalu mengonversi item spike menjadi kemenangan teamfight.',
         items: [
           {
             id: 'pos1-mikro-1',
@@ -3110,7 +3120,7 @@
             layer: 8,
             level: 'Tersulit',
             title: 'Target Prioritization dan Illusion Micro',
-            desc: 'Kirim ilusi Manta/skill untuk mendorong Dead Lane berbahaya atau mengambil vision sambil menjaga hero asli tetap aman di Triangle.',
+            desc: 'Kirim ilusi Manta/skill untuk mendorong wave side lane berisiko atau mengambil vision sambil menjaga hero asli tetap aman.',
             drill: 'Bind tombol Select All Other Units untuk mengirim ilusi membersihkan wave lane saat hero asli farm Ancient camp.'
           },
           {
@@ -3145,8 +3155,8 @@
             type: 'makro',
             layer: 4,
             level: 'Menengah',
-            title: 'Dead Lane Avoidance dan Safe Zone Relocation',
-            desc: 'Tinggalkan Safe Lane timmu setelah menit 10 sampai 15 dan pindah farm ke Ancient Triangle serta sisi Offlane bersama Support.',
+            title: 'Hit-and-Run Wave dan Rotasi Twin Gate (Patch 7.42)',
+            desc: 'Alih-alih meninggalkan satu lane secara permanen, bersihkan wave luar secara cepat di bawah informasi minimap lalu pindah ke Home Jungle, Triangle, atau Twin Gate tepi peta.',
             drill: 'Gunakan Twin Gate atau Teleport ke Offlane ketika Offlaner timmu mulai berpindah mencari perang di peta.'
           },
           {
@@ -3341,7 +3351,7 @@
       pos3: {
         shortLabel: 'Pos 3',
         title: 'Pos 3: Offlaner (Offlane)',
-        summary: 'Offlaner bukanlah Hard Carry kedua. Tugas utamamu adalah mengganggu farm Carry lawan, meruntuhkan Tower Tier-1 Safe Lane mereka untuk menciptakan Dead Lane, dan memimpin area control tim.',
+        summary: 'Offlaner bukanlah Hard Carry kedua. Tugas utamamu adalah mengganggu farm Carry lawan, meruntuhkan Tower Tier-1 Safe Lane mereka untuk mempersempit zona aman musuh, dan memimpin area control tim.',
         items: [
           {
             id: 'pos3-mikro-1',
@@ -3430,7 +3440,7 @@
             layer: 2,
             level: 'Dasar',
             title: 'Menghancurkan Tower Tier-1 Safe Lane Musuh',
-            desc: 'Prioritaskan meruntuhkan Tower Tier-1 Safe Lane lawan seawal mungkin (terutama lewat Catapult Wave 05:00/10:00) untuk menciptakan Dead Lane bagi Carry mereka.',
+            desc: 'Prioritaskan meruntuhkan Tower Tier-1 Safe Lane lawan seawal mungkin (terutama lewat Catapult Wave 05:00/10:00) untuk mencabut pelindung awal Carry mereka.',
             drill: 'Tetap dorong Offlane bersama Pos 4 saat Carry lawan terpaksa mundur ke hutan sampai Tower Tier-1 mereka hancur.'
           },
           {
@@ -3634,9 +3644,9 @@
             type: 'makro',
             layer: 8,
             level: 'Tersulit',
-            title: 'Membersihkan Dead Lane Aman, Vision Invisible, dan Buyback',
-            desc: 'Dorong balik Dead Lane memakai spell dari jarak jauh atau fog ketika core tidak berani kesana, selalu bawa Dust/Sentry, dan sisakan Buyback di late game.',
-            drill: 'Gunakan 1 spell wave-clear di Dead Lane lalu langsung menghilang ke pepohonan atau TP keluar sebelum musuh sempat menangkapmu.'
+            title: 'Membersihkan Wave Berisiko Aman, Vision Invisible, dan Buyback',
+            desc: 'Dorong balik wave side lane berisiko memakai spell dari jarak jauh atau fog ketika core tidak berani kesana, selalu bawa Dust/Sentry, dan sisakan Buyback di late game.',
+            drill: 'Gunakan 1 spell wave-clear di lane jauh lalu langsung menghilang ke pepohonan atau TP keluar sebelum musuh sempat menangkapmu.'
           }
         ]
       },
@@ -3758,8 +3768,8 @@
             type: 'makro',
             layer: 5,
             level: 'Menengah',
-            title: 'Warding Zona Aman Carry Saat Safe Lane Jadi Dead Lane',
-            desc: 'Begitu menit 10 sampai 15 tiba dan Carry pindah ke Triangle/Offlane, pasang Observer Ward di pintu masuk sungai dan jungle agar Carry tidak terculik.',
+            title: 'Warding Zona Aman Carry Saat Tower Tier-1 Runtuh',
+            desc: 'Begitu Tower Tier-1 Safe Lane hancur dan musuh mulai menyerbu, pasang Observer Ward di pintu masuk sungai, Triangle, dan Home Jungle agar Carry bisa farming Hit-and-Run tanpa terculik.',
             drill: 'Jangan terus memasang ward di Safe Lane yang sudah hancur jika tidak ada core tim yang farm di sana.'
           },
           {
