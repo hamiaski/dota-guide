@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./tokens.css">
-  <link rel="stylesheet" href="./base.css">
-  <link rel="stylesheet" href="./guide.css">
+  <link rel="stylesheet" href="./tokens.css?v=20261209">
+  <link rel="stylesheet" href="./base.css?v=20261209">
+  <link rel="stylesheet" href="./guide.css?v=20261209">
 </head>
 <body class="app-shell">
 
@@ -49,20 +49,48 @@
   <main class="app-main app-container">
     <div class="app-stack">
 
-      <!-- Orientation Header & Primary Action -->
-      <section class="section-head">
+      <!-- Orientation Header & Visual Minimap + Role Strip -->
+      <section class="home-hero-grid">
         <div class="section-head-copy">
           <h1>Panduan Taktis Dota 2: Dari Peta Non-Mirror hingga Makro High-MMR</h1>
-          <p class="section-desc">Manual terstruktur berbahasa Indonesia yang memadukan dasar permainan HAMIASKI dengan kerangka coaching BalloonDota dan PainDota untuk membangun konsistensi keputusan di setiap fase game.</p>
+          <p class="section-desc">Manual terstruktur berbahasa Indonesia yang memadukan dasar permainan HAMIASKI dengan kerangka coaching BalloonDota dan PainDota, lengkap dengan aset peta 7.39, simulasi timing, dan katalog hero Pos 1 sampai Pos 5.</p>
           <div class="btn-row" style="margin-top: var(--space-sm);">
             <a href="./dota_2_interactive_guide.html" class="btn btn--primary">Buka Panduan Interaktif</a>
             <a href="./glossary.html" class="btn">Buka Glosarium Istilah</a>
+            <span class="chip chip--cool">Patch 7.38 sampai 7.42</span>
           </div>
         </div>
-        <div class="btn-row">
-          <span class="chip chip--cool">Patch 7.38 sampai 7.42</span>
-          <span class="chip">Bahasa Indonesia</span>
-        </div>
+        <aside class="home-preview-box" aria-label="Ringkasan visual peta dan pilihan role">
+          <div class="home-preview-top">
+            <img src="./assets/dota_minimap_739.png" alt="Minimap resmi Dota 2 Patch 7.39" width="112" height="112" class="minimap-preview-img">
+            <div style="display: flex; flex-direction: column; gap: var(--space-2xs);">
+              <span class="well-title">Peta 7.39 dan Jalur 5 Role</span>
+              <p class="panel-meta">Klik langsung hero di bawah untuk membuka modul latihan Mikro dan Makro sesuai role pilihanmu.</p>
+            </div>
+          </div>
+          <div class="hero-strip-grid">
+            <a href="./dota_2_interactive_guide.html#tab=mastery&role=pos1" class="hero-strip-link">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/sven.png" alt="Sven Pos 1" width="44" height="25" class="hero-thumb--sm">
+              <span>Pos 1</span>
+            </a>
+            <a href="./dota_2_interactive_guide.html#tab=mastery&role=pos2" class="hero-strip-link">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/storm_spirit.png" alt="Storm Spirit Pos 2" width="44" height="25" class="hero-thumb--sm">
+              <span>Pos 2</span>
+            </a>
+            <a href="./dota_2_interactive_guide.html#tab=mastery&role=pos3" class="hero-strip-link">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/tidehunter.png" alt="Tidehunter Pos 3" width="44" height="25" class="hero-thumb--sm">
+              <span>Pos 3</span>
+            </a>
+            <a href="./dota_2_interactive_guide.html#tab=mastery&role=pos4" class="hero-strip-link">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/hoodwink.png" alt="Hoodwink Pos 4" width="44" height="25" class="hero-thumb--sm">
+              <span>Pos 4</span>
+            </a>
+            <a href="./dota_2_interactive_guide.html#tab=mastery&role=pos5" class="hero-strip-link">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/crystal_maiden.png" alt="Crystal Maiden Pos 5" width="44" height="25" class="hero-thumb--sm">
+              <span>Pos 5</span>
+            </a>
+          </div>
+        </aside>
       </section>
 
       <!-- 4-Module Interactive Directory -->
@@ -78,7 +106,11 @@
           <a href="./dota_2_interactive_guide.html#tab=peta" class="module-card-link">
             <div>
               <div class="panel-header" style="margin-bottom: var(--space-sm);">
-                <h3 class="panel-title">1. Peta Non-Mirror dan Prioritas Role</h3>
+                <div class="role-item-left">
+                  <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/ward_observer.png" alt="" width="32" height="24" class="item-thumb--sm">
+                  <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/blink.png" alt="" width="32" height="24" class="item-thumb--sm">
+                  <h3 class="panel-title">1. Peta Non-Mirror dan Prioritas Role</h3>
+                </div>
                 <span class="chip chip--ok">Peta 4 Mode</span>
               </div>
               <p class="well-body">Visualisasi peta Radiant vs Dire dengan 4 tampilan taktis (Lane dan Matchup, Pin Objektif dan Rune, Dead Lane ala BalloonDota, serta Pola Farming Wave-to-Camp ala PainDota) ditambah dossier Pos 1 sampai Pos 5.</p>
@@ -89,7 +121,11 @@
           <a href="./dota_2_interactive_guide.html#tab=timer" class="module-card-link">
             <div>
               <div class="panel-header" style="margin-bottom: var(--space-sm);">
-                <h3 class="panel-title">2. Simulator Timer Objektif dan Siklus Peta</h3>
+                <div class="role-item-left">
+                  <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/bottle_bounty.png" alt="" width="32" height="24" class="item-thumb--sm">
+                  <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/aegis.png" alt="" width="32" height="24" class="item-thumb--sm">
+                  <h3 class="panel-title">2. Simulator Timer Objektif dan Siklus Peta</h3>
+                </div>
                 <span class="chip chip--cool">Simulasi 1x sampai 15x</span>
               </div>
               <p class="well-body">Jam simulasi 00:00 sampai 60:00 untuk melatih kesadaran Bounty Rune, Water/Power Rune, Healing Lotus, Shrine of Wisdom, Catapult, Roshan Pit yang berpindah, Tormentor, serta timing Pulling dan Stacking.</p>
@@ -100,7 +136,11 @@
           <a href="./dota_2_interactive_guide.html#tab=playbook" class="module-card-link">
             <div>
               <div class="panel-header" style="margin-bottom: var(--space-sm);">
-                <h3 class="panel-title">3. Playbook Coach: BalloonDota dan PainDota</h3>
+                <div class="role-item-left">
+                  <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/black_king_bar.png" alt="" width="32" height="24" class="item-thumb--sm">
+                  <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/bottle_doubledamage.png" alt="" width="32" height="24" class="item-thumb--sm">
+                  <h3 class="panel-title">3. Playbook Coach: BalloonDota dan PainDota</h3>
+                </div>
                 <span class="chip chip--accent">6 Skenario Latihan</span>
               </div>
               <p class="well-body">Kerangka DPSP 4 fase game, sistem prioritas keputusan di lane, ritme farming anti dead time, warding berbasis objektif, checklist review replay, dan kuis interaktif Autopilot vs High-MMR.</p>
@@ -111,7 +151,11 @@
           <a href="./dota_2_interactive_guide.html#tab=mastery" class="module-card-link">
             <div>
               <div class="panel-header" style="margin-bottom: var(--space-sm);">
-                <h3 class="panel-title">4. Pelacak Penguasaan Mikro dan Makro (Pos 1 sampai Pos 5)</h3>
+                <div class="role-item-left">
+                  <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/smoke_of_deceit.png" alt="" width="32" height="24" class="item-thumb--sm">
+                  <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/force_staff.png" alt="" width="32" height="24" class="item-thumb--sm">
+                  <h3 class="panel-title">4. Pelacak Penguasaan Mikro dan Makro (Pos 1 sampai Pos 5)</h3>
+                </div>
                 <span id="home-mastery-chip" class="chip">0/80 Dikuasai</span>
               </div>
               <p class="well-body">Pilih role utama (Pos 1 sampai Pos 5) untuk membuka 8 layer Mikro dan 8 layer Makro khusus role tersebut, lengkap dengan latihan praktis, video coach, dan penyimpanan progres di browser.</p>

@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./tokens.css">
-  <link rel="stylesheet" href="./base.css">
-  <link rel="stylesheet" href="./guide.css">
+  <link rel="stylesheet" href="./tokens.css?v=20261209">
+  <link rel="stylesheet" href="./base.css?v=20261209">
+  <link rel="stylesheet" href="./guide.css?v=20261209">
 </head>
 <body class="app-shell">
 
@@ -117,9 +117,10 @@
         <div class="panel">
           <div class="panel-header">
             <h2 class="panel-title">Peta Taktis Interaktif</h2>
-            <div class="btn-row" role="group" aria-label="Pilih perspektif tim">
+            <div class="btn-row" role="group" aria-label="Pilih perspektif tim dan latar peta">
               <button type="button" id="btn-map-radiant" class="btn btn--ok" aria-pressed="true" onclick="setMapTeam('radiant')">Radiant (Kiri Bawah)</button>
               <button type="button" id="btn-map-dire" class="btn" aria-pressed="false" onclick="setMapTeam('dire')">Dire (Kanan Atas)</button>
+              <button type="button" id="btn-map-terrain" class="btn btn--accent-active" aria-pressed="true" onclick="toggleRealMinimap()">Peta Asli 7.39</button>
             </div>
           </div>
 
@@ -142,6 +143,11 @@
           <!-- Interactive SVG Map -->
           <div class="map-frame">
             <svg id="dota-map-svg" viewBox="0 0 400 400" class="map-svg" role="img" aria-label="Peta Taktis Dota 2 Interaktif dengan posisi lane, tower, objektif, dan pola farming">
+              <!-- Official Dota 2 7.39 Minimap Terrain Layer -->
+              <g id="svg-terrain-layer">
+                <image href="./assets/dota_minimap_739.png" x="0" y="0" width="400" height="400" opacity="0.65" preserveAspectRatio="xMidYMid slice"></image>
+                <rect x="0" y="0" width="400" height="400" fill="var(--color-paper-3)" opacity="0.32"></rect>
+              </g>
               <!-- Subtle coordinate grid -->
               <g aria-hidden="true">
                 <line x1="80" y1="0" x2="80" y2="400" class="map-grid-line"></line>
@@ -213,23 +219,38 @@
         <!-- Role Selector Sidebar -->
         <div class="role-list" role="tablist" aria-label="Pilih Position Role">
           <button type="button" role="tab" id="role-btn-1" class="role-item-btn" aria-selected="true" onclick="selectRole(1)">
-            <span><strong>Pos 1: Hard Carry</strong><br><span class="panel-meta">Core di Safe Lane</span></span>
+            <span class="role-item-left">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/sven.png" alt="" width="44" height="25" class="hero-thumb--sm" loading="lazy">
+              <span><strong>Pos 1: Hard Carry</strong><br><span class="panel-meta">Core di Safe Lane</span></span>
+            </span>
             <span class="chip chip--accent">Prioritas 1</span>
           </button>
           <button type="button" role="tab" id="role-btn-2" class="role-item-btn" aria-selected="false" onclick="selectRole(2)">
-            <span><strong>Pos 2: Mid Laner</strong><br><span class="panel-meta">Core di Mid Lane</span></span>
+            <span class="role-item-left">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/storm_spirit.png" alt="" width="44" height="25" class="hero-thumb--sm" loading="lazy">
+              <span><strong>Pos 2: Mid Laner</strong><br><span class="panel-meta">Core di Mid Lane</span></span>
+            </span>
             <span class="chip chip--cool">Prioritas 2</span>
           </button>
           <button type="button" role="tab" id="role-btn-3" class="role-item-btn" aria-selected="false" onclick="selectRole(3)">
-            <span><strong>Pos 3: Offlaner</strong><br><span class="panel-meta">Core di Offlane</span></span>
+            <span class="role-item-left">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/tidehunter.png" alt="" width="44" height="25" class="hero-thumb--sm" loading="lazy">
+              <span><strong>Pos 3: Offlaner</strong><br><span class="panel-meta">Core di Offlane</span></span>
+            </span>
             <span class="chip chip--warn">Prioritas 3</span>
           </button>
           <button type="button" role="tab" id="role-btn-4" class="role-item-btn" aria-selected="false" onclick="selectRole(4)">
-            <span><strong>Pos 4: Soft Support</strong><br><span class="panel-meta">Support di Offlane</span></span>
+            <span class="role-item-left">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/hoodwink.png" alt="" width="44" height="25" class="hero-thumb--sm" loading="lazy">
+              <span><strong>Pos 4: Soft Support</strong><br><span class="panel-meta">Support di Offlane</span></span>
+            </span>
             <span class="chip">Prioritas 4</span>
           </button>
           <button type="button" role="tab" id="role-btn-5" class="role-item-btn" aria-selected="false" onclick="selectRole(5)">
-            <span><strong>Pos 5: Hard Support</strong><br><span class="panel-meta">Support di Safe Lane</span></span>
+            <span class="role-item-left">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/crystal_maiden.png" alt="" width="44" height="25" class="hero-thumb--sm" loading="lazy">
+              <span><strong>Pos 5: Hard Support</strong><br><span class="panel-meta">Support di Safe Lane</span></span>
+            </span>
             <span class="chip chip--ok">Prioritas 5</span>
           </button>
         </div>
@@ -331,6 +352,53 @@
         </div>
       </div>
 
+      <!-- Interactive 60-Second Pull, Stack & Wave Cycle Visualizer -->
+      <div class="panels">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Siklus Mikro 60 Detik: Pulling, Stacking, dan Shove Wave</h3>
+              <p class="panel-meta">Klik salah satu jendela waktu di bawah untuk melihat aksi presisi pada detik tersebut dalam setiap menit.</p>
+            </div>
+            <span id="cycle-sec-badge" class="chip chip--accent measured">Detik :00</span>
+          </div>
+
+          <div class="cycle-track" aria-hidden="true">
+            <div class="cycle-band cycle-band--spawn1"></div>
+            <div class="cycle-band cycle-band--halfpull1"></div>
+            <div class="cycle-band cycle-band--hardpull1"></div>
+            <div class="cycle-band cycle-band--spawn2"></div>
+            <div class="cycle-band cycle-band--shove"></div>
+            <div class="cycle-band cycle-band--halfpull2"></div>
+            <div class="cycle-band cycle-band--hardpull2"></div>
+            <div class="cycle-band cycle-band--stack"></div>
+            <div id="cycle-playhead-track" class="cycle-playhead-track">
+              <div class="cycle-playhead-pin"></div>
+            </div>
+          </div>
+
+          <div class="scale-ticks" aria-hidden="true">
+            <span>:00 Spawn</span>
+            <span>:15 Pull</span>
+            <span>:30 Spawn</span>
+            <span>:45 Shove / Pull</span>
+            <span>:53 Stack</span>
+          </div>
+
+          <div class="btn-row" role="group" aria-label="Pilih jendela detik dalam 1 menit">
+            <button type="button" id="cycle-btn-spawn" class="btn btn--accent-active" aria-pressed="true" onclick="selectCycleWindow('spawn')">:00 / :30 Wave Spawn</button>
+            <button type="button" id="cycle-btn-halfpull" class="btn btn--accent-active" aria-pressed="false" onclick="selectCycleWindow('halfpull')">:15 / :45 Half-Pull</button>
+            <button type="button" id="cycle-btn-hardpull" class="btn btn--accent-active" aria-pressed="false" onclick="selectCycleWindow('hardpull')">:17 / :47 Hard Pull</button>
+            <button type="button" id="cycle-btn-shove" class="btn btn--accent-active" aria-pressed="false" onclick="selectCycleWindow('shove')">:40 sampai :45 Mid Shove</button>
+            <button type="button" id="cycle-btn-stack" class="btn btn--accent-active" aria-pressed="false" onclick="selectCycleWindow('stack')">:53 sampai :55 Stack Camp</button>
+          </div>
+
+          <div id="cycle-detail-well" class="well well--ok" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
       <!-- Verified Objective & Farming Mechanics Table -->
       <div class="panels">
         <div class="panel">
@@ -350,49 +418,49 @@
               </thead>
               <tbody>
                 <tr>
-                  <td data-label="Objektif"><strong>Bounty Rune</strong></td>
+                  <td data-label="Objektif"><span class="role-item-left"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/bottle_bounty.png" alt="" width="32" height="24" class="item-thumb--sm" loading="lazy"><strong>Bounty Rune</strong></span></td>
                   <td data-label="Jadwal" class="measured">00:00 lalu tiap 04:00</td>
                   <td data-label="Area">Sungai (00:00) dan Jungle</td>
                   <td data-label="Detail">Di 00:00 muncul 4 rune (2 sungai + 2 jungle). Setelah itu muncul tiap 4 menit (04:00, 08:00, …) di jungle masing-masing tim dan tidak hilang (bisa menumpuk).</td>
                 </tr>
                 <tr>
-                  <td data-label="Objektif"><strong>Water Rune (Mid)</strong></td>
+                  <td data-label="Objektif"><span class="role-item-left"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/bottle_water.png" alt="" width="32" height="24" class="item-thumb--sm" loading="lazy"><strong>Water Rune (Mid)</strong></span></td>
                   <td data-label="Jadwal" class="measured">02:00 dan 04:00</td>
                   <td data-label="Area">Kedua spot sungai Mid</td>
                   <td data-label="Detail">Memulihkan HP dan Mana serta mengisi 2 charge Bottle. Pastikan mendorong wave Mid di 01:45 dan 03:45 sebelum mengambil rune.</td>
                 </tr>
                 <tr>
-                  <td data-label="Objektif"><strong>Power Rune (Mid)</strong></td>
+                  <td data-label="Objektif"><span class="role-item-left"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/bottle_doubledamage.png" alt="" width="32" height="24" class="item-thumb--sm" loading="lazy"><strong>Power Rune (Mid)</strong></span></td>
                   <td data-label="Jadwal" class="measured">06:00 lalu tiap 02:00</td>
                   <td data-label="Area">Salah satu spot sungai Mid</td>
-                  <td data-label="Detail">Muncul acak di Top atau Bot sungai (Amplify Damage, Arcane, Haste, Illusion, Invisibility, Regeneration, Shield). Support wajib membantu Mid mengontrol salah satu sisi di 05:50.</td>
+                  <td data-label="Detail">Muncul acak di Top atau Bot sungai mengikuti siklus 7 rune tanpa pengulangan beruntun (Amplify Damage, Arcane, Haste, Illusion, Invisibility, Regeneration, Shield). Support wajib membantu Mid mengontrol salah satu sisi di 05:50.</td>
                 </tr>
                 <tr>
-                  <td data-label="Objektif"><strong>Healing Lotus Pool</strong></td>
+                  <td data-label="Objektif"><span class="role-item-left"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/famango.png" alt="" width="32" height="24" class="item-thumb--sm" loading="lazy"><strong>Healing Lotus Pool</strong></span></td>
                   <td data-label="Jadwal" class="measured">Tiap 03:00 (maks 6)</td>
                   <td data-label="Area">Ujung sisi Barat dan Timur</td>
                   <td data-label="Detail">Berdiri di radius 350 unit untuk memetik (1,5 detik untuk lotus pertama). Pengambilan terhenti jika ada hero musuh di dalam area kolam. Berkembang menjadi Great dan Greater Lotus di late game.</td>
                 </tr>
                 <tr>
-                  <td data-label="Objektif"><strong>Catapult dan Flagbearer</strong></td>
+                  <td data-label="Objektif"><span class="role-item-left"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/blink.png" alt="" width="32" height="24" class="item-thumb--sm" loading="lazy"><strong>Catapult dan Flagbearer</strong></span></td>
                   <td data-label="Jadwal" class="measured">Flagbearer 02:00+ (60d) / Siege tiap 05:00</td>
                   <td data-label="Area">Seluruh 3 Lane</td>
                   <td data-label="Detail">Flagbearer creep memberi bonus aura regen dan gold ke sekitar saat dibunuh. Catapult (Siege Creep) tiap 5 menit efektif untuk menggempur Tower Tier-1 musuh.</td>
                 </tr>
                 <tr>
-                  <td data-label="Objektif"><strong>Shrine of Wisdom</strong></td>
+                  <td data-label="Objektif"><span class="role-item-left"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/bottle_arcane.png" alt="" width="32" height="24" class="item-thumb--sm" loading="lazy"><strong>Shrine of Wisdom</strong></span></td>
                   <td data-label="Jadwal" class="measured">Tiap 07:00 (07:00, 14:00, …)</td>
                   <td data-label="Area">Area Offlane Jungle / Stream</td>
                   <td data-label="Detail">Menggantikan Wisdom Rune sejak Patch 7.38. Berdiri di radius 300 unit hingga selesai terisi untuk mendapatkan XP besar bagi diri sendiri dan rekan dengan XP terendah. Timer berhenti jika ada musuh di radius.</td>
                 </tr>
                 <tr>
-                  <td data-label="Objektif"><strong>Roshan Pit (Sungai)</strong></td>
+                  <td data-label="Objektif"><span class="role-item-left"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/aegis.png" alt="" width="32" height="24" class="item-thumb--sm" loading="lazy"><strong>Roshan Pit (Sungai)</strong></span></td>
                   <td data-label="Jadwal" class="measured">Ada sejak 00:00, Respawn 8 sampai 11m</td>
                   <td data-label="Area">Top / Bot Sungai (berpindah tiap 5m dari 15:00)</td>
                   <td data-label="Detail">Dimulai di Bottom Pit. Mulai menit 15:00 berpindah antara Top dan Bottom pit mengikuti siklus Siang/Malam. Menjatuhkan Aegis of the Immortal, lalu Cheese, Refresher Shard, atau Aghanim’s Blessing di kill berikutnya.</td>
                 </tr>
                 <tr>
-                  <td data-label="Objektif"><strong>Tormentor dan Neutral</strong></td>
+                  <td data-label="Objektif"><span class="role-item-left"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/aghanims_shard.png" alt="" width="32" height="24" class="item-thumb--sm" loading="lazy"><strong>Tormentor dan Neutral</strong></span></td>
                   <td data-label="Jadwal" class="measured">Tormentor 15:00 atau 20:00 (respawn 10m)</td>
                   <td data-label="Area">Sudut peta berlawanan Roshan</td>
                   <td data-label="Detail">Patch 7.42 memajukan spawn Tormentor ke 15:00 (20:00 di Patch 7.39 sampai 7.41), memberi Aghanim’s Shard ke hero net worth terendah. Neutral items menggunakan sistem Madstone dan Tier (Tier 1 awal game hingga Tier 4/5).</td>
@@ -555,6 +623,87 @@
         </div>
       </div>
 
+      <!-- Interactive 7 Power Runes Deck (Liquipedia Verified Data) -->
+      <div class="panels">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Ensiklopedia Interaktif 7 Power Rune (Data Liquipedia Dota 2)</h3>
+              <p class="panel-meta">Mulai menit 06:00 setiap 2 menit. Power Rune berputar dalam siklus 7 jenis dan tidak pernah muncul sama 2 kali beruntun.</p>
+            </div>
+            <span class="chip chip--cool">Klik Rune untuk Detail</span>
+          </div>
+
+          <div class="rune-grid" role="group" aria-label="Pilih Power Rune">
+            <button type="button" id="rune-btn-amplify" class="rune-btn" aria-pressed="true" onclick="selectRune('amplify')">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/bottle_doubledamage.png" alt="" width="40" height="30" class="item-thumb" loading="lazy">
+              <span>Amplify</span>
+            </button>
+            <button type="button" id="rune-btn-arcane" class="rune-btn" aria-pressed="false" onclick="selectRune('arcane')">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/bottle_arcane.png" alt="" width="40" height="30" class="item-thumb" loading="lazy">
+              <span>Arcane</span>
+            </button>
+            <button type="button" id="rune-btn-haste" class="rune-btn" aria-pressed="false" onclick="selectRune('haste')">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/bottle_haste.png" alt="" width="40" height="30" class="item-thumb" loading="lazy">
+              <span>Haste</span>
+            </button>
+            <button type="button" id="rune-btn-illusion" class="rune-btn" aria-pressed="false" onclick="selectRune('illusion')">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/bottle_illusion.png" alt="" width="40" height="30" class="item-thumb" loading="lazy">
+              <span>Illusion</span>
+            </button>
+            <button type="button" id="rune-btn-invis" class="rune-btn" aria-pressed="false" onclick="selectRune('invis')">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/bottle_invisibility.png" alt="" width="40" height="30" class="item-thumb" loading="lazy">
+              <span>Invisibility</span>
+            </button>
+            <button type="button" id="rune-btn-regen" class="rune-btn" aria-pressed="false" onclick="selectRune('regen')">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/bottle_regeneration.png" alt="" width="40" height="30" class="item-thumb" loading="lazy">
+              <span>Regen</span>
+            </button>
+            <button type="button" id="rune-btn-shield" class="rune-btn" aria-pressed="false" onclick="selectRune('shield')">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/bottle_shield.png" alt="" width="40" height="30" class="item-thumb" loading="lazy">
+              <span>Shield</span>
+            </button>
+          </div>
+
+          <div id="rune-detail-panel" class="well well--cool" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Counter-Item Builder (Liquipedia Gold Costs & Valve Item Icons) -->
+      <div class="panels panels--sidebar">
+        <div class="role-list" role="tablist" aria-label="Pilih ancaman komposisi musuh">
+          <button type="button" role="tab" id="counter-btn-magic" class="role-item-btn" aria-selected="true" onclick="selectCounterThreat('magic')">
+            <span><strong>Stun dan Magic Burst</strong><br><span class="panel-meta">Kontrol dan nuking berat</span></span>
+            <span class="chip chip--cool">3 Item</span>
+          </button>
+          <button type="button" role="tab" id="counter-btn-regen" class="role-item-btn" aria-selected="false" onclick="selectCounterThreat('regen')">
+            <span><strong>Regen dan Lifesteal</strong><br><span class="panel-meta">Necro, Alche, Huskar, Morph</span></span>
+            <span class="chip chip--ok">2 Item</span>
+          </button>
+          <button type="button" role="tab" id="counter-btn-save" class="role-item-btn" aria-selected="false" onclick="selectCounterThreat('save')">
+            <span><strong>Save Support Musuh</strong><br><span class="panel-meta">Glimmer, Ghost, Eul’s, Aeon</span></span>
+            <span class="chip chip--accent">2 Item</span>
+          </button>
+          <button type="button" role="tab" id="counter-btn-passive" class="role-item-btn" aria-selected="false" onclick="selectCounterThreat('passive')">
+            <span><strong>Pasif Hero Keras</strong><br><span class="panel-meta">Bristleback, PA, Spectre</span></span>
+            <span class="chip chip--warn">2 Item</span>
+          </button>
+          <button type="button" role="tab" id="counter-btn-single" class="role-item-btn" aria-selected="false" onclick="selectCounterThreat('single')">
+            <span><strong>Single-Target dan Silence</strong><br><span class="panel-meta">Doom, Duel, Lasso, Orchid</span></span>
+            <span class="chip">3 Item</span>
+          </button>
+          <button type="button" role="tab" id="counter-btn-invis" class="role-item-btn" aria-selected="false" onclick="selectCounterThreat('invis')">
+            <span><strong>Invis dan Jebakan Area</strong><br><span class="panel-meta">Riki, Nyx, Clockwerk</span></span>
+            <span class="chip chip--bad">3 Item</span>
+          </button>
+        </div>
+        <div id="counter-detail-panel" class="panel" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
       <!-- Interactive Decision Drill -->
       <div class="panels">
         <div class="panel">
@@ -639,52 +788,72 @@
       <div class="panels role-picker-grid" role="group" aria-label="Pilih role Pos 1 sampai Pos 5">
         <div id="mastery-cell-pos1" class="role-pick-cell">
           <button type="button" id="mastery-role-pos1" class="role-pick-btn" aria-pressed="false" onclick="selectMasteryRole('pos1')">
-            <span class="role-pick-top">
+            <span class="role-card-media">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/sven.png" alt="" width="56" height="32" class="hero-thumb" loading="lazy">
               <span class="chip chip--accent">Pos 1</span>
+            </span>
+            <span class="role-pick-top">
+              <span class="role-pick-name">Hard Carry</span>
               <span id="role-prog-pos1" class="panel-meta measured">0/16</span>
             </span>
-            <span class="role-pick-name">Hard Carry</span>
           </button>
+          <div class="role-card-meter"><div id="role-meter-pos1" class="meter-fill meter-fill--accent"></div></div>
           <p class="role-pick-sub">Safe Lane: farming, Dead Lane, dan teamfight carry.</p>
         </div>
         <div id="mastery-cell-pos2" class="role-pick-cell">
           <button type="button" id="mastery-role-pos2" class="role-pick-btn" aria-pressed="false" onclick="selectMasteryRole('pos2')">
-            <span class="role-pick-top">
+            <span class="role-card-media">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/storm_spirit.png" alt="" width="56" height="32" class="hero-thumb" loading="lazy">
               <span class="chip chip--cool">Pos 2</span>
+            </span>
+            <span class="role-pick-top">
+              <span class="role-pick-name">Mid Laner</span>
               <span id="role-prog-pos2" class="panel-meta measured">0/16</span>
             </span>
-            <span class="role-pick-name">Mid Laner</span>
           </button>
+          <div class="role-card-meter"><div id="role-meter-pos2" class="meter-fill meter-fill--cool"></div></div>
           <p class="role-pick-sub">Mid Lane: kontrol Rune, tempo rotasi, dan scaling.</p>
         </div>
         <div id="mastery-cell-pos3" class="role-pick-cell">
           <button type="button" id="mastery-role-pos3" class="role-pick-btn" aria-pressed="false" onclick="selectMasteryRole('pos3')">
-            <span class="role-pick-top">
+            <span class="role-card-media">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/tidehunter.png" alt="" width="56" height="32" class="hero-thumb" loading="lazy">
               <span class="chip chip--warn">Pos 3</span>
+            </span>
+            <span class="role-pick-top">
+              <span class="role-pick-name">Offlaner</span>
               <span id="role-prog-pos3" class="panel-meta measured">0/16</span>
             </span>
-            <span class="role-pick-name">Offlaner</span>
           </button>
+          <div class="role-card-meter"><div id="role-meter-pos3" class="meter-fill meter-fill--accent"></div></div>
           <p class="role-pick-sub">Offlane: tekan Carry lawan, area control, dan inisiasi.</p>
         </div>
         <div id="mastery-cell-pos4" class="role-pick-cell">
           <button type="button" id="mastery-role-pos4" class="role-pick-btn" aria-pressed="false" onclick="selectMasteryRole('pos4')">
-            <span class="role-pick-top">
+            <span class="role-card-media">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/hoodwink.png" alt="" width="56" height="32" class="hero-thumb" loading="lazy">
               <span class="chip">Pos 4</span>
+            </span>
+            <span class="role-pick-top">
+              <span class="role-pick-name">Soft Support</span>
               <span id="role-prog-pos4" class="panel-meta measured">0/16</span>
             </span>
-            <span class="role-pick-name">Soft Support</span>
           </button>
+          <div class="role-card-meter"><div id="role-meter-pos4" class="meter-fill meter-fill--cool"></div></div>
           <p class="role-pick-sub">Offlane Support: blokir camp, Rune 06:00, curi Shrine, Smoke.</p>
         </div>
         <div id="mastery-cell-pos5" class="role-pick-cell">
           <button type="button" id="mastery-role-pos5" class="role-pick-btn" aria-pressed="false" onclick="selectMasteryRole('pos5')">
-            <span class="role-pick-top">
+            <span class="role-card-media">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/crystal_maiden.png" alt="" width="56" height="32" class="hero-thumb" loading="lazy">
               <span class="chip chip--ok">Pos 5</span>
+            </span>
+            <span class="role-pick-top">
+              <span class="role-pick-name">Hard Support</span>
               <span id="role-prog-pos5" class="panel-meta measured">0/16</span>
             </span>
-            <span class="role-pick-name">Hard Support</span>
           </button>
+          <div class="role-card-meter"><div id="role-meter-pos5" class="meter-fill meter-fill--ok"></div></div>
           <p class="role-pick-sub">Safe Lane Support: trading, half-pull, Lotus, dan save.</p>
         </div>
       </div>
@@ -706,7 +875,7 @@
             <span class="well-title">Referensi Video Fundamental dan Mindset (Semua Role)</span>
             <p class="well-body">Tiga video pengantar dari PainDota yang berlaku untuk semua posisi sebelum mendalami mekanik tiap role.</p>
           </div>
-          <div id="general-videos-prompt" class="video-list">
+          <div id="general-videos-prompt" class="video-cards-grid">
             <!-- Populated by JS -->
           </div>
         </div>
@@ -775,7 +944,7 @@
               <h3 class="panel-title">Referensi Video Khusus Role Ini</h3>
               <span id="role-video-chip" class="chip chip--accent">YouTube Coach</span>
             </div>
-            <div id="role-videos-list" class="video-list">
+            <div id="role-videos-list" class="video-cards-grid">
               <!-- Populated by JS -->
             </div>
           </div>
@@ -785,7 +954,7 @@
               <h3 class="panel-title">Video Fundamental dan Mindset (Umum)</h3>
               <span class="chip chip--cool">Semua Role</span>
             </div>
-            <div id="general-videos-list" class="video-list">
+            <div id="general-videos-list" class="video-cards-grid">
               <!-- Populated by JS -->
             </div>
           </div>
@@ -851,6 +1020,18 @@
     let currentMapOverlay = 'lanes';
     let currentLaneFilter = 'all';
     let selectedMapPin = null;
+    let showRealMinimap = true;
+
+    function toggleRealMinimap() {
+      showRealMinimap = !showRealMinimap;
+      const layer = document.getElementById('svg-terrain-layer');
+      const btn = document.getElementById('btn-map-terrain');
+      if (layer) layer.style.display = showRealMinimap ? 'inline' : 'none';
+      if (btn) {
+        btn.setAttribute('aria-pressed', showRealMinimap ? 'true' : 'false');
+        btn.textContent = showRealMinimap ? 'Peta Asli 7.39' : 'Skema Bersih';
+      }
+    }
 
     const mapPinDetails = {
       roshBot: {
@@ -1178,9 +1359,21 @@
     // =========================================================================
     // 3. ROLE DOSSIER DATA & SWITCHER (TAB 1)
     // =========================================================================
+    const CDN_BASE = 'https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react';
+    const itemUrl = name => `${CDN_BASE}/items/${name}.png`;
+    const heroUrl = name => `${CDN_BASE}/heroes/${name}.png`;
+
     const roleData = {
       1: {
         pos: 'Pos 1: Hard Carry',
+        hero: 'sven',
+        heroName: 'Contoh Hero: Sven',
+        coreItems: [
+          { img: 'bfury', name: 'Battle Fury' },
+          { img: 'manta', name: 'Manta Style' },
+          { img: 'black_king_bar', name: 'BKB (4.050g)' },
+          { img: 'nullifier', name: 'Nullifier (4.350g)' }
+        ],
         lane: 'Safe Lane (Core Prioritas 1)',
         benchmark: 'Target: 50+ LH di 10:00, 180 sampai 250+ LH di 20:00',
         summary: 'Pemegang prioritas resource tertinggi. Tugas utamanya mengubah gold menjadi keunggulan item late-game untuk menghancurkan tower dan memenangkan teamfight krusial.',
@@ -1194,6 +1387,14 @@
       },
       2: {
         pos: 'Pos 2: Mid Laner',
+        hero: 'storm_spirit',
+        heroName: 'Contoh Hero: Storm Spirit',
+        coreItems: [
+          { img: 'bottle', name: 'Bottle' },
+          { img: 'power_treads', name: 'Power Treads' },
+          { img: 'blink', name: 'Blink Dagger' },
+          { img: 'sphere', name: 'Linken’s (4.800g)' }
+        ],
         lane: 'Mid Lane (Core Prioritas 2)',
         benchmark: 'Target: Kontrol Water/Power Rune 02:00, 04:00, 06:00',
         summary: 'Pengendali tempo permainan (tempo setter). Tidak seperti anggapan lama, Mid Laner tidak boleh menunggu Tower Mid musuh hancur baru mulai rotasi.',
@@ -1207,6 +1408,14 @@
       },
       3: {
         pos: 'Pos 3: Offlaner',
+        hero: 'tidehunter',
+        heroName: 'Contoh Hero: Tidehunter',
+        coreItems: [
+          { img: 'blink', name: 'Blink Dagger' },
+          { img: 'pipe', name: 'Pipe (3.725g)' },
+          { img: 'crimson_guard', name: 'Crimson (3.725g)' },
+          { img: 'lotus_orb', name: 'Lotus Orb (3.850g)' }
+        ],
         lane: 'Offlane (Core Prioritas 3)',
         benchmark: 'Target: Hancurkan Tower Tier-1 Safe Lane musuh seawal mungkin',
         summary: 'Pencipta ruang (space creator) dan inisiator utama tim. Fokusnya bukan menjadi Hard Carry kedua, melainkan menyulitkan Carry musuh dan mengambil alih area peta mereka.',
@@ -1220,6 +1429,14 @@
       },
       4: {
         pos: 'Pos 4: Soft Support',
+        hero: 'hoodwink',
+        heroName: 'Contoh Hero: Hoodwink',
+        coreItems: [
+          { img: 'blood_grenade', name: 'Grenade (50g)' },
+          { img: 'smoke_of_deceit', name: 'Smoke (50g)' },
+          { img: 'spirit_vessel', name: 'Vessel (2.725g)' },
+          { img: 'force_staff', name: 'Force Staff (2.200g)' }
+        ],
         lane: 'Offlane dan Roaming (Support Prioritas 4)',
         benchmark: 'Target: Kawal Power Rune 06:00 dan curi Shrine 07:00',
         summary: 'Playmaker awal game yang bertugas membuka peluang kill, mengganggu pull camp musuh, dan membantu Mid Laner mendominasi sungai.',
@@ -1233,6 +1450,14 @@
       },
       5: {
         pos: 'Pos 5: Hard Support',
+        hero: 'crystal_maiden',
+        heroName: 'Contoh Hero: Crystal Maiden',
+        coreItems: [
+          { img: 'tango', name: 'Tango' },
+          { img: 'ward_observer', name: 'Observer + Sentry' },
+          { img: 'glimmer_cape', name: 'Glimmer (2.150g)' },
+          { img: 'solar_crest', name: 'Solar Crest' }
+        ],
         lane: 'Safe Lane (Support Prioritas 5)',
         benchmark: 'Target: Amankan Lotus 03:00/06:00 dan jaga Safe Zone Carry',
         summary: 'Tugas Pos 5 jauh melampaui sekadar “baby sitting” Carry. Pos 5 memastikan Carry mendapat XP awal tanpa terganggu, mengontrol wave lewat half-pull, dan menjaga vision area aman.',
@@ -1255,13 +1480,24 @@
       const r = roleData[pos];
       document.getElementById('role-detail-panel').innerHTML = `
         <div class="panel-header">
-          <div>
-            <h3 class="panel-title">${r.pos}</h3>
-            <span class="panel-meta">${r.lane}</span>
+          <div class="role-item-left">
+            <img src="${heroUrl(r.hero)}" alt="" width="56" height="32" class="hero-thumb">
+            <div>
+              <h3 class="panel-title">${r.pos}</h3>
+              <span class="panel-meta">${r.lane}</span>
+            </div>
           </div>
           <span class="chip chip--cool chip--wrap measured">${r.benchmark}</span>
         </div>
         <p class="well-body">${r.summary}</p>
+        <div class="item-strip" aria-label="Contoh item kunci ${r.pos}">
+          ${r.coreItems.map(it => `
+            <span class="item-pill">
+              <img src="${itemUrl(it.img)}" alt="" width="32" height="24" class="item-thumb--sm" loading="lazy">
+              <span>${it.name}</span>
+            </span>
+          `).join('')}
+        </div>
         <ul class="trail-list">
           ${r.phases.map(p => `<li>${p}</li>`).join('')}
         </ul>
@@ -1396,12 +1632,23 @@
         stackNote.textContent = 'Window stack di detik :53 sampai :55';
       }
 
+      // Live 60s Minute Cycle Playhead
+      const playheadTrack = document.getElementById('cycle-playhead-track');
+      if (playheadTrack) {
+        playheadTrack.style.transform = `translateX(${(secs / 60) * 100}%)`;
+      }
+      const cycleBadge = document.getElementById('cycle-sec-badge');
+      if (cycleBadge) {
+        cycleBadge.textContent = `Detik :${String(secs).padStart(2, '0')}`;
+      }
+
       // Live Objective Radar
       const objectives = [];
 
       const isBountyNow = (mins % 4 === 0 && secs <= 15);
       const nextBountyMin = (mins % 4 === 0 && secs === 0) ? mins : (Math.floor(mins / 4) + 1) * 4;
       objectives.push({
+        icon: 'bottle_bounty',
         name: 'Bounty Rune (00:00 dan tiap 4m)',
         live: isBountyNow,
         status: isBountyNow ? 'Aktif sekarang' : `Menit ${String(nextBountyMin).padStart(2, '0')}:00`,
@@ -1412,6 +1659,7 @@
         const isWaterNow = ((mins === 2 || mins === 4) && secs <= 15);
         const nextWater = mins < 2 ? 2 : 4;
         objectives.push({
+          icon: 'bottle_water',
           name: 'Water Rune (Mid 02:00 dan 04:00)',
           live: isWaterNow,
           status: isWaterNow ? 'Aktif di sungai Mid' : `Menit 0${nextWater}:00`,
@@ -1421,6 +1669,7 @@
         const isPowerNow = (mins >= 6 && mins % 2 === 0 && secs <= 15);
         const nextPower = (mins % 2 === 0 && secs === 0) ? mins : (Math.floor(mins / 2) + 1) * 2;
         objectives.push({
+          icon: 'bottle_doubledamage',
           name: 'Power Rune (Mid tiap 2m dari 06:00)',
           live: isPowerNow,
           status: isPowerNow ? 'Aktif di sungai Mid' : `Menit ${String(nextPower).padStart(2, '0')}:00`,
@@ -1431,6 +1680,7 @@
       const isLotusNow = (mins > 0 && mins % 3 === 0 && secs <= 15);
       const nextLotus = (Math.floor(mins / 3) + 1) * 3;
       objectives.push({
+        icon: 'famango',
         name: 'Healing Lotus Pool (Tiap 3m)',
         live: isLotusNow,
         status: isLotusNow ? 'Spawn di kolam' : `Menit ${String(nextLotus).padStart(2, '0')}:00`,
@@ -1440,6 +1690,7 @@
       const isCatapultNow = (mins > 0 && mins % 5 === 0 && secs <= 15);
       const nextCatapult = (Math.floor(mins / 5) + 1) * 5;
       objectives.push({
+        icon: 'blink',
         name: 'Catapult / Siege Wave (Tiap 5m)',
         live: isCatapultNow,
         status: isCatapultNow ? 'Waktunya push tower' : `Menit ${String(nextCatapult).padStart(2, '0')}:00`,
@@ -1449,6 +1700,7 @@
       const isWisdomNow = (mins > 0 && mins % 7 === 0 && secs <= 15);
       const nextWisdom = (Math.floor(mins / 7) + 1) * 7;
       objectives.push({
+        icon: 'bottle_arcane',
         name: 'Shrine of Wisdom (Tiap 7m)',
         live: isWisdomNow,
         status: isWisdomNow ? 'Aktif untuk diklaim' : `Menit ${String(nextWisdom).padStart(2, '0')}:00`,
@@ -1457,6 +1709,7 @@
 
       const isTormentorLive = mins >= 15;
       objectives.push({
+        icon: 'aghanims_shard',
         name: 'Tormentor dan Neutral Tier',
         live: isTormentorLive && mins % 10 === 5 && secs <= 15,
         status: mins < 15 ? `Tormentor 15:00 (7.42) / 20:00` : 'Aktif di sudut berlawanan Roshan',
@@ -1466,7 +1719,10 @@
       document.getElementById('active-objectives-list').innerHTML = objectives.map(o => `
         <div class="radar-cell ${o.live ? 'is-live' : ''}">
           <div class="radar-cell-top">
-            <span class="radar-name">${o.name}</span>
+            <span class="role-item-left">
+              <img src="${itemUrl(o.icon)}" alt="" width="32" height="24" class="item-thumb--sm" loading="lazy">
+              <span class="radar-name">${o.name}</span>
+            </span>
             <span class="radar-time">${o.status}</span>
           </div>
           <span class="radar-detail">${o.detail}</span>
@@ -1487,11 +1743,196 @@
     }
 
     // =========================================================================
+    // 4B. 60-SECOND MINUTE CYCLE VISUALIZER & RUNE/COUNTER INTERACTIVES
+    // =========================================================================
+    const cycleWindowsData = {
+      spawn: {
+        title: 'Detik :00 dan :30 (Creepwave Spawn)',
+        body: 'Gelombang creep baru keluar dari base di seluruh 3 lane setiap 30 detik. Di Mid lane bertemu sekitar 19 sampai 20 detik kemudian; di Side lane sekitar 28 sampai 30 detik. Mulai menit 02:00 tiap menit genap/setiap menit membawa Flagbearer, dan kelipatan 05:00 membawa Catapult.'
+      },
+      halfpull: {
+        title: 'Detik :15 dan :45 (Safe Lane Half-Pull oleh Pos 5)',
+        body: 'Tarik neutral creep di Small Camp Safe Lane pada detik :15 atau :45 lalu pisahkan hanya 2 creep terakhir (Ranged + 1 Melee) masuk ke hutan. Tujuannya menarik equilibrium kembali aman ke depan Tower Tier-1 tanpa membuat double wave.'
+      },
+      hardpull: {
+        title: 'Detik :17 dan :47 (Offlane Hard Camp Pull oleh Pos 4)',
+        body: 'Saat lane Offlane terdorong terlalu dekat ke Tower Tier-1 musuh, Pos 4 menarik Hard Camp ke arah jalur lane pada detik :17 atau :47 agar gelombang creep kembali ke sisi Offlaner dan memotong farm Carry musuh.'
+      },
+      shove: {
+        title: 'Detik :40 sampai :45 (Mid Rune Shove sebelum Menit Genap)',
+        body: 'Mid Laner menghabiskan creepwave musuh di Mid secepat mungkin memakai skill pada detik :40 sampai :45 menjelang menit 02:00, 04:00, 06:00, dan seterusnya agar bebas mengambil Water/Power Rune tanpa kehilangan XP Mid.'
+      },
+      stack: {
+        title: 'Detik :53 sampai :55 (Stacking Jungle Camp)',
+        body: 'Serang neutral creep sekitar detik :53 sampai :55 lalu lari keluar garis batas kotak spawn (tahan Alt untuk melihat kotak kuningnya). Pada detik :00 camp baru akan muncul menumpuk sehingga Core mendapat double/triple farm.'
+      }
+    };
+
+    function selectCycleWindow(key) {
+      ['spawn', 'halfpull', 'hardpull', 'shove', 'stack'].forEach(k => {
+        const btn = document.getElementById(`cycle-btn-${k}`);
+        if (btn) btn.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+      });
+      const w = cycleWindowsData[key];
+      document.getElementById('cycle-detail-well').innerHTML = `
+        <span class="well-title">${w.title}</span>
+        <p class="well-body">${w.body}</p>
+      `;
+    }
+
+    const powerRunesData = {
+      amplify: {
+        name: 'Amplify Damage Rune (sebelumnya Double Damage)',
+        icon: 'bottle_doubledamage',
+        stats: 'Durasi 50 detik | +80% Main Attack Damage | +15% Spell Amplification',
+        tip: 'Sangat kuat untuk Mid dan Carry membersihkan stack Ancient Triangle dengan cepat atau memaksa Roshan/pick-off mendadak.'
+      },
+      arcane: {
+        name: 'Arcane Rune',
+        icon: 'bottle_arcane',
+        stats: 'Durasi 50 detik | -25% Cooldown Skill | -30% Biaya Mana',
+        tip: 'Ideal bagi hero spammer spell seperti Storm Spirit, Leshrac, Zeus, atau Puck untuk bertempur terus-menerus tanpa kehabisan mana.'
+      },
+      haste: {
+        name: 'Haste Rune',
+        icon: 'bottle_haste',
+        stats: 'Durasi 22 detik | Kecepatan Maksimal 550 MS | Kebal Slow',
+        tip: 'Power Rune terbaik untuk rotasi gank awal menit 06:00 atau 08:00 ke side lane karena musuh nyaris mustahil lari tanpa Blink.'
+      },
+      illusion: {
+        name: 'Illusion Rune',
+        icon: 'bottle_illusion',
+        stats: 'Durasi 75 detik | 2 Ilusi (35% Melee / 30% Ranged Dmg) | 40% Item Potency',
+        tip: 'Kirim 1 ilusi untuk melakukan stack camp di detik :53, atau dorong Dead Lane aman tanpa mengekspos hero asli.'
+      },
+      invis: {
+        name: 'Invisibility Rune',
+        icon: 'bottle_invisibility',
+        stats: 'Durasi 45 detik | Fade Time 2 detik | Kebal True Sight di luar 1050 range',
+        tip: 'Di luar jarak 1050 unit dari hero/tower musuh, kamu tidak terdeteksi oleh Observer/Sentry (mirip efek Smoke). Cocok untuk menyergap Carry lawan.'
+      },
+      regen: {
+        name: 'Regeneration Rune',
+        icon: 'bottle_regeneration',
+        stats: 'Durasi 30 detik | Pulihkan 6% Max HP dan Mana/detik (turun ke 1%/d jika kena damage hero)',
+        tip: 'Perubahan penting Dota 2 modern: terkena damage hero tidak langsung memutus rune ini, melainkan menurunkan regenerasinya ke 1% per detik.'
+      },
+      shield: {
+        name: 'Shield Rune',
+        icon: 'bottle_shield',
+        stats: 'Durasi 75 detik | All-Damage Barrier sebesar 50% Max HP',
+        tip: 'Memberikan tameng HP besar untuk melakukan dive Tower Tier-1 side lane atau bertahan saat diinisiasi di teamfight.'
+      }
+    };
+
+    function selectRune(key) {
+      Object.keys(powerRunesData).forEach(k => {
+        const btn = document.getElementById(`rune-btn-${k}`);
+        if (btn) btn.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+      });
+      const r = powerRunesData[key];
+      document.getElementById('rune-detail-panel').innerHTML = `
+        <div class="role-item-left">
+          <img src="${itemUrl(r.icon)}" alt="" width="40" height="30" class="item-thumb">
+          <div>
+            <span class="well-title">${r.name}</span>
+            <div class="measured" style="color: var(--color-cool); font-size: var(--text-xs);">${r.stats}</div>
+          </div>
+        </div>
+        <p class="well-body">${r.tip}</p>
+      `;
+    }
+
+    const counterData = {
+      magic: {
+        title: 'Melawan Stun Berantai dan Magic Burst Berat',
+        desc: 'Jika musuh memiliki banyak disable atau nuking area (seperti Lion, Zeus, Earthshaker, atau Jakiro), prioritaskan kekebalan spell dan magic barrier.',
+        items: [
+          { img: 'black_king_bar', name: 'Black King Bar', cost: '4.050 Gold', role: 'Core (Pos 1/2/3)', why: 'Memberi Debuff Immunity dan 60% Magic Resistance agar Core bebas memukul tanpa di-chain stun.' },
+          { img: 'pipe', name: 'Pipe of Insight', cost: '3.725 Gold', role: 'Offlaner (Pos 3)', why: 'Memberi aura Magic Resistance dan Barrier aktif ke seluruh tim saat bentrokan area dimulai.' },
+          { img: 'glimmer_cape', name: 'Glimmer Cape', cost: '2.150 Gold', role: 'Support (Pos 4/5)', why: 'Murah untuk menyelamatkan Core dari burst magic mendadak sekaligus memberi invisibility sementara.' }
+        ]
+      },
+      regen: {
+        title: 'Melawan Regen Tinggi dan Lifesteal Deras',
+        desc: 'Melawan hero seperti Necrophos, Alchemist, Huskar, Morphling, atau Timbersaw membutuhkan pengurangan heal agar mereka bisa ditumbangkan.',
+        items: [
+          { img: 'spirit_vessel', name: 'Spirit Vessel', cost: '2.725 Gold', role: 'Pos 2 / Pos 3 / Pos 4', why: 'Memotong HP regeneration dan lifesteal musuh secara drastis sekaligus memberi damage berbasis % HP.' },
+          { img: 'nullifier', name: 'Nullifier', cost: '4.350 Gold', role: 'Carry (Pos 1)', why: 'Terus-menerus men-dispel buff regen/barrier atau Ghost Scepter yang dipakai Necrophos dan support-nya.' }
+        ]
+      },
+      save: {
+        title: 'Menembus Save Support (Glimmer, Ghost, Eul’s, Aeon Disk)',
+        desc: 'Di mid hingga late game, Core sering gagal membunuh target empuk karena Support lawan menumpuk item penyelamat.',
+        items: [
+          { img: 'nullifier', name: 'Nullifier', cost: '4.350 Gold', role: 'Carry (Pos 1)', why: 'Menghapus efek Glimmer Cape, Ghost Scepter, Force Staff, dan Eul’s Scepter secara berkelanjutan selama durasi.' },
+          { img: 'dust', name: 'Dust + Sentry Ward', cost: '80g / 50g', role: 'Semua Role', why: 'Jangan biarkan target kabur dengan 10% HP hanya karena tidak ada yang membawa True Sight untuk Glimmer Cape.' }
+        ]
+      },
+      passive: {
+        title: 'Mematikan Pasif Hero Keras (Break)',
+        desc: 'Beberapa hero sangat bergantung pada skill pasif untuk bertahan hidup atau menghasilkan damage (Bristleback, Phantom Assassin, Spectre, Huskar).',
+        items: [
+          { img: 'silver_edge', name: 'Silver Edge', cost: '5.700 Gold', role: 'Core (Pos 1/2)', why: 'Serangan pembuka memberi efek Break untuk mematikan pasif lawan selama beberapa detik.' },
+          { img: 'spirit_vessel', name: 'Spirit Vessel (Kombinasi)', cost: '2.725 Gold', role: 'Pos 3 / Pos 4', why: 'Dipadukan dengan Break untuk menghentikan pemulihan HP hero tanky di tengah teamfight.' }
+        ]
+      },
+      single: {
+        title: 'Menangkal Single-Target Ultimate dan Silence',
+        desc: 'Ketika lawan mengandalkan Doom, Legion Commander Duel, Batrider Lasso, atau Orchid Malevolence untuk mengunci satu target.',
+        items: [
+          { img: 'sphere', name: 'Linken’s Sphere', cost: '4.800 Gold', role: 'Core (Pos 1/2)', why: 'Memblokir 1 spell single-target secara otomatis sehingga musuh gagal langsung membuka dengan Duel/Doom.' },
+          { img: 'lotus_orb', name: 'Lotus Orb', cost: '3.850 Gold', role: 'Offlaner / Support', why: 'Men-dispel silence (seperti Orchid) pada rekan dan memantulkan spell single-target kembali ke pelakunya.' },
+          { img: 'manta', name: 'Manta Style', cost: '4.600 Gold', role: 'Carry / Mid', why: 'Menghapus silence atau root secara instan sambil menambah kecepatan farming dan ilusi.' }
+        ]
+      },
+      invis: {
+        title: 'Menghadapi Hero Invisible dan Jebakan Area',
+        desc: 'Riki, Bounty Hunter, Nyx Assassin, dan Clockwerk memaksa Support dan Core disiplin dalam vision dan reposisi.',
+        items: [
+          { img: 'ward_sentry', name: 'Sentry Ward + Dust', cost: '50g / 80g', role: 'Pos 4 / Pos 5', why: 'Taruh Sentry di area objektif (Roshan/Tower) dan bawa Dust setiap kali melakukan Smoke gank.' },
+          { img: 'force_staff', name: 'Force Staff', cost: '2.200 Gold', role: 'Support / Offlane', why: 'Mengeluarkan Core keluar dari Riki Smoke Screen atau Clockwerk Power Cogs seketika.' },
+          { img: 'ward_observer', name: 'Observer Ward Objektif', cost: 'Gratis (Stok)', role: 'Support', why: 'Dipasang di jalur rotasi menuju Triangle agar tim melihat pergerakan awal sebelum mereka masuk invis.' }
+        ]
+      }
+    };
+
+    function selectCounterThreat(key) {
+      Object.keys(counterData).forEach(k => {
+        const btn = document.getElementById(`counter-btn-${k}`);
+        if (btn) btn.setAttribute('aria-selected', k === key ? 'true' : 'false');
+      });
+      const c = counterData[key];
+      document.getElementById('counter-detail-panel').innerHTML = `
+        <div class="panel-header">
+          <h3 class="panel-title">${c.title}</h3>
+          <span class="chip chip--accent">Data Biaya Liquipedia</span>
+        </div>
+        <p class="well-body">${c.desc}</p>
+        <div class="counter-items-grid">
+          ${c.items.map(it => `
+            <div class="counter-card">
+              <div class="counter-card-head">
+                <img src="${itemUrl(it.img)}" alt="" width="40" height="30" class="item-thumb" loading="lazy">
+                <div>
+                  <div class="well-title">${it.name}</div>
+                  <div class="measured" style="color: var(--color-cool); font-size: var(--text-xs);">${it.cost} | ${it.role}</div>
+                </div>
+              </div>
+              <p class="panel-meta">${it.why}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
     // 5. PLAYBOOK DECISION DRILL (TAB 3)
     // =========================================================================
     const quizScenarios = [
       {
         id: 'q1',
+        icon: 'bfury',
         tag: 'Pos 1 (Menit 11:30)',
         prompt: 'Tower Tier-1 Safe Lane timmu baru hancur dan 3 hero musuh hilang dari minimap. Apa keputusan terbaik sebagai Hard Carry?',
         options: [
@@ -1504,6 +1945,7 @@
       },
       {
         id: 'q2',
+        icon: 'famango',
         tag: 'Pos 5 (Menit 02:45)',
         prompt: 'Wave di Safe Lane terdorong jauh ke depan tower musuh menjelang 03:00 Healing Lotus. Apa langkah paling efisien?',
         options: [
@@ -1516,6 +1958,7 @@
       },
       {
         id: 'q3',
+        icon: 'blink',
         tag: 'Pos 3 (Menit 14:00)',
         prompt: 'Kamu sebagai Offlaner baru saja menyelesaikan Blink Dagger sementara musuh masih tersebar farming. Apa yang harus dilakukan?',
         options: [
@@ -1528,6 +1971,7 @@
       },
       {
         id: 'q4',
+        icon: 'bottle_haste',
         tag: 'Pos 2 (Menit 06:00)',
         prompt: 'Sebagai Mid Laner, kamu baru saja mengamankan Power Rune (Haste) dan mencapai Level 6, namun Tower Mid musuh masih utuh.',
         options: [
@@ -1540,6 +1984,7 @@
       },
       {
         id: 'q5',
+        icon: 'aegis',
         tag: 'Tim (Menit 28:00)',
         prompt: 'Timmu unggul 12k net worth dan seluruh Tower Tier-2 musuh sudah hancur. Roshan hidup dan 5 hero musuh hidup.',
         options: [
@@ -1552,6 +1997,7 @@
       },
       {
         id: 'q6',
+        icon: 'black_king_bar',
         tag: 'Pos 1 (Menit 17:00)',
         prompt: 'Timmu memulai perang di sisi jauh peta tanpa inisiasi kuat, sedangkan kamu kurang 600 gold lagi menuju BKB.',
         options: [
@@ -1589,7 +2035,10 @@
         return `
           <div class="panel panel--deep">
             <div class="panel-header">
-              <span class="chip chip--cool">Skenario ${idx + 1}</span>
+              <div class="role-item-left">
+                <img src="${itemUrl(q.icon)}" alt="" width="32" height="24" class="item-thumb--sm" loading="lazy">
+                <span class="chip chip--cool">Skenario ${idx + 1}</span>
+              </div>
               <span class="panel-meta">${q.tag}</span>
             </div>
             <p class="well-title">${q.prompt}</p>
@@ -2615,15 +3064,23 @@
     function renderVideoList(containerId, videos) {
       const el = document.getElementById(containerId);
       if (!el) return;
-      el.innerHTML = videos.map(v => `
-        <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="video-row-link">
-          <span class="video-row-title">${v.title}</span>
-          <span class="video-row-meta">
-            <span class="chip chip--cool">${v.coach}</span>
-            <span class="chip chip--wrap">${v.focus}</span>
-          </span>
-        </a>
-      `).join('');
+      el.innerHTML = videos.map(v => {
+        const idMatch = v.url.match(/[?&]v=([^&]+)/);
+        const vidId = idMatch ? idMatch[1] : '';
+        const thumbUrl = vidId ? `https://i.ytimg.com/vi/${vidId}/mqdefault.jpg` : '';
+        return `
+          <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="video-card">
+            ${thumbUrl ? `<img src="${thumbUrl}" alt="" width="320" height="180" class="video-thumb" loading="lazy">` : ''}
+            <div class="video-card-body">
+              <span class="video-row-title">${v.title}</span>
+              <span class="video-row-meta">
+                <span class="chip chip--cool">${v.coach}</span>
+                <span class="chip chip--wrap">${v.focus}</span>
+              </span>
+            </div>
+          </a>
+        `;
+      }).join('');
     }
 
     function updateRoleSummaryChips() {
@@ -2634,6 +3091,8 @@
         overallDone += doneCount;
         const progEl = document.getElementById(`role-prog-${rk}`);
         if (progEl) progEl.textContent = `${doneCount}/16`;
+        const meterEl = document.getElementById(`role-meter-${rk}`);
+        if (meterEl) meterEl.style.transform = `scaleX(${doneCount / items.length})`;
         const btnEl = document.getElementById(`mastery-role-${rk}`);
         if (btnEl) btnEl.setAttribute('aria-pressed', selectedMasteryRole === rk ? 'true' : 'false');
         const cellEl = document.getElementById(`mastery-cell-${rk}`);
@@ -2703,6 +3162,10 @@
               ${items.map(item => {
                 const isDone = !!map[item.id];
                 const isDrillOpen = !!openDrills[item.id];
+                const mikroIcons = ['tango', 'power_treads', 'bottle_water', 'blink', 'manta', 'force_staff', 'nullifier', 'black_king_bar'];
+                const makroIcons = ['ward_observer', 'famango', 'bottle_bounty', 'bottle_arcane', 'aghanims_shard', 'smoke_of_deceit', 'aegis', 'refresher_shard'];
+                const iconPool = type === 'mikro' ? mikroIcons : makroIcons;
+                const iconName = iconPool[(item.layer - 1) % iconPool.length];
                 return `
                   <div class="mastery-item ${isDone ? 'is-done' : ''}">
                     <div class="mastery-row">
@@ -2710,6 +3173,7 @@
                         <span class="checkbox-box" aria-hidden="true">
                           ${isDone ? '<svg viewBox="0 0 24 24" class="icon"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
                         </span>
+                        <img src="${itemUrl(iconName)}" alt="" width="32" height="24" class="item-thumb--sm" loading="lazy">
                         <span class="mastery-copy">
                           <span class="panel-meta">Layer ${item.layer}, ${item.level}${isDone ? ' (Dikuasai)' : ''}</span>
                           <span class="mastery-title">${item.layer}. ${item.title}</span>
@@ -2758,6 +3222,9 @@
       switchTab(init.tab);
       renderMapVisuals();
       selectRole(1);
+      selectCycleWindow('spawn');
+      selectRune('amplify');
+      selectCounterThreat('magic');
       updateTimerUI();
       renderQuiz();
       renderMasteryView();

@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./tokens.css">
-  <link rel="stylesheet" href="./base.css">
-  <link rel="stylesheet" href="./guide.css">
+  <link rel="stylesheet" href="./tokens.css?v=20261209">
+  <link rel="stylesheet" href="./base.css?v=20261209">
+  <link rel="stylesheet" href="./guide.css?v=20261209">
 </head>
 <body class="app-shell">
 
@@ -100,6 +100,7 @@
     const glossaryItems = [
       {
         term: 'Non-Mirror Map',
+        icon: 'ward_observer',
         cat: 'peta',
         catLabel: 'Peta dan Lane',
         tab: 'peta',
@@ -108,6 +109,7 @@
       },
       {
         term: 'Lane Equilibrium',
+        icon: 'tango',
         cat: 'laning',
         catLabel: 'Mekanik Laning',
         tab: 'peta',
@@ -116,6 +118,7 @@
       },
       {
         term: 'Creep Aggro',
+        icon: 'bfury',
         cat: 'laning',
         catLabel: 'Mekanik Laning',
         tab: 'playbook',
@@ -124,6 +127,7 @@
       },
       {
         term: 'Tower Aggro Reset',
+        icon: 'power_treads',
         cat: 'laning',
         catLabel: 'Mekanik Laning',
         tab: 'playbook',
@@ -132,6 +136,7 @@
       },
       {
         term: 'Half-Pull vs Single-Pull',
+        icon: 'blood_grenade',
         cat: 'laning',
         catLabel: 'Mekanik Laning',
         tab: 'timer',
@@ -140,6 +145,7 @@
       },
       {
         term: 'Stacking Jungle Camp',
+        icon: 'bottle_bounty',
         cat: 'laning',
         catLabel: 'Mekanik Laning',
         tab: 'timer',
@@ -148,6 +154,7 @@
       },
       {
         term: 'Flagbearer Creep',
+        icon: 'solar_crest',
         cat: 'objektif',
         catLabel: 'Objektif dan Patch',
         tab: 'timer',
@@ -156,6 +163,7 @@
       },
       {
         term: 'Healing Lotus Pool',
+        icon: 'famango',
         cat: 'objektif',
         catLabel: 'Objektif dan Patch',
         tab: 'timer',
@@ -164,6 +172,7 @@
       },
       {
         term: 'Shrine of Wisdom',
+        icon: 'bottle_arcane',
         cat: 'objektif',
         catLabel: 'Objektif dan Patch',
         tab: 'timer',
@@ -172,6 +181,7 @@
       },
       {
         term: 'Twin Gates',
+        icon: 'force_staff',
         cat: 'peta',
         catLabel: 'Peta dan Lane',
         tab: 'timer',
@@ -180,6 +190,7 @@
       },
       {
         term: 'Water Streams (Arus Sungai)',
+        icon: 'bottle_water',
         cat: 'peta',
         catLabel: 'Peta dan Lane',
         tab: 'timer',
@@ -188,6 +199,7 @@
       },
       {
         term: 'Tormentor',
+        icon: 'aghanims_shard',
         cat: 'objektif',
         catLabel: 'Objektif dan Patch',
         tab: 'timer',
@@ -196,6 +208,7 @@
       },
       {
         term: 'Madstone dan Neutral Tier',
+        icon: 'cheese',
         cat: 'objektif',
         catLabel: 'Objektif dan Patch',
         tab: 'timer',
@@ -204,6 +217,7 @@
       },
       {
         term: 'Dead Lane',
+        icon: 'ward_sentry',
         cat: 'makro',
         catLabel: 'Makro dan Strategi',
         tab: 'playbook',
@@ -212,6 +226,7 @@
       },
       {
         term: 'Wave-to-Camp',
+        icon: 'manta',
         cat: 'makro',
         catLabel: 'Makro dan Strategi',
         tab: 'playbook',
@@ -220,6 +235,7 @@
       },
       {
         term: 'Power Spike dan Tempo',
+        icon: 'blink',
         cat: 'makro',
         catLabel: 'Makro dan Strategi',
         tab: 'mastery',
@@ -228,6 +244,7 @@
       },
       {
         term: 'Area Control',
+        icon: 'black_king_bar',
         cat: 'makro',
         catLabel: 'Makro dan Strategi',
         tab: 'playbook',
@@ -236,6 +253,7 @@
       },
       {
         term: 'Smoke of Deceit',
+        icon: 'smoke_of_deceit',
         cat: 'makro',
         catLabel: 'Makro dan Strategi',
         tab: 'mastery',
@@ -244,6 +262,7 @@
       },
       {
         term: 'Map Starvation',
+        icon: 'aegis',
         cat: 'makro',
         catLabel: 'Makro dan Strategi',
         tab: 'playbook',
@@ -252,6 +271,7 @@
       },
       {
         term: 'Buyback Management',
+        icon: 'refresher_shard',
         cat: 'makro',
         catLabel: 'Makro dan Strategi',
         tab: 'mastery',
@@ -311,7 +331,10 @@
       grid.innerHTML = filtered.map(item => `
         <article class="panel">
           <div class="panel-header">
-            <h2 class="panel-title">${item.term}</h2>
+            <div class="role-item-left">
+              <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/${item.icon}.png" alt="" width="32" height="24" class="item-thumb--sm" loading="lazy">
+              <h2 class="panel-title">${item.term}</h2>
+            </div>
             <span class="chip chip--cool">${item.catLabel}</span>
           </div>
           <p class="well-body">${item.def}</p>
